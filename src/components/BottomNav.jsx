@@ -1,8 +1,10 @@
 import { NavLink, Link, useLocation } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Home, Layers, Library as LibraryIcon, MessageCircle, User } from 'lucide-react';
 
 export default function BottomNav() {
   const location = useLocation();
+  const reduceMotion = useReducedMotion();
   const pathname = location.pathname;
   const isLibraryChild =
     pathname === '/saved' ||
@@ -27,9 +29,8 @@ export default function BottomNav() {
       style={{
         display: 'flex',
         justifyContent: 'space-between',
-        backgroundColor: 'rgba(255, 255, 255, 0.95)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        // Nearly opaque, so a backdrop blur would be invisible but still cost every scroll frame.
+        backgroundColor: 'rgba(255, 255, 255, 0.96)',
         boxShadow: '0 12px 40px rgba(0,0,0,0.1)',
         borderRadius: '100px',
         padding: '8px 16px',
@@ -107,9 +108,13 @@ export default function BottomNav() {
                 transition: 'all 0.3s ease',
                 position: 'relative'
               }}>
-                {/* Active Background Circle */}
+                {/* Active background circle: one shared element that glides between tabs */}
                 {isActive && (
-                  <div style={{ position: 'absolute', top: '2px', width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'var(--color-ghost-blue)', zIndex: 0 }}></div>
+                  <motion.div
+                    layoutId="bottom-nav-active"
+                    transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 38 }}
+                    style={{ position: 'absolute', top: '2px', width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'var(--color-ghost-blue)', zIndex: 0 }}
+                  />
                 )}
                 <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', height: '24px', marginBottom: '4px' }}>
                   <item.icon size={22} strokeWidth={isActive ? 2.5 : 2} />

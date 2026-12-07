@@ -6,8 +6,29 @@ import {
   SUPPORTED_PUBLISHED_COURSES,
 } from './publishedContentService.js';
 import { useLanguage } from './language.jsx';
+import { readStoredCourse, writeStoredCourse, clearStoredCourse } from './publishedContentStorage.js';
 
 const PublishedContentContext = createContext(null);
+
+// Builds the starting cache from content saved on a previous visit. Saved
+// courses are marked stale so they are shown at once and refreshed quietly.
+function readSavedCourses() {
+  const saved = {};
+  for (const courseId of Object.keys(SUPPORTED_PUBLISHED_COURSES)) {
+    const stored = readStoredCourse(courseId);
+    if (stored) {
+      saved[courseId] = {
+        status: 'loaded',
+        items: stored.items,
+        version: stored.version,
+        error: null,
+        isPublished: true,
+        stale: true,
+      };
+    }
+  }
+  return saved;
+}
 
 const DEFAULT_STATE = Object.freeze({
   status: 'idle', // 'idle' | 'loading' | 'loaded' | 'unpublished' | 'error'
@@ -20,10 +41,13 @@ const DEFAULT_STATE = Object.freeze({
 export function PublishedContentProvider({ children, client = null, enabledOverride = null, initialCache = null }) {
   const { languageId } = useLanguage();
   const enabled = enabledOverride !== null ? enabledOverride : isPublishedContentEnabled();
+  // Save courses between visits only in the real app, never when a test injects its own client or data.
+  const persist = enabled && client === null && initialCache === null;
 
-  // In-memory cache of published courses: { [courseId]: { status, items, version, error, isPublished } }
-  const [cache, setCache] = useState(() => initialCache || {});
-  const cacheRef = useRef(initialCache || {});
+  // In-memory cache of published courses: { [courseId]: { status, items, version, error, isPublished, stale? } }
+  const [startCache] = useState(() => initialCache || (persist ? readSavedCourses() : {}));
+  const [cache, setCache] = useState(startCache);
+  const cacheRef = useRef(startCache);
   const inFlightRef = useRef(new Map());
   const requestTokensRef = useRef(new Map());
 
@@ -51,7 +75,9 @@ export function PublishedContentProvider({ children, client = null, enabledOverr
     }
 
     const current = cacheRef.current[courseId];
-    if (!force && current && (current.status === 'loaded' || current.status === 'unpublished' || current.status === 'error')) {
+    // A course saved on a previous visit stays on screen while it refreshes.
+    const isRefreshingSaved = Boolean(current?.stale && current.status === 'loaded');
+    if (!force && !isRefreshingSaved && current && (current.status === 'loaded' || current.status === 'unpublished' || current.status === 'error')) {
       return current;
     }
 
@@ -64,10 +90,12 @@ export function PublishedContentProvider({ children, client = null, enabledOverr
     const nextToken = (requestTokensRef.current.get(courseId) || 0) + 1;
     requestTokensRef.current.set(courseId, nextToken);
 
-    updateCourseState(courseId, {
-      status: 'loading',
-      error: null,
-    });
+    if (!isRefreshingSaved) {
+      updateCourseState(courseId, {
+        status: 'loading',
+        error: null,
+      });
+    }
 
     let fetchPromise;
     fetchPromise = (async () => {
@@ -85,13 +113,23 @@ export function PublishedContentProvider({ children, client = null, enabledOverr
           version: result.version,
           error: null,
           isPublished: result.isPublished,
+          stale: false,
         };
 
         updateCourseState(courseId, nextState);
+        if (persist) {
+          if (result.isPublished) writeStoredCourse(courseId, result);
+          else clearStoredCourse(courseId);
+        }
         return nextState;
       } catch (err) {
         // Guard against stale error
         if (requestTokensRef.current.get(courseId) !== nextToken) {
+          return cacheRef.current[courseId] || DEFAULT_STATE;
+        }
+
+        // Refresh failed (e.g. offline): keep showing the saved course.
+        if (isRefreshingSaved) {
           return cacheRef.current[courseId] || DEFAULT_STATE;
         }
 
@@ -114,7 +152,7 @@ export function PublishedContentProvider({ children, client = null, enabledOverr
 
     inFlightRef.current.set(courseId, fetchPromise);
     return fetchPromise;
-  }, [enabled, client, updateCourseState]);
+  }, [enabled, client, persist, updateCourseState]);
 
   const retry = useCallback((courseId) => {
     return loadCourse(courseId, { force: true });
@@ -176,10 +214,10 @@ export function usePublishedCourse(courseIdOrLevelId) {
   const state = courseId ? getCourseState(courseId) : DEFAULT_STATE;
 
   useEffect(() => {
-    if (enabled && courseId && state.status === 'idle') {
+    if (enabled && courseId && (state.status === 'idle' || state.stale)) {
       loadCourse(courseId).catch(() => {});
     }
-  }, [enabled, courseId, state.status, loadCourse]);
+  }, [enabled, courseId, state.status, state.stale, loadCourse]);
 
   const handleRetry = useCallback(() => {
     if (courseId) {

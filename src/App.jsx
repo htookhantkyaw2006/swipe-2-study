@@ -1,22 +1,38 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import { RouteErrorBoundary, RouteLoadingFallback } from './components/RouteErrorBoundary';
 import Home from './pages/Home';
 
+// Pages behind the bottom nav tabs and "Start swiping". They are preloaded
+// in the background after the first screen shows, so tapping a tab never
+// waits for a download.
+const MAIN_PAGE_LOADERS = {
+  learn: () => import('./pages/Learn'),
+  library: () => import('./pages/Library'),
+  flashcards: () => import('./pages/Flashcards'),
+  profile: () => import('./pages/Profile'),
+  swipeSession: () => import('./pages/Learn/SwipeSession'),
+};
+
+function preloadMainPages() {
+  if (typeof navigator !== 'undefined' && navigator.connection?.saveData) return;
+  for (const load of Object.values(MAIN_PAGE_LOADERS)) load().catch(() => {});
+}
+
 // Lazy-loaded route pages
-const Learn = lazy(() => import('./pages/Learn'));
-const Library = lazy(() => import('./pages/Library'));
-const Flashcards = lazy(() => import('./pages/Flashcards'));
+const Learn = lazy(MAIN_PAGE_LOADERS.learn);
+const Library = lazy(MAIN_PAGE_LOADERS.library);
+const Flashcards = lazy(MAIN_PAGE_LOADERS.flashcards);
 const PhrasesLevel = lazy(() => import('./pages/PhrasesLevel'));
 const PhrasesSwipeSession = lazy(() => import('./pages/PhrasesSwipeSession'));
-const Profile = lazy(() => import('./pages/Profile'));
+const Profile = lazy(MAIN_PAGE_LOADERS.profile);
 const EditProfile = lazy(() => import('./pages/EditProfile'));
 const Premium = lazy(() => import('./pages/Premium'));
 const SettingsSubpage = lazy(() => import('./pages/SettingsSubpage'));
 const SavedWords = lazy(() => import('./pages/SavedWords'));
-const SwipeSession = lazy(() => import('./pages/Learn/SwipeSession'));
+const SwipeSession = lazy(MAIN_PAGE_LOADERS.swipeSession);
 const Dictionary = lazy(() => import('./pages/Dictionary'));
 const Notifications = lazy(() => import('./pages/Notifications'));
 const StudyByInterest = lazy(() => import('./pages/StudyByInterest'));
@@ -38,6 +54,15 @@ const Support = lazy(() => import('./pages/Support'));
 import './App.css';
 
 function App() {
+  useEffect(() => {
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(preloadMainPages, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(preloadMainPages, 1200);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <RouteErrorBoundary>
       <Suspense fallback={<RouteLoadingFallback />}>

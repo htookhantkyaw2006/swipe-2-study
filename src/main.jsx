@@ -15,9 +15,13 @@ import './responsive-tools.css'
 import GuestImportProvider from './components/GuestImportProvider.jsx'
 import { PublishedContentProvider } from './lib/publishedContentContext.jsx'
 import { initGlobalErrorMonitoring } from './lib/errorReporting.js'
+import { installPressFeedback } from './lib/pressFeedback.js'
 
 // Initialize error monitoring early (disabled by default unless explicitly configured)
 initGlobalErrorMonitoring();
+
+// Tappable things shrink slightly while pressed, across the whole app.
+installPressFeedback();
 
 // Capture and scrub custom recovery links before Auth or Router initialization.
 recoveryLink.capture(window.location.href, path => window.history.replaceState(window.history.state, '', path));

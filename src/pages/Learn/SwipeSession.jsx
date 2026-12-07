@@ -52,6 +52,25 @@ const ShuffleDeck = () => {
   );
 };
 
+// Colour wash behind a card face's content while dragging. It sits under the
+// content (the face isolates it) and only its opacity changes.
+const tintLayer = { position: 'absolute', inset: 0, borderRadius: 'inherit', zIndex: -1, pointerEvents: 'none', willChange: 'opacity' };
+const CardTint = ({ review, learned }) => (
+  <>
+    <motion.div aria-hidden="true" style={{ ...tintLayer, backgroundColor: '#FEE2E2', opacity: review }} />
+    <motion.div aria-hidden="true" style={{ ...tintLayer, backgroundColor: '#DCFCE7', opacity: learned }} />
+  </>
+);
+
+// Coloured glow around the card while dragging, faded in by opacity.
+const glowLayer = { position: 'absolute', inset: 0, borderRadius: '24px', pointerEvents: 'none', willChange: 'opacity' };
+const CardGlow = ({ review, learned }) => (
+  <>
+    <motion.div aria-hidden="true" style={{ ...glowLayer, boxShadow: '0 4px 32px rgba(239, 68, 68, 0.5)', opacity: review }} />
+    <motion.div aria-hidden="true" style={{ ...glowLayer, boxShadow: '0 4px 32px rgba(34, 197, 94, 0.5)', opacity: learned }} />
+  </>
+);
+
 const calculateExitDuration = (velocity, reducedMotion = false) => {
   if (reducedMotion) return 0;
   const v = Math.abs(velocity || 0);
@@ -262,13 +281,12 @@ const Flashcard = ({
   };
 
   const rotate = useTransform(x, [-300, 300], reducedMotion ? [0, 0] : [-15, 15]);
-  const backgroundColor = useTransform(x, [-100, 0, 100], ['#FEE2E2', '#FFFFFF', '#DCFCE7']);
-
-  const glowShadow = useTransform(x, [-200, 0, 200], [
-    '0 4px 32px rgba(239, 68, 68, 0.5)',
-    '0 4px 16px rgba(3, 105, 161, 0.1)',
-    '0 4px 32px rgba(34, 197, 94, 0.5)'
-  ]);
+  // Drag feedback: red wash and glow to the left, green to the right. Only
+  // opacity changes per frame, so the card is not repainted while dragging.
+  const reviewTint = useTransform(x, [-100, 0], [1, 0]);
+  const learnedTint = useTransform(x, [0, 100], [0, 1]);
+  const reviewGlow = useTransform(x, [-200, 0], [1, 0]);
+  const learnedGlow = useTransform(x, [0, 200], [0, 1]);
 
   useEffect(() => {
     if (isActive && isPresent) {
@@ -366,11 +384,12 @@ const Flashcard = ({
         position: 'absolute', width: '100%', height: '100%', backfaceVisibility: 'hidden',
         WebkitBackfaceVisibility: 'hidden', transform: flatReveal ? 'none' : 'rotateY(0deg)',
         display: flatReveal && flipped ? 'none' : 'flex', flexDirection: 'column', padding: '24px',
-        backgroundColor: isActive ? backgroundColor : '#FFFFFF',
+        backgroundColor: '#FFFFFF', isolation: 'isolate',
         borderRadius: '24px',
         boxShadow: '0 8px 32px rgba(12, 74, 110, 0.08), 0 2px 8px rgba(12, 74, 110, 0.04)'
       }}
     >
+      {isActive && <CardTint review={reviewTint} learned={learnedTint} />}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: '100%' }}>
         <div style={{
           backgroundColor: '#0C4A6E', color: '#FFFFFF', padding: '4px 12px',
@@ -460,11 +479,12 @@ const Flashcard = ({
         WebkitBackfaceVisibility: flatReveal ? 'visible' : 'hidden',
         transform: flatReveal ? 'none' : 'rotateY(180deg)',
         display: flatReveal && !flipped ? 'none' : undefined,
-        backgroundColor: isActive ? backgroundColor : '#FFFFFF',
+        backgroundColor: '#FFFFFF', isolation: 'isolate',
         borderRadius: '24px',
         boxShadow: '0 8px 32px rgba(12, 74, 110, 0.08), 0 2px 8px rgba(12, 74, 110, 0.04)', overflow: 'hidden'
       }}
     >
+      {isActive && <CardTint review={reviewTint} learned={learnedTint} />}
       <div className="swipe-card__answer" style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', overflowY: 'auto', touchAction: 'pan-y pinch-zoom' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: '100%', padding: '24px 24px 0 24px', boxSizing: 'border-box' }}>
           <div style={{
@@ -618,7 +638,7 @@ const Flashcard = ({
         exit: "exit",
         style: {
           x, rotate, zIndex: 10,
-          boxShadow: glowShadow,
+          boxShadow: '0 4px 16px rgba(3, 105, 161, 0.1)',
           cursor: 'grab'
         },
         drag: !locked && !scrollOnly ? "x" : false,
@@ -737,8 +757,10 @@ const Flashcard = ({
       }}
       tabIndex={isActive ? 0 : -1}
       role="button"
+      data-press="off"
       aria-label={flipped ? 'Flashcard, showing back face. Tap to flip to front.' : 'Flashcard, showing front face. Tap to reveal answer.'}
     >
+      {isActive && !shuffleState && <CardGlow review={reviewGlow} learned={learnedGlow} />}
       <motion.div
         initial={false}
         animate={flatReveal ? undefined : { rotateY: flipped ? 180 : 0 }}
