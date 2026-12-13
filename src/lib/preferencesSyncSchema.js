@@ -9,6 +9,7 @@ export const SUPPORTED_SETTINGS_KEYS = Object.freeze([
   'cardsPerSession',
   'cardOrder',
   'showPinyin',
+  'showPinyinFront',
   'showBurmese',
   'translationLanguage',
   'autoPlayAudio',
@@ -63,6 +64,15 @@ export function sanitizeSettings(rawSettings, fallback = DEFAULTS) {
     result.showPinyin = fallback.showPinyin;
   } else {
     result.showPinyin = DEFAULTS.showPinyin;
+  }
+
+  // showPinyinFront: boolean
+  if (typeof rawSettings.showPinyinFront === 'boolean') {
+    result.showPinyinFront = rawSettings.showPinyinFront;
+  } else if (typeof fallback?.showPinyinFront === 'boolean') {
+    result.showPinyinFront = fallback.showPinyinFront;
+  } else {
+    result.showPinyinFront = DEFAULTS.showPinyinFront;
   }
 
   // showBurmese: boolean

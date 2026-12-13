@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, Target, Languages, Shuffle, Layers, Volume2, Gauge, Mic,
   Type, Bell, Flame, Trash2, Download, RotateCcw, HardDrive,
-  FileText, ShieldCheck, Info, BookOpen,
+  FileText, ShieldCheck, Info, BookOpen, Eye,
   Cloud, CloudOff, RefreshCw, HelpCircle
 } from 'lucide-react';
 import {
@@ -74,6 +74,11 @@ export default function SettingsSubpage() {
   const auth = useContext(AuthContext);
   const user = auth?.user ?? null;
   const isCurrent = auth?.isCurrent ?? (() => true);
+  // Session length only caps the free trial now: signed in, a session runs
+  // through the whole level, so the row would do nothing.
+  const isConfirmedGuest = auth
+    ? (auth.isGuest && !auth.loading && !auth.isTransitioning)
+    : (storageOwner.getOwner() === null);
 
   const [sheet, setSheet] = useState(null); // preference key, or 'language'
   const [notice, setNotice] = useState('');
@@ -297,13 +302,15 @@ export default function SettingsSubpage() {
           value={optionLabel('dailyGoal')}
           onClick={() => setSheet('dailyGoal')}
         />
-        <SettingsRow
-          icon={Layers} iconGradient={GRADIENTS.purple}
-          title="Cards per session"
-          subtitle="Length of one swipe session"
-          value={optionLabel('cardsPerSession')}
-          onClick={() => setSheet('cardsPerSession')}
-        />
+        {isConfirmedGuest && (
+          <SettingsRow
+            icon={Layers} iconGradient={GRADIENTS.purple}
+            title="Cards per session"
+            subtitle="Length of one swipe session"
+            value={optionLabel('cardsPerSession')}
+            onClick={() => setSheet('cardsPerSession')}
+          />
+        )}
         <SettingsRow
           icon={Shuffle} iconGradient={GRADIENTS.orange}
           title="Card order"
@@ -322,6 +329,16 @@ export default function SettingsSubpage() {
           subtitle={course.script.romanizationHint}
           control={<ToggleSwitch checked={prefs.showPinyin} onChange={(v) => setPref('showPinyin', v)} />}
         />
+        {/* Same switch as the eye button in a swipe session. Pointless while
+            the row above hides every reading, so it only shows when that is on. */}
+        {prefs.showPinyin && (
+          <SettingsRow
+            icon={Eye} iconGradient={GRADIENTS.purple}
+            title={`${course.script.romanization.charAt(0).toUpperCase()}${course.script.romanization.slice(1)} on card front`}
+            subtitle="Turn off to test yourself, then flip to check"
+            control={<ToggleSwitch checked={prefs.showPinyinFront !== false} onChange={(v) => setPref('showPinyinFront', v)} />}
+          />
+        )}
         <SettingsRow
           icon={Languages} iconGradient={GRADIENTS.teal}
           title="Show Burmese"

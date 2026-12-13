@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useContext } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, useMotionValue, useTransform, AnimatePresence, animate, usePresence, useReducedMotion, useDragControls } from 'framer-motion';
-import { ChevronLeft, Check, X, Hand, Shuffle, Volume2, Bookmark, BookmarkMinus } from 'lucide-react';
+import { ChevronLeft, Check, X, Hand, Shuffle, Volume2, Bookmark, BookmarkMinus, Eye, EyeOff } from 'lucide-react';
 import ProgressBar from '../../components/ui/ProgressBar';
 import { db } from '../../lib/db';
 import { speak } from '../../lib/speech';
@@ -371,6 +371,9 @@ const Flashcard = ({
 
   const char = card.character || wordOf(card) || '';
   const reading = card.pronunciation ?? readingOf(card) ?? '';
+  // The eye button in the session header hides the reading on the front of
+  // the card only; the back still shows it, so you can flip to check.
+  const frontReadingVisible = Boolean(prefs.showPinyin && reading) && prefs.showPinyinFront !== false;
   const wordLabel = char || 'word';
   const isBookmarked = isSaved === true;
   const isUnavailable = isSaved === null;
@@ -454,7 +457,7 @@ const Flashcard = ({
           {char}
         </h1>
         {kanaOf(card) && <p style={{ fontSize: '22px', color: '#0284C7', fontWeight: 600, margin: '8px 0 0 0' }}>{kanaOf(card)}</p>}
-        {prefs.showPinyin && reading && <p style={{ fontSize: '20px', color: '#38BDF8', fontFamily: 'var(--font-reading)', margin: '8px 0 0 0' }}>{reading}</p>}
+        {frontReadingVisible && <p style={{ fontSize: '20px', color: '#38BDF8', fontFamily: 'var(--font-reading)', margin: '8px 0 0 0' }}>{reading}</p>}
       </div>
 
       <div style={{
@@ -789,7 +792,7 @@ const shuffleCards = (list) => {
   return copy;
 };
 
-function snapshotLearnSession(allCards, { isTrialGuest, cardOrder, cardsPerSession }) {
+function snapshotLearnSession(allCards, { isTrialGuest, isGuest = isTrialGuest, cardOrder, cardsPerSession }) {
   const GUEST_TRIAL_SIZE = 30;
   const learnedWords = (() => {
     try { return db.get('learned_words'); } catch { return []; }
@@ -797,7 +800,9 @@ function snapshotLearnSession(allCards, { isTrialGuest, cardOrder, cardsPerSessi
   const studiedKeys = buildStudiedKeySet(learnedWords);
   return buildNormalSessionCards(allCards, studiedKeys, {
     shuffle: cardOrder === 'shuffle',
-    sessionSize: cardsPerSession,
+    // Signed in, a session is the whole level: keep swiping until you stop.
+    // Guests still get fixed-size sittings inside their free trial.
+    sessionSize: isGuest ? cardsPerSession : Number.POSITIVE_INFINITY,
     isGuest: isTrialGuest,
     guestTrialSize: GUEST_TRIAL_SIZE,
   });
@@ -813,7 +818,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
   const scrollOnly = gestureDebug && searchParams.get('gestureScrollOnly') === '1';
   const flatReveal = searchParams.get('gestureFlatReveal') === '1';
   const activeCourse = useCourse();
-  const { prefs } = usePreferences();
+  const { prefs, setPref } = usePreferences();
   const reducedMotion = useReducedMotion();
 
   const targetLevel = levelId || activeCourse.levels[0]?.id;
@@ -849,6 +854,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
       if (publishedCourse.isLoaded) {
         const result = snapshotLearnSession(publishedCourse.items, {
           isTrialGuest,
+          isGuest: isConfirmedGuest,
           cardOrder: prefs.cardOrder,
           cardsPerSession: prefs.cardsPerSession,
         });
@@ -860,6 +866,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
       const allCards = readSessionCards(db, { mode: 'learn', levelId: isAvailableCurriculum ? (course.levels[0]?.id || levelId) : levelId });
       const result = snapshotLearnSession(allCards, {
         isTrialGuest,
+        isGuest: isConfirmedGuest,
         cardOrder: prefs.cardOrder,
         cardsPerSession: prefs.cardsPerSession,
       });
@@ -875,6 +882,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
     if (isPublishedSession && publishedCourse.isLoaded) {
       const result = snapshotLearnSession(publishedCourse.items, {
         isTrialGuest,
+        isGuest: isConfirmedGuest,
         cardOrder: prefs.cardOrder,
         cardsPerSession: prefs.cardsPerSession,
       });
@@ -889,6 +897,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
       if (allCards.length > 0) {
         const result = snapshotLearnSession(allCards, {
           isTrialGuest,
+          isGuest: isConfirmedGuest,
           cardOrder: prefs.cardOrder,
           cardsPerSession: prefs.cardsPerSession,
         });
@@ -910,6 +919,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
       initializedRef.current = true;
       const result = snapshotLearnSession(publishedCourse.items, {
         isTrialGuest,
+        isGuest: isConfirmedGuest,
         cardOrder: prefs.cardOrder,
         cardsPerSession: prefs.cardsPerSession,
       });
@@ -921,7 +931,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
         });
       }
     }
-  }, [isPublishedSession, isUnavailableLevel, publishedCourse.isLoaded, publishedCourse.items, isTrialGuest, prefs.cardOrder, prefs.cardsPerSession]);
+  }, [isPublishedSession, isUnavailableLevel, publishedCourse.isLoaded, publishedCourse.items, isTrialGuest, isConfirmedGuest, prefs.cardOrder, prefs.cardsPerSession]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -1270,7 +1280,29 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
             </span>
           </div>
         </div>
-        <div style={{ width: '40px' }}></div>
+        {prefs.showPinyin ? (
+          <button
+            type="button"
+            onClick={() => setPref('showPinyinFront', prefs.showPinyinFront === false)}
+            aria-pressed={prefs.showPinyinFront === false ? 'false' : 'true'}
+            aria-label="Show pinyin on the front of the card"
+            title={prefs.showPinyinFront === false ? 'Show pinyin on the card front' : 'Hide pinyin on the card front'}
+            style={{
+              width: '40px', height: '40px', borderRadius: '50%',
+              backgroundColor: prefs.showPinyinFront === false ? '#E0F2FE' : '#FFFFFF',
+              color: prefs.showPinyinFront === false ? '#0284C7' : '#0369A1',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+              border: 'none', cursor: 'pointer', transition: 'background-color 0.2s, color 0.2s'
+            }}
+          >
+            {prefs.showPinyinFront === false
+              ? <EyeOff size={22} strokeWidth={2.5} />
+              : <Eye size={22} strokeWidth={2.5} />}
+          </button>
+        ) : (
+          <div style={{ width: '40px' }}></div>
+        )}
       </header>
 
       {bookmarkFeedback && (

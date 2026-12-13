@@ -8,6 +8,10 @@ export const DEFAULTS = Object.freeze({
 
   // Display
   showPinyin: true,
+  // Front of the flashcard only, toggled by the eye button on the card
+  // itself. The reading still shows on the back, so you can hide it to
+  // test yourself and then flip to check. Ignored when showPinyin is off.
+  showPinyinFront: true,
   showBurmese: true,
   translationLanguage: 'both', // english | burmese | both
 
