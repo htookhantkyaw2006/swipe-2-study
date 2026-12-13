@@ -11,7 +11,7 @@ import { readingOf, kanaOf, wordOf } from '../../lib/entry';
 import { speak } from '../../lib/speech';
 import { playWordAudio } from '../../lib/wordAudio';
 import { getLevelProgress } from '../../lib/vocabularyProgress';
-import { filterStudyWords } from '../../lib/studyWords';
+import { filterStudyWords, buildStudiedKeySet, studyWordKey } from '../../lib/studyWords';
 import { usePublishedCourse } from '../../lib/publishedContentContext';
 import { resolvePublishedCourseId } from '../../lib/publishedContentService';
 import { storageOwner } from '../../lib/storageOwner';
@@ -76,7 +76,9 @@ export default function LessonPicker() {
   const completed = progress.uniqueLearned;
   const totalWords = words.length > 0 ? words.length : (progress.words || level.words || 0);
   const pct = totalWords > 0 ? Math.min(100, Math.floor((completed / totalWords) * 100)) : 0;
-  const levelDone = completed >= totalWords && totalWords > 0;
+  // Which words already carry a right swipe, so the table can tick them off
+  // one by one instead of waiting for the whole level to be finished.
+  const studiedKeys = buildStudiedKeySet(db.get('learned_words'));
 
   const reviewCount = db.get('review_cards')?.length || 0;
   const savedCount = db.get('saved_words')?.length || 0;
@@ -488,6 +490,8 @@ export default function LessonPicker() {
                   const definition = course.script.listMeaning === 'burmese'
                     ? (word.burmese_definition || word.meaning_burmese)
                     : (word.definition || word.meaning_english);
+                  const wordKey = studyWordKey(word);
+                  const isLearned = wordKey !== null && studiedKeys.has(wordKey);
 
                   const cell = (extra) => ({
                     padding: '12px 10px', display: 'flex', alignItems: 'center',
@@ -504,7 +508,12 @@ export default function LessonPicker() {
                       style={{ display: 'contents' }}
                       onMouseOver={() => setHoverRow(idx)}
                       onMouseOut={() => setHoverRow(null)}
-                      onClick={(e) => handlePlayWord(e, word)}
+                      // Tapping a row starts swiping at that word. The speaker
+                      // button still plays the audio on its own.
+                      onClick={() => navigate(
+                        `/learn/session?level=${encodeURIComponent(level.id)}`
+                        + (wordKey ? `&from=${encodeURIComponent(wordKey)}` : '')
+                      )}
                     >
                       <div style={cell({ borderRight: '1px solid var(--color-border)', flexDirection: 'column', justifyContent: 'center', textAlign: 'center', fontWeight: 800, color: 'var(--color-primary-blue)' })}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -534,7 +543,7 @@ export default function LessonPicker() {
                         {definition}
                       </div>
                       <div style={cell({ justifyContent: 'center' })}>
-                        {levelDone ? (
+                        {isLearned ? (
                           <div style={{ width: '24px', height: '24px', borderRadius: '50%', backgroundColor: '#ECFDF5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <CheckCircle size={14} color="#10B981" strokeWidth={3} />
                           </div>

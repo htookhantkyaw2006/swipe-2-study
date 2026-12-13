@@ -10,7 +10,7 @@ import { usePreferences } from '../../lib/preferences';
 import { useCourse } from '../../lib/language';
 import { getCourse } from '../../courses';
 import { readingOf, textOf, kanaOf, fitFontCss, wordOf } from '../../lib/entry';
-import { readSessionCards, buildNormalSessionCards, buildStudiedKeySet, findSavedWord, buildSavedWordRecord } from '../../lib/studyWords';
+import { readSessionCards, buildNormalSessionCards, buildStudiedKeySet, studyWordKey, findSavedWord, buildSavedWordRecord } from '../../lib/studyWords';
 import { phraseCards } from '../../lib/phraseCards';
 import { recordWordAction } from '../../lib/vocabularyProgress';
 import { usePublishedCourse } from '../../lib/publishedContentContext';
@@ -792,12 +792,34 @@ const shuffleCards = (list) => {
   return copy;
 };
 
-function snapshotLearnSession(allCards, { isTrialGuest, isGuest = isTrialGuest, cardOrder, cardsPerSession }) {
+function snapshotLearnSession(allCards, { isTrialGuest, isGuest = isTrialGuest, cardOrder, cardsPerSession, fromKey = null }) {
   const GUEST_TRIAL_SIZE = 30;
   const learnedWords = (() => {
     try { return db.get('learned_words'); } catch { return []; }
   })();
   const studiedKeys = buildStudiedKeySet(learnedWords);
+
+  // Picked from the Browse Words table: begin at that word and keep every
+  // word after it in list order, swiped before or not, because choosing a
+  // starting point is a deliberate override. Guests stay inside their trial.
+  if (fromKey) {
+    const pool = isTrialGuest ? allCards.slice(0, Math.min(allCards.length, GUEST_TRIAL_SIZE)) : allCards;
+    const start = pool.findIndex((card) => studyWordKey(card) === fromKey);
+    if (start >= 0) {
+      const deck = pool.slice(start);
+      return {
+        cards: isGuest ? deck.slice(0, cardsPerSession) : deck,
+        totalActive: pool.length,
+        totalCourseActive: allCards.length,
+        totalStudied: 0,
+        allStudied: false,
+        allTrialStudied: false,
+        trialSize: isTrialGuest ? pool.length : 0,
+      };
+    }
+    // Word not in this pool (a guest tapping past the trial): fall through to
+    // the normal session rather than showing an empty deck.
+  }
   return buildNormalSessionCards(allCards, studiedKeys, {
     shuffle: cardOrder === 'shuffle',
     // Signed in, a session is the whole level: keep swiping until you stop.
@@ -812,6 +834,8 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const levelId = searchParams.get('level');
+  // Set by tapping a row in the Browse Words table: start swiping there.
+  const fromKey = searchParams.get('from');
   const gestureDebug = searchParams.get('gestureDebug') === '1';
   const [gestureDiagnostic, setGestureDiagnostic] = useState(null);
   const [scrollDiagnostic, setScrollDiagnostic] = useState(null);
@@ -855,6 +879,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
         const result = snapshotLearnSession(publishedCourse.items, {
           isTrialGuest,
           isGuest: isConfirmedGuest,
+          fromKey,
           cardOrder: prefs.cardOrder,
           cardsPerSession: prefs.cardsPerSession,
         });
@@ -867,6 +892,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
       const result = snapshotLearnSession(allCards, {
         isTrialGuest,
         isGuest: isConfirmedGuest,
+        fromKey,
         cardOrder: prefs.cardOrder,
         cardsPerSession: prefs.cardsPerSession,
       });
@@ -883,6 +909,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
       const result = snapshotLearnSession(publishedCourse.items, {
         isTrialGuest,
         isGuest: isConfirmedGuest,
+        fromKey,
         cardOrder: prefs.cardOrder,
         cardsPerSession: prefs.cardsPerSession,
       });
@@ -898,6 +925,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
         const result = snapshotLearnSession(allCards, {
           isTrialGuest,
           isGuest: isConfirmedGuest,
+          fromKey,
           cardOrder: prefs.cardOrder,
           cardsPerSession: prefs.cardsPerSession,
         });
@@ -920,6 +948,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
       const result = snapshotLearnSession(publishedCourse.items, {
         isTrialGuest,
         isGuest: isConfirmedGuest,
+        fromKey,
         cardOrder: prefs.cardOrder,
         cardsPerSession: prefs.cardsPerSession,
       });
@@ -931,7 +960,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
         });
       }
     }
-  }, [isPublishedSession, isUnavailableLevel, publishedCourse.isLoaded, publishedCourse.items, isTrialGuest, isConfirmedGuest, prefs.cardOrder, prefs.cardsPerSession]);
+  }, [isPublishedSession, isUnavailableLevel, publishedCourse.isLoaded, publishedCourse.items, isTrialGuest, isConfirmedGuest, fromKey, prefs.cardOrder, prefs.cardsPerSession]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
