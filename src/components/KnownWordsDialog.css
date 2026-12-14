@@ -1,0 +1,141 @@
+.known-words-dialog__container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 420px;
+}
+
+.known-words-dialog__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.known-words-dialog__badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background-color: #ECFDF5;
+  color: #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.known-words-dialog__title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-text-navy);
+  margin: 0;
+}
+
+.known-words-dialog__scope {
+  font-size: 0.8125rem;
+  color: var(--color-secondary-blue);
+  margin: 2px 0 0 0;
+}
+
+.known-words-dialog__count {
+  background-color: var(--color-ghost-blue);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+}
+
+.known-words-dialog__count-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-text-navy);
+  line-height: 1.1;
+}
+
+.known-words-dialog__count-label {
+  font-size: 0.8125rem;
+  color: var(--color-secondary-blue);
+  margin: 6px 0 0 0;
+}
+
+.known-words-dialog__level {
+  font-size: 0.8125rem;
+  color: var(--color-secondary-blue);
+  margin: 12px 0 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.known-words-dialog__note {
+  font-size: 0.8125rem;
+  color: var(--color-secondary-blue);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.known-words-dialog__warning {
+  background-color: #FEF2F2;
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 0.8125rem;
+  color: #991B1B;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.known-words-dialog__warning strong {
+  font-weight: 800;
+}
+
+.known-words-dialog__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background-color: #FEF2F2;
+  border-radius: 16px;
+  padding: 14px;
+  color: #991B1B;
+  font-size: 0.8125rem;
+}
+
+.known-words-dialog__error p {
+  margin: 0;
+}
+
+.known-words-dialog__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.known-words-dialog__btn {
+  min-width: 120px;
+  padding: 12px 20px;
+  border-radius: 100px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.known-words-dialog__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.known-words-dialog__btn--danger {
+  background-color: #EF4444;
+  color: #FFFFFF;
+}
+
+.known-words-dialog__btn--danger:hover:not(:disabled) {
+  background-color: #DC2626;
+}
+
+.known-words-dialog__btn--quiet {
+  background-color: var(--color-ghost-blue);
+  color: var(--color-text-navy);
+}
+
+.known-words-dialog__btn--quiet:hover:not(:disabled) {
+  background-color: var(--color-border);
+}

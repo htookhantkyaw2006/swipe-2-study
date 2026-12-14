@@ -329,9 +329,14 @@ test('LessonPicker: actual button clicks route through real router', () => {
   clickables[3].props.onClick();
   assert.equal(lastNavigatedTarget, '/learn/review', 'Review tile must route to /learn/review');
 
-  // 5. Saved tile -> navigates to /saved
+  // 5. Known tile -> opens the known-words dialog in place, no navigation
   lastNavigatedTarget = null;
   clickables[4].props.onClick();
+  assert.equal(lastNavigatedTarget, null, 'Known tile must stay on the page');
+
+  // 6. Saved tile -> navigates to /saved
+  lastNavigatedTarget = null;
+  clickables[5].props.onClick();
   assert.equal(lastNavigatedTarget, '/saved', 'Saved tile must route to /saved');
 });
 

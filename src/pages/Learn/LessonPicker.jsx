@@ -10,12 +10,14 @@ import { db } from '../../lib/db';
 import { readingOf, kanaOf, wordOf } from '../../lib/entry';
 import { speak } from '../../lib/speech';
 import { playWordAudio } from '../../lib/wordAudio';
-import { getLevelProgress } from '../../lib/vocabularyProgress';
+import { getLevelProgress, resetVocabularyProgress } from '../../lib/vocabularyProgress';
 import { filterStudyWords, buildStudiedKeySet, studyWordKey } from '../../lib/studyWords';
 import { usePublishedCourse } from '../../lib/publishedContentContext';
 import { resolvePublishedCourseId } from '../../lib/publishedContentService';
 import { storageOwner } from '../../lib/storageOwner';
 import { safeNavigateBack } from '../../lib/navigation';
+import { getActiveLanguageId } from '../../lib/activeLanguage';
+import KnownWordsDialog from '../../components/KnownWordsDialog.jsx';
 
 export default function LessonPicker() {
   const navigate = useNavigate();
@@ -67,6 +69,9 @@ export default function LessonPicker() {
 
   const [query, setQuery] = useState('');
   const [hoverRow, setHoverRow] = useState(null);
+  const [knownOpen, setKnownOpen] = useState(false);
+  const [knownResetPending, setKnownResetPending] = useState(false);
+  const [knownResetError, setKnownResetError] = useState(null);
 
   const curriculumTarget = isPublishedLevel
     ? (publishedCourse.isLoaded ? publishedCourse.items : 0)
@@ -139,6 +144,25 @@ export default function LessonPicker() {
     e.stopPropagation();
     activeAudioRef.current?.cancel();
     activeAudioRef.current = playWordAudio(word, { speakFn: speak });
+  };
+
+  // Clears the ticks for this course only, leaving saved words, the review
+  // queue and the other courses alone. Emptying the table is enough to reach
+  // the server as well: for a signed-in account storageOwner.setTable diffs
+  // the rows it replaces and flags each removed word as deleted in the same
+  // write, and the change event then starts the sync pass that pushes them.
+  const handleResetKnown = () => {
+    if (knownResetPending) return;
+    setKnownResetPending(true);
+    setKnownResetError(null);
+    try {
+      resetVocabularyProgress(db, getActiveLanguageId());
+      setKnownOpen(false);
+    } catch (err) {
+      setKnownResetError(err?.message || 'Could not reset known words. Please try again.');
+    } finally {
+      setKnownResetPending(false);
+    }
   };
 
   const stack = Boolean(course.script.stackReading);
@@ -411,7 +435,13 @@ export default function LessonPicker() {
                 </div>
               </div>
 
-              <div className="surface-card" style={{ padding: '20px', borderRadius: '24px', cursor: 'default', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {/* Opens the count of words ticked in this course, and the
+                  reset that empties the status column again. */}
+              <div
+                className="surface-card"
+                style={{ padding: '20px', borderRadius: '24px', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '20px' }}
+                onClick={() => { setKnownResetError(null); setKnownOpen(true); }}
+              >
                 <div style={{ width: '40px', height: '40px', borderRadius: '12px', backgroundColor: '#ECFDF5', color: '#10B981', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <CheckCircle2 size={20} strokeWidth={2.5} />
                 </div>
@@ -562,6 +592,20 @@ export default function LessonPicker() {
         </div>
 
       </div>
+
+      <KnownWordsDialog
+        open={knownOpen}
+        courseName={course.name}
+        levelName={level.name}
+        knownInCourse={studiedKeys.size}
+        knownInLevel={completed}
+        levelTotal={totalWords}
+        isGuest={storageOwner.getOwner() === null}
+        pending={knownResetPending}
+        error={knownResetError}
+        onConfirmReset={handleResetKnown}
+        onClose={() => { if (!knownResetPending) { setKnownOpen(false); setKnownResetError(null); } }}
+      />
 
     </div>
   );

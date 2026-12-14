@@ -505,8 +505,9 @@ test('Corrupt bytes preserved and storage-read failures surfaced', async () => {
   }
 });
 
-test('Retry UI disables the opposite choice and pending dismissal', () => {
-  // 1. Retry merge: merge button enabled, account-only button disabled, Decide later enabled
+test('Retry UI offers only the pending choice, and blocks dismissal while pending', () => {
+  // 1. Retry merge: the merge button carries on, the opposite choice is not
+  //    offered at all, Decide later stays open
   {
     const html = renderToString(React.createElement(GuestImportDialog, {
       open: true,
@@ -516,19 +517,19 @@ test('Retry UI disables the opposite choice and pending dismissal', () => {
       retryChoice: 'merge',
     }));
 
-    assert.ok(html.includes('Resume guest learning import'));
-    assert.ok(html.includes('Retry merging guest data'));
+    assert.ok(html.includes('Finish adding your guest progress'));
+    assert.ok(html.includes('Finish adding them'));
+    // The opposite choice is absent, not shown greyed out beside it
+    assert.ok(!html.includes('guest-import-dialog__btn--account-only'));
     // Merge button is not disabled
     assert.ok(!html.includes('guest-import-dialog__btn--merge" disabled=""'));
-    // Account-only button is disabled
-    assert.ok(html.includes('guest-import-dialog__btn--account-only" disabled=""'));
     // Decide later is enabled
     assert.ok(!html.includes('guest-import-dialog__btn--later" disabled=""'));
     // Close button is enabled
     assert.ok(!html.includes('guest-import-dialog__close-btn" aria-label="Close dialog" disabled=""'));
   }
 
-  // 2. Retry account-only: merge button disabled, account-only enabled, empty summary honest
+  // 2. Retry account-only: the mirror image, and an empty summary stays honest
   {
     const html = renderToString(React.createElement(GuestImportDialog, {
       open: true,
@@ -538,17 +539,15 @@ test('Retry UI disables the opposite choice and pending dismissal', () => {
       retryChoice: 'account-only',
     }));
 
-    assert.ok(html.includes('Resume guest learning import'));
-    assert.ok(html.includes('Retry using account data only'));
-    // Merge button is disabled
-    assert.ok(html.includes('guest-import-dialog__btn--merge" disabled=""'));
-    // Account-only button is not disabled
+    assert.ok(html.includes('Finish keeping your guest progress out'));
+    assert.ok(html.includes('Finish leaving them out'));
+    assert.ok(!html.includes('guest-import-dialog__btn--merge'));
     assert.ok(!html.includes('guest-import-dialog__btn--account-only" disabled=""'));
     // Empty summary does not invent counts
-    assert.ok(html.includes('No records to merge (keeping account data separate).'));
+    assert.ok(html.includes('Nothing to add'));
   }
 
-  // 3. Pending state: all buttons and dismissal disabled
+  // 3. Pending state: the offered button and dismissal are all disabled
   {
     const html = renderToString(React.createElement(GuestImportDialog, {
       open: true,
@@ -559,7 +558,6 @@ test('Retry UI disables the opposite choice and pending dismissal', () => {
     }));
 
     assert.ok(html.includes('guest-import-dialog__btn--merge" disabled=""'));
-    assert.ok(html.includes('guest-import-dialog__btn--account-only" disabled=""'));
     assert.ok(html.includes('guest-import-dialog__btn--later" disabled=""'));
     assert.ok(html.includes('guest-import-dialog__close-btn" aria-label="Close dialog" disabled=""'));
     assert.ok(html.includes('Please wait…'));

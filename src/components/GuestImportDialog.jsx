@@ -5,9 +5,13 @@ import './GuestImportDialog.css';
 /**
  * GuestImportDialog
  *
- * Isolated choice dialog for learners signing in with existing guest data.
- * Prompts the learner to either merge guest study records into their
- * authenticated account or use their account data only.
+ * Asks the one question a learner signing in with guest data has to answer:
+ * do those words join this account, or not?
+ *
+ * A retry is not that question. The choice was made last time and the service
+ * holds it; only finishing it is left. So a retry shows the one button that
+ * carries on, never the other greyed out beside it, which read as a choice the
+ * learner was being refused.
  *
  * All state, persistence, sync, and routing are owned by the parent.
  *
@@ -22,6 +26,16 @@ import './GuestImportDialog.css';
  * - isRetry: boolean (true when retrying an unresolved durable request)
  * - retryChoice: 'merge' | 'account-only' | null (the immutable choice of the unresolved request)
  */
+
+function count(value, one, many) {
+  const n = value ?? 0;
+  return (
+    <span className="guest-import-dialog__stat">
+      <strong>{n}</strong> {n === 1 ? one : many}
+    </span>
+  );
+}
+
 export default function GuestImportDialog({
   open = false,
   summary = [],
@@ -49,11 +63,29 @@ export default function GuestImportDialog({
   };
 
   const records = Array.isArray(summary) ? summary : [];
-  const dialogLabel = isRetry ? 'Resume guest learning import' : 'Bring your guest learning with you';
+
+  const resuming = isRetry && retryChoice;
+  const title = !resuming
+    ? 'Add your guest progress to this account?'
+    : (retryChoice === 'merge'
+      ? 'Finish adding your guest progress'
+      : 'Finish keeping your guest progress out');
+
+  const intro = !resuming
+    ? 'You studied these before signing in, so they are saved on this device and not in your account yet.'
+    : (retryChoice === 'merge'
+      ? 'You chose to add them last time and it did not finish. Nothing was lost — you can pick up where you left off.'
+      : 'You chose to leave them out last time and it did not finish. Nothing was lost — you can confirm that again.');
+
+  // The thing most worth knowing is that neither answer throws anything away.
+  // On a retry the intro has already said so, so it is not repeated.
+  const reassurance = resuming
+    ? null
+    : 'Your guest records are kept on this device either way, so nothing is lost.';
 
   return (
     <AppDialog
-      label={dialogLabel}
+      label={title}
       onClose={handleClose}
       className="guest-import-dialog"
     >
@@ -63,7 +95,7 @@ export default function GuestImportDialog({
             <Sparkles size={20} />
           </div>
           <div className="guest-import-dialog__header-text">
-            <h2 className="guest-import-dialog__title">{dialogLabel}</h2>
+            <h2 className="guest-import-dialog__title">{title}</h2>
           </div>
           <button
             type="button"
@@ -76,14 +108,8 @@ export default function GuestImportDialog({
           </button>
         </div>
 
-        <p className="guest-import-dialog__intro">
-          {isRetry
-            ? (retryChoice === 'merge'
-              ? 'A previous request to merge guest study records was interrupted. You can retry merging your data now or decide later.'
-              : 'A previous request to keep guest records separate was interrupted. You can retry confirming this decision now or decide later.')
-            : 'We found guest study records on this device. Add them to this account’s data here, or keep the account’s current data separate?'}
-        </p>
-        <p className="guest-import-dialog__device-note">Learning data stays on this device. Cloud sync is not available yet. Your original guest records will be kept.</p>
+        <p className="guest-import-dialog__intro">{intro}</p>
+        {reassurance && <p className="guest-import-dialog__device-note">{reassurance}</p>}
 
         {error && (
           <div className="guest-import-dialog__error" role="alert">
@@ -91,7 +117,7 @@ export default function GuestImportDialog({
             <span>{error}</span>
           </div>
         )}
-        {error && onReload && <button type="button" className="guest-import-dialog__reload" disabled={pending} onClick={onReload}>Recheck guest data</button>}
+        {error && onReload && <button type="button" className="guest-import-dialog__reload" disabled={pending} onClick={onReload}>Check again</button>}
 
         {pending && (
           <div className="guest-import-dialog__pending" role="status" aria-live="polite">
@@ -111,61 +137,55 @@ export default function GuestImportDialog({
                   {item.languageLabel || item.languageId || 'Language course'}
                 </div>
                 <div className="guest-import-dialog__summary-stats">
-                  <span className="guest-import-dialog__stat">
-                    <strong>{item.savedWords ?? 0}</strong> saved words
-                  </span>
+                  {count(item.savedWords, 'saved word', 'saved words')}
                   <span className="guest-import-dialog__stat-divider" aria-hidden="true">•</span>
-                  <span className="guest-import-dialog__stat">
-                    <strong>{item.reviewWords ?? 0}</strong> review words
-                  </span>
+                  {count(item.reviewWords, 'review word', 'review words')}
                   <span className="guest-import-dialog__stat-divider" aria-hidden="true">•</span>
-                  <span className="guest-import-dialog__stat">
-                    <strong>{item.progressRecords ?? 0}</strong> progress records
-                  </span>
+                  {count(item.progressRecords, 'word studied', 'words studied')}
                 </div>
               </div>
             ))
           ) : (
             <div className="guest-import-dialog__summary-empty">
-              {isRetry && retryChoice === 'account-only'
-                ? 'No records to merge (keeping account data separate).'
+              {resuming && retryChoice === 'account-only'
+                ? 'Nothing to add — your account keeps the data it already has.'
                 : 'No guest study records found on this device.'}
             </div>
           )}
         </div>
 
         <div className="guest-import-dialog__actions">
-          <div className="guest-import-dialog__action-group">
-            <button
-              type="button"
-              className="btn-primary guest-import-dialog__btn guest-import-dialog__btn--merge"
-              disabled={pending || (isRetry && retryChoice === 'account-only')}
-              onClick={() => handleChoose('merge')}
-            >
-              {isRetry && retryChoice === 'merge' ? 'Retry merging guest data' : 'Merge guest data'}
-            </button>
-            <p className="guest-import-dialog__action-hint">
-              {isRetry && retryChoice === 'account-only'
-                ? 'An unconfirmed request to keep account data separate is pending.'
-                : 'Combine guest words and progress with this account’s data on this device. Existing account records take priority.'}
-            </p>
-          </div>
+          {(!resuming || retryChoice === 'merge') && (
+            <div className="guest-import-dialog__action-group">
+              <button
+                type="button"
+                className="btn-primary guest-import-dialog__btn guest-import-dialog__btn--merge"
+                disabled={pending}
+                onClick={() => handleChoose('merge')}
+              >
+                {resuming ? 'Finish adding them' : 'Add them to my account'}
+              </button>
+              <p className="guest-import-dialog__action-hint">
+                These words join this account. Where a word is in both, the one already in your account is kept.
+              </p>
+            </div>
+          )}
 
-          <div className="guest-import-dialog__action-group">
-            <button
-              type="button"
-              className="btn-secondary guest-import-dialog__btn guest-import-dialog__btn--account-only"
-              disabled={pending || (isRetry && retryChoice === 'merge')}
-              onClick={() => handleChoose('account-only')}
-            >
-              {isRetry && retryChoice === 'account-only' ? 'Retry using account data only' : 'Use account data only'}
-            </button>
-            <p className="guest-import-dialog__action-hint">
-              {isRetry && retryChoice === 'merge'
-                ? 'An unconfirmed request to merge guest records is pending.'
-                : 'Leave guest records separate and keep using this account’s current data on this device.'}
-            </p>
-          </div>
+          {(!resuming || retryChoice === 'account-only') && (
+            <div className="guest-import-dialog__action-group">
+              <button
+                type="button"
+                className={`${resuming ? 'btn-primary' : 'btn-secondary'} guest-import-dialog__btn guest-import-dialog__btn--account-only`}
+                disabled={pending}
+                onClick={() => handleChoose('account-only')}
+              >
+                {resuming ? 'Finish leaving them out' : 'Leave them out'}
+              </button>
+              <p className="guest-import-dialog__action-hint">
+                Your account carries on with the data it already has.
+              </p>
+            </div>
+          )}
 
           <div className="guest-import-dialog__action-group guest-import-dialog__action-group--later">
             <button
@@ -176,6 +196,9 @@ export default function GuestImportDialog({
             >
               Decide later
             </button>
+            <p className="guest-import-dialog__action-hint">
+              Nothing changes, and you will be asked again next time.
+            </p>
           </div>
         </div>
       </div>
