@@ -3,12 +3,14 @@ import { getSupabaseClient } from './supabase.js';
 export const SUPPORTED_PUBLISHED_COURSES = Object.freeze({
   'zh-hsk1': { courseId: 'zh-hsk1', languageId: 'zh', levelId: 'HSK1' },
   'zh-hsk2': { courseId: 'zh-hsk2', languageId: 'zh', levelId: 'HSK2' },
+  'zh-hsk3': { courseId: 'zh-hsk3', languageId: 'zh', levelId: 'HSK3' },
   'ja-n5': { courseId: 'ja-n5', languageId: 'ja', levelId: 'N5' },
 });
 
 const LESSON_NAMES = Object.freeze({
   'zh-hsk1': 'HSK 1 Vocabulary',
   'zh-hsk2': 'HSK 2 Vocabulary',
+  'zh-hsk3': 'HSK 3 Vocabulary',
   'ja-n5': 'JLPT N5 Vocabulary',
 });
 
@@ -24,17 +26,11 @@ export function resolvePublishedCourseId(languageId, levelId) {
   if (lvl === 'N5' || lvl === 'JLPT N5' || lvl === 'JLPTN5') {
     return 'ja-n5';
   }
-  if (lvl === 'HSK1' || lvl === 'HSK 1') {
-    return 'zh-hsk1';
-  }
-  if (lvl === 'HSK2' || lvl === 'HSK 2') {
-    return 'zh-hsk2';
-  }
-  if (lang === 'zh' && lvl === '1') {
-    return 'zh-hsk1';
-  }
-  if (lang === 'zh' && lvl === '2') {
-    return 'zh-hsk2';
+  // HSK levels: 'HSK3', 'HSK 3', or a bare '3' for Chinese, if that level is supported
+  const hskMatch = lvl.match(/^HSK ?(\d)$/) || (lang === 'zh' ? lvl.match(/^(\d)$/) : null);
+  if (hskMatch) {
+    const courseId = `zh-hsk${hskMatch[1]}`;
+    return SUPPORTED_PUBLISHED_COURSES[courseId] ? courseId : null;
   }
   if (lang === 'ja' && lvl === '5') {
     return 'ja-n5';

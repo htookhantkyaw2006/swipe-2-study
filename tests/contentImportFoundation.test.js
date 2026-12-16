@@ -74,6 +74,7 @@ before(async () => {
     '../supabase/migrations/20261030000300_consistent_publication_reads.sql',
     '../supabase/migrations/20261102000200_vocabulary_japanese_fields.sql',
     '../supabase/migrations/20261216000100_add_course_zh_hsk2.sql',
+    '../supabase/migrations/20261216000200_add_course_zh_hsk3.sql',
   ];
   for (const file of migrationFiles) {
     const sql = await readFile(new URL(file, import.meta.url), 'utf8');
@@ -90,22 +91,26 @@ after(async () => {
   await db.close();
 });
 
-test('1. Course scope restriction: only zh-hsk1, zh-hsk2 and ja-n5 permitted', async () => {
+test('1. Course scope restriction: only zh-hsk1, zh-hsk2, zh-hsk3 and ja-n5 permitted', async () => {
   assert.equal(SUPPORTED_COURSES.has('zh-hsk1'), true);
   assert.equal(SUPPORTED_COURSES.has('zh-hsk2'), true);
   assert.equal(SUPPORTED_COURSES.has('ja-n5'), true);
-  assert.equal(SUPPORTED_COURSES.has('zh-hsk3'), false);
+  assert.equal(SUPPORTED_COURSES.has('zh-hsk3'), true);
+  assert.equal(SUPPORTED_COURSES.has('zh-hsk4'), false);
   assert.equal(SUPPORTED_COURSES.has('es-a1'), false);
 
-  // The HSK 2 migration creates the course unpublished
-  const hsk2 = await db.query("select level_id, is_published from public.courses where id = 'zh-hsk2'");
-  assert.deepEqual(hsk2.rows, [{ level_id: 'HSK2', is_published: false }]);
+  // The HSK 2 and HSK 3 migrations create the courses unpublished
+  const added = await db.query("select id, level_id, is_published from public.courses where id in ('zh-hsk2', 'zh-hsk3') order by id");
+  assert.deepEqual(added.rows, [
+    { id: 'zh-hsk2', level_id: 'HSK2', is_published: false },
+    { id: 'zh-hsk3', level_id: 'HSK3', is_published: false },
+  ]);
 
   // Inserting unsupported course violates CHECK constraint
   await assert.rejects(
     async () => {
       await db.query(
-        "insert into public.courses (id, language, level_id, title) values ('zh-hsk3', 'zh', 'HSK3', 'Chinese HSK 3')"
+        "insert into public.courses (id, language, level_id, title) values ('zh-hsk4', 'zh', 'HSK4', 'Chinese HSK 4')"
       );
     },
     /courses_supported_scope/
