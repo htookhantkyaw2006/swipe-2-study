@@ -5,7 +5,7 @@ import { createStorageOwner } from '../src/lib/storageOwner.js';
 import { createLocalDatabase } from '../src/lib/localDatabase.js';
 import { readSyncState, recordKey } from '../src/lib/cloudSyncState.js';
 import { createOnlineSyncService } from '../src/lib/onlineSyncService.js';
-import { resetVocabularyProgress } from '../src/lib/vocabularyProgress.js';
+import { resetVocabularyProgress, resetLevelProgress } from '../src/lib/vocabularyProgress.js';
 
 const OWNER = '11111111-1111-4111-8111-111111111111';
 
@@ -22,13 +22,13 @@ function createMemoryStorage(initial = {}) {
   };
 }
 
-function learnedWord(character, pronunciation) {
+function learnedWord(character, pronunciation, level = 'HSK1') {
   const stamp = '2026-12-13T00:00:00.000Z';
   return {
     id: `pw_${character}`,
     character,
     pronunciation,
-    level: 'HSK1',
+    level,
     seen: 1,
     last_action: 'swipe_right',
     status: 'known',
@@ -154,4 +154,73 @@ test('A guest reset stays on the device, with no cloud state written', () => {
   assert.deepEqual(db.get('learned_words'), []);
   const cloudKeys = [...storage._map.keys()].filter(k => k.includes('cloud_sync_state'));
   assert.deepEqual(cloudKeys, [], 'a guest reset writes no sync state');
+});
+
+// ---------------------------------------------------------------------------
+// The Known card resets one level at a time: resetting HSK 2 leaves HSK 1 and
+// HSK 3 as they were.
+// ---------------------------------------------------------------------------
+test('Level reset clears only the open HSK level', () => {
+  const { db } = setup();
+
+  db.setFor('zh', 'learned_words', [
+    learnedWord('爱', 'ài', 'HSK1'),
+    learnedWord('吧', 'ba', 'HSK2'),
+    learnedWord('白', 'bái', 'HSK2'),
+    learnedWord('阿姨', 'āyí', 'HSK3'),
+  ]);
+
+  const removed = resetLevelProgress(db, {
+    language: 'zh',
+    levelId: 'HSK2',
+    items: [
+      { id: 'zh-hsk2-ba', written_form: '吧', reading: 'ba' },
+      { id: 'zh-hsk2-bai', written_form: '白', reading: 'bái' },
+    ],
+  });
+
+  assert.equal(removed, 2);
+  assert.deepEqual(
+    db.getFor('zh', 'learned_words').map(w => w.character).sort(),
+    ['爱', '阿姨'].sort(),
+    'HSK 1 and HSK 3 keep their known words'
+  );
+});
+
+test('Level reset also finds a word of the level recorded without its level', () => {
+  const { db } = setup();
+
+  db.setFor('zh', 'learned_words', [
+    { ...learnedWord('吧', 'ba', 'HSK2'), level: 'unknown' },
+    learnedWord('爱', 'ài', 'HSK1'),
+  ]);
+
+  resetLevelProgress(db, {
+    language: 'zh',
+    levelId: 'HSK2',
+    items: [{ id: 'zh-hsk2-ba', written_form: '吧', reading: 'ba' }],
+  });
+
+  assert.deepEqual(db.getFor('zh', 'learned_words').map(w => w.character), ['爱']);
+});
+
+test('Level reset queues cloud deletions only for that level', () => {
+  const { storage, storageOwner, db } = setup();
+
+  db.set('learned_words', [learnedWord('爱', 'ài', 'HSK1'), learnedWord('吧', 'ba', 'HSK2')]);
+  resetLevelProgress(db, { language: 'zh', levelId: 'HSK2', items: [] });
+
+  const { state } = readSyncState(storage, storageOwner.getOwner());
+  assert.equal(state.records[recordKey('zh', 'learned_words', '吧', 'ba')]?.status, 'deleted');
+  assert.notEqual(state.records[recordKey('zh', 'learned_words', '爱', 'ài')]?.status, 'deleted');
+});
+
+test('Level reset with nothing in the level changes nothing', () => {
+  const { db } = setup();
+
+  db.set('learned_words', [learnedWord('爱', 'ài', 'HSK1')]);
+  const removed = resetLevelProgress(db, { language: 'zh', levelId: 'HSK4', items: [] });
+
+  assert.equal(removed, 0);
+  assert.equal(db.get('learned_words').length, 1);
 });

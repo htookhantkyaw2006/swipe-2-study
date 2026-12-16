@@ -6,16 +6,15 @@ import './KnownWordsDialog.css';
 /**
  * KnownWordsDialog
  *
- * Opened from the Known card. Says how many words of this course carry a right
- * swipe, and offers to clear them, which empties the status column in the
- * Browse Words table. Confirmation is a second step inside the same dialog, so
- * the count is still on screen when the warning is read.
+ * Opened from the Known card. Says how many words of this level (for example
+ * HSK 2) carry a right swipe, and offers to clear them, which empties their
+ * ticks in the Browse Words table. Other levels are left alone. Confirmation is
+ * a second step inside the same dialog, so the count is still on screen when
+ * the warning is read.
  */
 export default function KnownWordsDialog({
   open = false,
-  courseName = '',
   levelName = '',
-  knownInCourse = 0,
   knownInLevel = 0,
   levelTotal = 0,
   isGuest = true,
@@ -47,7 +46,8 @@ export default function KnownWordsDialog({
     if (onClose) onClose();
   };
 
-  const nothingToClear = knownInCourse === 0;
+  const nothingToClear = knownInLevel === 0;
+  const levelLabel = levelName || 'this level';
 
   return (
     <AppDialog
@@ -63,20 +63,20 @@ export default function KnownWordsDialog({
           </div>
           <div>
             <h2 className="known-words-dialog__title">Known words</h2>
-            {courseName ? (
-              <p className="known-words-dialog__scope">{courseName}</p>
+            {levelName ? (
+              <p className="known-words-dialog__scope">{levelName}</p>
             ) : null}
           </div>
         </div>
 
         <div className="known-words-dialog__count">
-          <div className="known-words-dialog__count-value">{knownInCourse.toLocaleString()}</div>
+          <div className="known-words-dialog__count-value">{knownInLevel.toLocaleString()}</div>
           <p className="known-words-dialog__count-label">
-            {knownInCourse === 1 ? 'word marked known' : 'words marked known'}
+            {knownInLevel === 1 ? 'word marked known' : 'words marked known'}
           </p>
-          {levelName && levelTotal > 0 ? (
+          {levelTotal > 0 ? (
             <p className="known-words-dialog__level">
-              {knownInLevel.toLocaleString()} of {levelTotal.toLocaleString()} in {levelName}
+              {knownInLevel.toLocaleString()} of {levelTotal.toLocaleString()} in {levelLabel}
             </p>
           ) : null}
         </div>
@@ -88,13 +88,13 @@ export default function KnownWordsDialog({
           </p>
         ) : (
           <p className="known-words-dialog__warning">
-            <strong>This clears every tick in {courseName || 'this course'}.</strong>{' '}
-            Your level progress goes back to zero and swipe sessions start from the
+            <strong>This clears every tick in {levelLabel}.</strong>{' '}
+            Its progress goes back to zero and its swipe sessions start from the
             beginning again.{' '}
             {isGuest
               ? 'It applies to this device.'
               : 'It applies to your account, so it reaches your other devices too.'}{' '}
-            Saved words, your review queue and your other courses are left alone.
+            Your other levels, saved words and review queue are left alone.
             This cannot be undone.
           </p>
         )}
@@ -145,7 +145,7 @@ export default function KnownWordsDialog({
               >
                 {pending
                   ? 'Resetting…'
-                  : `Reset ${knownInCourse.toLocaleString()} ${knownInCourse === 1 ? 'word' : 'words'}`}
+                  : `Reset ${knownInLevel.toLocaleString()} ${knownInLevel === 1 ? 'word' : 'words'}`}
               </button>
             </>
           )}

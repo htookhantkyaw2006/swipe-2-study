@@ -338,3 +338,60 @@ export function resetVocabularyProgress(database, language = null) {
   }
 }
 
+const normalizeLevelId = (value) =>
+  typeof value === 'string' ? value.replace(/[^a-z0-9]/giu, '').toLowerCase() : '';
+
+/**
+ * Clears the swipe records of one level only (for example HSK 2), leaving the
+ * other levels of the course as they are. A record belongs to the level when
+ * it was recorded there, or when it is one of the level's words (matched by
+ * id, or by written form + reading the same way getLevelProgress counts it).
+ * Returns how many records were removed.
+ */
+export function resetLevelProgress(database, { language = null, levelId = null, items = [] } = {}) {
+  if (!database) return 0;
+  const learnedWords = getLearnedWords(database, language);
+  if (!Array.isArray(learnedWords) || learnedWords.length === 0) return 0;
+
+  const level = normalizeLevelId(levelId);
+  const ids = new Set();
+  const keys = new Set();
+  const naturalKeys = new Set();
+  for (const item of Array.isArray(items) ? items : []) {
+    if (!item || typeof item !== 'object') continue;
+    if (item.id) {
+      ids.add(String(item.id));
+      ids.add(`pw_${item.id}`);
+    }
+    const key = studyWordKey(item);
+    if (key) keys.add(key);
+    const written = item.character || item.written_form || wordOf(item);
+    const reading = (item.pronunciation ?? item.reading ?? readingOf(item) ?? '').trim().toLowerCase();
+    if (written && !HOMONYM_SENSE_WORDS.has(written)) naturalKeys.add(`${written}:${reading}`);
+  }
+
+  const belongsToLevel = (row) => {
+    if (!row || typeof row !== 'object') return false;
+    if (level && normalizeLevelId(row.level) === level) return true;
+    const rawId = row.id ? String(row.id) : null;
+    const bareId = rawId && rawId.startsWith('pw_') ? rawId.slice(3) : null;
+    const cardId = row.card_id ? String(row.card_id) : null;
+    if ((rawId && ids.has(rawId)) || (bareId && ids.has(bareId)) || (cardId && ids.has(cardId))) return true;
+    const key = studyWordKey(row);
+    if (key && keys.has(key)) return true;
+    const written = wordOf(row);
+    const reading = (row.pronunciation ?? readingOf(row) ?? '').trim().toLowerCase();
+    return Boolean(written && !HOMONYM_SENSE_WORDS.has(written) && naturalKeys.has(`${written}:${reading}`));
+  };
+
+  const kept = learnedWords.filter((row) => !belongsToLevel(row));
+  const removed = learnedWords.length - kept.length;
+  if (removed === 0) return 0;
+  if (language) {
+    database.setFor(language, 'learned_words', kept);
+  } else {
+    database.set('learned_words', kept);
+  }
+  return removed;
+}
+

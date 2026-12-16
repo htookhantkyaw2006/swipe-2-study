@@ -10,7 +10,7 @@ import { db } from '../../lib/db';
 import { readingOf, kanaOf, wordOf } from '../../lib/entry';
 import { speak } from '../../lib/speech';
 import { playWordAudio } from '../../lib/wordAudio';
-import { getLevelProgress, resetVocabularyProgress } from '../../lib/vocabularyProgress';
+import { getLevelProgress, resetLevelProgress } from '../../lib/vocabularyProgress';
 import { filterStudyWords, buildStudiedKeySet, studyWordKey } from '../../lib/studyWords';
 import { usePublishedCourse } from '../../lib/publishedContentContext';
 import { resolvePublishedCourseId } from '../../lib/publishedContentService';
@@ -147,17 +147,18 @@ export default function LessonPicker() {
     activeAudioRef.current = playWordAudio(word, { speakFn: speak });
   };
 
-  // Clears the ticks for this course only, leaving saved words, the review
-  // queue and the other courses alone. Emptying the table is enough to reach
-  // the server as well: for a signed-in account storageOwner.setTable diffs
-  // the rows it replaces and flags each removed word as deleted in the same
-  // write, and the change event then starts the sync pass that pushes them.
+  // Clears the ticks for this level only (HSK 2 leaves HSK 1 and HSK 3 alone),
+  // as well as saved words and the review queue. Writing the shorter table is
+  // enough to reach the server as well: for a signed-in account
+  // storageOwner.setTable diffs the rows it replaces and flags each removed
+  // word as deleted in the same write, and the change event then starts the
+  // sync pass that pushes them.
   const handleResetKnown = () => {
     if (knownResetPending) return;
     setKnownResetPending(true);
     setKnownResetError(null);
     try {
-      resetVocabularyProgress(db, getActiveLanguageId());
+      resetLevelProgress(db, { language: getActiveLanguageId(), levelId: level.id, items: words });
       setKnownOpen(false);
     } catch (err) {
       setKnownResetError(err?.message || 'Could not reset known words. Please try again.');
@@ -436,8 +437,8 @@ export default function LessonPicker() {
                 </div>
               </div>
 
-              {/* Opens the count of words ticked in this course, and the
-                  reset that empties the status column again. */}
+              {/* Opens the count of words ticked in this level, and the
+                  reset that clears them again. */}
               <div
                 className="surface-card"
                 style={{ padding: '20px', borderRadius: '24px', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '20px' }}
@@ -597,9 +598,7 @@ export default function LessonPicker() {
 
       <KnownWordsDialog
         open={knownOpen}
-        courseName={course.name}
         levelName={level.name}
-        knownInCourse={studiedKeys.size}
         knownInLevel={completed}
         levelTotal={totalWords}
         isGuest={storageOwner.getOwner() === null}
