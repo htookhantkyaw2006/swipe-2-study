@@ -3,7 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import {
   Settings as SettingsIcon, Flame, BookOpen,
   LogOut, Trash2, Languages, Volume2, Crown,
-  FolderInput, AlertCircle, RefreshCw, KeyRound, Target, MessageSquare
+  AlertCircle, RefreshCw, KeyRound, Target, MessageSquare
 } from 'lucide-react';
 import { SettingsGroup, SettingsRow, ToggleSwitch, OptionSheet } from '../components/ui/SettingsControls';
 import { LanguageSheet } from '../components/ui/LanguageSwitcher';
@@ -13,7 +13,6 @@ import { useAuth } from '../lib/useAuth.js';
 import { useProfile, displayName, initialsOf } from '../lib/profile.js';
 import { useAvatarUrl } from '../lib/useAvatarUrl.js';
 import { db } from '../lib/db';
-import { useGuestImport } from '../lib/useGuestImport.js';
 import { storageOwner } from '../lib/storageOwner.js';
 import { getSupabaseClient } from '../lib/supabase.js';
 import { isAccountDeletionEnabled } from '../lib/accountDeletionGate.js';
@@ -48,7 +47,6 @@ export default function Profile() {
   } = useAuth();
   const { profile, loading: profileLoading, error: profileError, retry: retryProfile } = useProfile();
   const photo = useAvatarUrl(profile?.avatar_path);
-  const guestImport = useGuestImport();
   const streak = useStudyStreak();
 
   const [swipedCount, setSwipedCount] = useState(0);
@@ -531,18 +529,8 @@ export default function Profile() {
           title="All settings"
           subtitle="Display, audio, data and more"
           onClick={() => navigate('/settings')}
-          isLast={!guestImport?.available}
+          isLast
         />
-        {guestImport?.available && (
-          <SettingsRow
-            icon={FolderInput}
-            iconGradient="linear-gradient(135deg, #FDBA74 0%, #EA580C 100%)"
-            title="Import guest learning"
-            subtitle="Merge earlier guest words on this device"
-            onClick={guestImport.openGuestImport}
-            isLast
-          />
-        )}
       </SettingsGroup>
 
       {/* Support & Actions */}

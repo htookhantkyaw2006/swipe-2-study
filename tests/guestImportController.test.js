@@ -5,7 +5,8 @@ import { createGuestImportController, guestImportRouteAllowed } from '../src/lib
 const A = { id: '11111111-1111-4111-8111-111111111111', generation: 1 };
 const B = { id: '22222222-2222-4222-8222-222222222222', generation: 2 };
 const deferred = () => { let resolve; const promise = new Promise(done => { resolve = done; }); return { promise, resolve }; };
-const offer = ownerId => Object.freeze({ ownerId, status: 'available', persistence: 'device-only', summary: [] });
+const offer = (ownerId, extra = {}) => Object.freeze({ ownerId, status: 'available', persistence: 'device-only', summary: [], ...extra });
+const nothing = ownerId => ({ ownerId, status: 'nothing-to-import', persistence: 'device-only' });
 function fixture() {
   let inspect = async () => offer(A.id);
   let choose = async (_, choice) => ({ status: 'saved', choice, persistence: 'device-only' });
@@ -18,250 +19,176 @@ function fixture() {
   return { controller, calls, inspect: fn => { inspect = fn; }, choose: fn => { choose = fn; } };
 }
 
-test('automatic inspection happens once per account lifecycle and dismissal is never a data choice', async () => {
-  const f = fixture();
-  await f.controller.inspect({ automatic: true });
-  assert.equal(f.controller.getState().open, true);
-  f.controller.close();
-  await f.controller.inspect({ automatic: true });
-  assert.equal(f.calls.inspect, 1);
-  assert.equal(f.calls.choices.length, 0);
-  assert.equal(f.controller.getState().open, false);
-  await f.controller.inspect();
-  assert.equal(f.calls.inspect, 2, 'Profile can reopen a deferred choice');
-  assert.equal(f.controller.getState().open, true);
-});
-
-test('choice passes the opaque offer unchanged and refreshes learning views only after confirmed local save', async () => {
+test('guest learning is merged on sign-in without asking, once per account', async () => {
   const f = fixture();
   const original = offer(A.id);
   f.inspect(async () => original);
-  await f.controller.inspect();
-  const beforeVersion = f.controller.getState().learningVersion;
-  const wait = deferred();
-  f.choose(() => wait.promise);
-  const action = f.controller.choose('merge');
-  assert.equal(f.controller.getState().pending, true);
-  assert.equal(f.controller.getState().notice, null);
-  assert.equal(f.controller.getState().learningVersion, beforeVersion);
-  assert.equal(f.calls.choices[0][0], original);
-  wait.resolve({ status: 'saved', choice: 'merge', persistence: 'device-only' });
-  await action;
-  const state = f.controller.getState();
-  assert.equal(state.open, false);
-  assert.equal(state.learningVersion, beforeVersion + 1);
-  assert.match(state.notice.message, /on this device.*Cloud sync is not available/);
-});
-
-test('pending saves suppress close, repeated choices and reinspection', async () => {
-  const f = fixture();
-  await f.controller.inspect();
-  const wait = deferred();
-  f.choose(() => wait.promise);
-  const action = f.controller.choose('merge');
-  f.controller.close();
-  await f.controller.choose('account-only');
-  await f.controller.inspect();
-  assert.equal(f.controller.getState().open, true);
+  await f.controller.run();
   assert.equal(f.calls.choices.length, 1);
-  assert.equal(f.calls.inspect, 1);
-  wait.resolve({ status: 'saved', choice: 'merge', persistence: 'device-only' });
-  await action;
+  assert.equal(f.calls.choices[0][0], original, 'the opaque offer is passed back unchanged');
+  assert.equal(f.calls.choices[0][1], 'merge');
+  assert.equal(f.controller.getState().learningVersion, 1, 'learning views refresh after the merge');
+  assert.equal(f.controller.getState().busy, false);
+  await f.controller.run();
+  assert.equal(f.calls.inspect, 1, 'one check per sign-in');
+  f.controller.setAccount(B);
+  f.inspect(async () => offer(B.id));
+  await f.controller.run();
+  assert.equal(f.calls.inspect, 2, 'a new account is checked');
 });
 
-test('a failed save stays open with retry guidance and never reports success or refreshes pages', async () => {
+test('nothing new on this device leaves the account and its views untouched', async () => {
   const f = fixture();
-  await f.controller.inspect();
-  const version = f.controller.getState().learningVersion;
-  f.choose(async () => { throw Object.assign(new Error('Sensitive storage details'), { code: 'CACHE_STORAGE_UNAVAILABLE' }); });
-  await f.controller.choose('merge');
-  const state = f.controller.getState();
-  assert.equal(state.open, true);
-  assert.equal(state.pending, false);
-  assert.equal(state.learningVersion, version);
-  assert.equal(state.notice, null);
-  assert.match(state.error, /Guest records have been kept/);
-  assert.doesNotMatch(state.error, /Sensitive/);
-  await f.controller.inspect();
-  assert.equal(f.controller.getState().error, null);
-  assert.equal(f.calls.inspect, 2);
+  f.inspect(async () => nothing(A.id));
+  await f.controller.run();
+  assert.equal(f.calls.choices.length, 0);
+  assert.equal(f.controller.getState().learningVersion, 0);
 });
 
-test('account-only keeps learning views unchanged and clearly describes separate guest records', async () => {
+test('an unfinished earlier request is completed with the choice it already holds', async () => {
   const f = fixture();
-  await f.controller.inspect();
-  const version = f.controller.getState().learningVersion;
-  await f.controller.choose('account-only');
-  assert.equal(f.controller.getState().learningVersion, version);
-  assert.match(f.controller.getState().notice.message, /Guest records have been kept separate/);
-  const duplicates = fixture();
-  await duplicates.controller.inspect();
-  duplicates.choose(async () => ({ status: 'saved', choice: 'merge', persistence: 'device-only', addedRecords: 0 }));
-  await duplicates.controller.choose('merge');
-  assert.match(duplicates.controller.getState().notice.message, /Existing account records were kept/);
-  assert.doesNotMatch(duplicates.controller.getState().notice.message, /learning added/);
+  f.inspect(async () => offer(A.id, { isRetry: true, retryChoice: 'account-only' }));
+  await f.controller.run();
+  assert.equal(f.calls.choices[0][1], 'account-only');
+  assert.equal(f.controller.getState().learningVersion, 0, 'nothing was added, so nothing refreshes');
+  const g = fixture();
+  g.inspect(async () => offer(A.id, { isRetry: true, retryChoice: 'merge' }));
+  await g.controller.run();
+  assert.equal(g.calls.choices[0][1], 'merge');
+  assert.equal(g.controller.getState().learningVersion, 1);
 });
 
-test('a delayed inspection cannot open a dialog for another account', async () => {
+test('a failed check or merge is silent, keeps the account as it is, and retries on the next sign-in', async () => {
+  for (const failing of ['inspect', 'choose']) {
+    const f = fixture();
+    f[failing](async () => { throw new Error('Private upstream response'); });
+    await f.controller.run();
+    const state = f.controller.getState();
+    assert.equal(state.busy, false);
+    assert.equal(state.learningVersion, 0);
+    assert.deepEqual(Object.keys(state).sort(), ['accountId', 'busy', 'checked', 'generation', 'learningVersion'], 'no error or prompt state exists');
+    await f.controller.run();
+    assert.equal(f.calls.inspect, 1, 'no retry loop within one sign-in');
+    f[failing](failing === 'inspect' ? async () => offer(A.id) : async (_, choice) => ({ status: 'saved', choice, persistence: 'device-only' }));
+    f.controller.setAccount(null);
+    f.controller.setAccount(A);
+    await f.controller.run();
+    assert.equal(f.controller.getState().learningVersion, 1, `${failing} succeeds after signing in again`);
+  }
+});
+
+test('a delayed check cannot merge into another account', async () => {
   const f = fixture();
   const wait = deferred();
   f.inspect(() => wait.promise);
-  const action = f.controller.inspect();
+  const action = f.controller.run();
   f.controller.setAccount(B);
   wait.resolve(offer(A.id));
   await action;
+  assert.equal(f.calls.choices.length, 0);
   assert.equal(f.controller.getState().accountId, B.id);
-  assert.equal(f.controller.getState().open, false);
-  assert.equal(f.controller.getState().offer, null);
 });
 
-test('sign-out and account switches discard a delayed success and its UI refresh', async () => {
+test('sign-out and account switches discard a delayed merge and its UI refresh', async () => {
   for (const next of [null, B]) {
     const f = fixture();
-    await f.controller.inspect();
     const wait = deferred();
     f.choose(() => wait.promise);
-    const action = f.controller.choose('merge');
+    const action = f.controller.run();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(f.calls.choices.length, 1);
     f.controller.setAccount(next);
     const version = f.controller.getState().learningVersion;
     wait.resolve({ status: 'saved', choice: 'merge', persistence: 'device-only' });
     await action;
-    assert.equal(f.controller.getState().notice, null);
     assert.equal(f.controller.getState().learningVersion, version);
-    assert.equal(f.controller.getState().open, false);
+    assert.equal(f.controller.getState().busy, false);
   }
 });
 
-test('same-account revalidation refreshes an open read-only offer without restarting study', async () => {
+test('same-account revalidation keeps study state; a finished check is not repeated, an interrupted one is', async () => {
   const f = fixture();
-  await f.controller.inspect({ automatic: true });
+  await f.controller.run();
   const version = f.controller.getState().learningVersion;
   f.controller.setAccount({ ...A, generation: 3 });
   assert.equal(f.controller.getState().learningVersion, version, 'same-account revalidation must not restart a study session');
-  assert.equal(f.controller.getState().offer, null);
-  assert.equal(f.controller.getState().open, false);
-  assert.equal(f.controller.getState().notice, null);
-  await f.controller.inspect({ automatic: true });
-  assert.equal(f.calls.inspect, 2);
-  assert.equal(f.controller.getState().open, true);
-});
+  await f.controller.run();
+  assert.equal(f.calls.inspect, 1);
 
-test('a delayed old inspection cannot hide the fresh offer after same-account revalidation', async () => {
-  const f = fixture();
+  const g = fixture();
   const wait = deferred();
-  f.inspect(() => wait.promise);
-  const old = f.controller.inspect({ automatic: true });
-  f.controller.setAccount({ ...A, generation: 2 });
-  const fresh = offer(A.id);
-  f.inspect(async () => fresh);
-  await f.controller.inspect({ automatic: true });
-  wait.resolve({ ownerId: A.id, status: 'nothing-to-import', persistence: 'device-only' });
+  g.inspect(() => wait.promise);
+  const old = g.controller.run();
+  g.controller.setAccount({ ...A, generation: 2 });
+  g.inspect(async () => offer(A.id));
+  await g.controller.run();
+  wait.resolve(nothing(A.id));
   await old;
-  assert.equal(f.controller.getState().open, true);
-  assert.equal(f.controller.getState().offer, fresh);
-  assert.equal(f.calls.choices.length, 0);
+  assert.equal(g.calls.inspect, 2);
+  assert.equal(g.calls.choices.length, 1);
+  assert.equal(g.controller.getState().learningVersion, 1);
 });
 
-test('same-account revalidation respects Decide later and never repeats an interrupted save', async () => {
-  const f = fixture();
-  await f.controller.inspect({ automatic: true });
-  f.controller.close();
-  f.controller.setAccount({ ...A, generation: 2 });
-  await f.controller.inspect({ automatic: true });
-  assert.equal(f.calls.inspect, 1, 'a deferred offer must stay deferred');
-  await f.controller.inspect();
-  const wait = deferred();
-  f.choose(() => wait.promise);
-  const saving = f.controller.choose('merge');
-  f.controller.setAccount({ ...A, generation: 3 });
-  await f.controller.inspect({ automatic: true });
-  assert.equal(f.calls.inspect, 2);
-  assert.equal(f.calls.choices.length, 1);
-  assert.match(f.controller.getState().notice.message, /sign-in session changed/);
-  wait.resolve({ status: 'saved', choice: 'merge', persistence: 'device-only' });
-  await saving;
-  assert.equal(f.controller.getState().notice.kind, 'info');
-  assert.equal(f.controller.getState().open, false);
-});
-
-test('StrictMode cleanup cancels the first inspection but permits a fresh setup', async () => {
+test('StrictMode cleanup cancels the first check but permits a fresh run', async () => {
   const f = fixture();
   const wait = deferred();
   f.inspect(() => wait.promise);
-  const first = f.controller.inspect({ automatic: true });
+  const first = f.controller.run();
   f.controller.cancel();
   f.inspect(async () => offer(A.id));
-  await f.controller.inspect({ automatic: true });
-  wait.resolve({ ownerId: A.id, status: 'nothing-to-import', persistence: 'device-only' });
+  await f.controller.run();
+  wait.resolve(nothing(A.id));
   await first;
-  assert.equal(f.controller.getState().open, true);
   assert.equal(f.calls.inspect, 2);
+  assert.equal(f.calls.choices.length, 1);
+  assert.equal(f.controller.getState().learningVersion, 1);
 });
 
-test('automatic empty checks are silent, manual empty checks explain that nothing new is available', async () => {
-  const f = fixture();
-  f.inspect(async () => ({ ownerId: A.id, status: 'nothing-to-import', persistence: 'device-only' }));
-  await f.controller.inspect({ automatic: true });
-  assert.equal(f.controller.getState().notice, null);
-  assert.equal(f.controller.getState().open, false);
-  await f.controller.inspect();
-  assert.match(f.controller.getState().notice.message, /No new guest learning/);
-  f.controller.dismissNotice();
-  assert.equal(f.controller.getState().notice, null);
-});
-
-test('inspection errors are actionable and arbitrary upstream messages stay out of the UI', async () => {
-  const f = fixture();
-  f.inspect(async () => { throw new Error('Private upstream response'); });
-  await f.controller.inspect({ automatic: true });
-  assert.equal(f.controller.getState().open, false);
-  assert.equal(f.controller.getState().notice.kind, 'error');
-  assert.doesNotMatch(f.controller.getState().notice.message, /Private upstream/);
-  f.inspect(async () => { throw new Error('Guest learning data changed. Reload the guest import offer before choosing.'); });
-  await f.controller.inspect();
-  assert.match(f.controller.getState().notice.message, /^Guest learning data changed/);
-});
-
-test('wrong-owner or unknown-persistence offers and unconfirmed saves cannot produce success', async () => {
-  for (const invalid of [offer(B.id), { ...offer(A.id), persistence: 'cloud' }, { ...offer(A.id), status: 'unknown' }]) {
+test('wrong-owner or unknown-persistence offers and unconfirmed saves change nothing', async () => {
+  for (const invalid of [offer(B.id), offer(A.id, { persistence: 'cloud' }), offer(A.id, { status: 'unknown' })]) {
     const f = fixture();
     f.inspect(async () => invalid);
-    await f.controller.inspect();
-    assert.equal(f.controller.getState().open, false);
-    assert.equal(f.controller.getState().notice.kind, 'error');
+    await f.controller.run();
+    assert.equal(f.calls.choices.length, 0);
+    assert.equal(f.controller.getState().learningVersion, 0);
   }
   for (const invalid of [{}, { status: 'saved', choice: 'merge', persistence: 'cloud' }, { status: 'saved', choice: 'unknown', persistence: 'device-only' }]) {
     const f = fixture();
-    await f.controller.inspect();
     f.choose(async () => invalid);
-    await f.controller.choose('merge');
-    assert.equal(f.controller.getState().open, true);
-    assert.ok(f.controller.getState().error);
-    assert.equal(f.controller.getState().notice, null);
+    await f.controller.run();
+    assert.equal(f.controller.getState().learningVersion, 0);
   }
 });
 
-test('lost-response reconciliation refreshes effective tables but does not claim new data was added', async () => {
-  const f = fixture();
-  await f.controller.inspect();
-  const version = f.controller.getState().learningVersion;
-  f.choose(async () => ({ status: 'already-decided', choice: 'merge', persistence: 'device-only' }));
-  await f.controller.choose('merge');
-  assert.equal(f.controller.getState().learningVersion, version + 1);
-  assert.match(f.controller.getState().notice.message, /already handled/);
+test('cloud offers are only accepted when cloud import is enabled', async () => {
+  const calls = [];
+  const controller = createGuestImportController({
+    inspect: async () => offer(A.id, { persistence: 'cloud' }),
+    choose: async (_, choice) => { calls.push(choice); return { status: 'saved', choice, persistence: 'cloud' }; },
+  }, { allowCloud: true });
+  controller.setAccount(A);
+  await controller.run();
+  assert.deepEqual(calls, ['merge']);
+  assert.equal(controller.getState().learningVersion, 1);
 });
 
-test('subscriber failures cannot turn a confirmed save into a UI error', async () => {
+test('lost-response reconciliation still refreshes learning views', async () => {
+  const f = fixture();
+  f.choose(async () => ({ status: 'already-decided', choice: 'merge', persistence: 'device-only' }));
+  await f.controller.run();
+  assert.equal(f.controller.getState().learningVersion, 1);
+});
+
+test('subscriber failures cannot undo a confirmed merge', async () => {
   const f = fixture();
   const unsubscribe = f.controller.subscribe(() => { throw new Error('Rendering failure'); });
-  await f.controller.inspect();
-  await f.controller.choose('merge');
-  assert.equal(f.controller.getState().notice.kind, 'success');
-  assert.equal(f.controller.getState().error, null);
+  await f.controller.run();
+  assert.equal(f.controller.getState().learningVersion, 1);
+  assert.equal(f.controller.getState().busy, false);
   unsubscribe();
 });
 
-test('auth callbacks, recovery, editing and study sessions suppress automatic prompt surfaces', () => {
+test('auth callbacks, recovery, editing and study sessions wait before the import runs', () => {
   for (const path of ['/login', '/signup', '/forgot-password', '/reset-password', '/verify-email', '/auth/callback', '/profile/edit', '/learn/session', '/flashcards/session', '/saved/session', '/learn/review/session']) assert.equal(guestImportRouteAllowed(path), false, path);
   for (const path of ['/', '/profile', '/saved', '/learn', '/learn/review', '/dictionary', '/settings', '/library']) assert.equal(guestImportRouteAllowed(path), true, path);
 });

@@ -119,6 +119,25 @@ test('a lost response is unconfirmed; the original UUID/body can reconcile on ex
   assert.deepEqual(f.calls[0][1], f.calls[1][1]);
 });
 
+test('the live compact receipt, first time or replayed, confirms the exact request that was sent', async () => {
+  for (const replayed of [false, true]) {
+    const f = fixture();
+    const value = request();
+    f.setRpc(async () => ({ data: { status: 'imported', added: 1, updated: 0, replayed }, error: null }));
+    const result = await submitCloudImport(f.client, f.args({ request: value }));
+    assert.equal(result.cloudOutcome, 'confirmed');
+    assert.deepEqual(result.receipt, { ...ack(value), replayed });
+  }
+  for (const data of [{ status: 'imported', added: 2, updated: 0, replayed: false }, { status: 'imported', added: -1, updated: 0, replayed: false },
+    { status: 'imported', added: 1, updated: 0 }, { status: 'failed', added: 1, updated: 0, replayed: false }, { status: 'imported', added: '1', updated: 0, replayed: false }]) {
+    const f = fixture();
+    f.setRpc(async () => ({ data, error: null }));
+    const result = await submitCloudImport(f.client, f.args({ request: request() }));
+    assert.equal(result.cloudOutcome, 'unconfirmed', JSON.stringify(data));
+    assert.equal(result.receipt, null);
+  }
+});
+
 test('malformed or mismatched acknowledgements never mark a cloud import confirmed', async () => {
   for (const patch of [{ user_id: B }, { request_id: B }, { reset_version: '1' }, { persistence: 'device-only' }, { source_fingerprint: itemKey }, { accepted_count: 0 }, { added_count: -1 }, { added_count: 2 }, { choice: 'account-only' }]) {
     const f = fixture();

@@ -1,8 +1,5 @@
-import test, { after } from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
-import React from 'react';
-import { renderToString } from 'react-dom/server';
-import { createServer } from 'vite';
 
 import { createStorageOwner } from '../src/lib/storageOwner.js';
 import {
@@ -14,15 +11,6 @@ import {
 import { createCloudGuestImportService } from '../src/lib/cloudGuestImportService.js';
 import { createGuestImportController } from '../src/lib/guestImportController.js';
 
-const server = await createServer({
-  server: { middlewareMode: true, hmr: false, ws: false, host: '127.0.0.1', watch: null },
-});
-
-after(async () => {
-  await server.close();
-});
-
-const { default: GuestImportDialog } = await server.ssrLoadModule('/src/components/GuestImportDialog.jsx');
 
 const OWNER_A = '11111111-1111-4111-8111-111111111111';
 const OWNER_B = '22222222-2222-4222-8222-222222222222';
@@ -443,22 +431,12 @@ test('Zero-item account-only retry reaches controller and completes explicitly',
     const controller = createGuestImportController(service, { allowCloud: true });
     controller.setAccount({ id: OWNER_A, generation: 1 });
 
-    await controller.inspect();
-    const inspectState = controller.getState();
-
-    assert.equal(inspectState.open, true, 'Dialog must open for unconfirmed account-only retry');
-    assert.equal(inspectState.offer.isRetry, true);
-    assert.equal(inspectState.offer.retryChoice, 'account-only');
-    assert.deepEqual(inspectState.offer.summary, []);
-
-    // Perform explicit retry
-    await controller.choose('account-only');
+    // The unfinished account-only request is completed with its own choice
+    await controller.run();
 
     const completedState = controller.getState();
-    assert.equal(completedState.open, false, 'Dialog must close after explicit retry');
-    assert.equal(completedState.pending, false);
-    assert.equal(completedState.notice.kind, 'success');
-    assert.ok(completedState.notice.message.includes('Using account data in the cloud'));
+    assert.equal(completedState.busy, false);
+    assert.equal(completedState.learningVersion, 0, 'account-only adds nothing to refresh');
     assert.equal(importCalled, true, 'Import RPC was successfully sent for account-only retry');
 
     const stored = readDurableRecord(storage, OWNER_A);
@@ -491,76 +469,16 @@ test('Corrupt bytes preserved and storage-read failures surfaced', async () => {
     const controller = createGuestImportController(service, { allowCloud: true });
     controller.setAccount({ id: OWNER_A, generation: 1 });
 
-    await controller.inspect();
+    await assert.rejects(service.inspect(), /Stored cloud import request is corrupted/);
+    await controller.run();
     const state = controller.getState();
-
-    assert.equal(state.open, false, 'Dialog must not open on corrupted storage error');
-    assert.equal(state.notice.kind, 'error');
-    assert.ok(state.notice.message.includes('Stored cloud import request is corrupted'));
+    assert.equal(state.busy, false, 'A corrupted request is left alone without asking');
+    assert.equal(state.learningVersion, 0);
 
     // Check storage bytes remained unmolested
     assert.equal(storage.getItem(`s2s_user_${OWNER_A}_cloud_import_request_v1`), corruptedContent);
   } finally {
     globalThis.localStorage = originalLocalStorage;
-  }
-});
-
-test('Retry UI offers only the pending choice, and blocks dismissal while pending', () => {
-  // 1. Retry merge: the merge button carries on, the opposite choice is not
-  //    offered at all, Decide later stays open
-  {
-    const html = renderToString(React.createElement(GuestImportDialog, {
-      open: true,
-      summary: [{ languageId: 'zh', languageLabel: 'Chinese', savedWords: 5, reviewWords: 0, progressRecords: 0 }],
-      pending: false,
-      isRetry: true,
-      retryChoice: 'merge',
-    }));
-
-    assert.ok(html.includes('Finish adding your guest progress'));
-    assert.ok(html.includes('Finish adding them'));
-    // The opposite choice is absent, not shown greyed out beside it
-    assert.ok(!html.includes('guest-import-dialog__btn--account-only'));
-    // Merge button is not disabled
-    assert.ok(!html.includes('guest-import-dialog__btn--merge" disabled=""'));
-    // Decide later is enabled
-    assert.ok(!html.includes('guest-import-dialog__btn--later" disabled=""'));
-    // Close button is enabled
-    assert.ok(!html.includes('guest-import-dialog__close-btn" aria-label="Close dialog" disabled=""'));
-  }
-
-  // 2. Retry account-only: the mirror image, and an empty summary stays honest
-  {
-    const html = renderToString(React.createElement(GuestImportDialog, {
-      open: true,
-      summary: [],
-      pending: false,
-      isRetry: true,
-      retryChoice: 'account-only',
-    }));
-
-    assert.ok(html.includes('Finish keeping your guest progress out'));
-    assert.ok(html.includes('Finish leaving them out'));
-    assert.ok(!html.includes('guest-import-dialog__btn--merge'));
-    assert.ok(!html.includes('guest-import-dialog__btn--account-only" disabled=""'));
-    // Empty summary does not invent counts
-    assert.ok(html.includes('Nothing to add'));
-  }
-
-  // 3. Pending state: the offered button and dismissal are all disabled
-  {
-    const html = renderToString(React.createElement(GuestImportDialog, {
-      open: true,
-      summary: [],
-      pending: true,
-      isRetry: true,
-      retryChoice: 'merge',
-    }));
-
-    assert.ok(html.includes('guest-import-dialog__btn--merge" disabled=""'));
-    assert.ok(html.includes('guest-import-dialog__btn--later" disabled=""'));
-    assert.ok(html.includes('guest-import-dialog__close-btn" aria-label="Close dialog" disabled=""'));
-    assert.ok(html.includes('Please wait…'));
   }
 });
 
@@ -596,12 +514,10 @@ test('Account switch cannot submit previous owner request', async () => {
     const controller = createGuestImportController(service, { allowCloud: true });
     controller.setAccount({ id: OWNER_B, generation: 1 });
 
-    await controller.inspect();
-    const state = controller.getState();
+    await controller.run();
 
-    // User B should NOT get User A's unconfirmed offer
-    assert.equal(state.open, false);
-    assert.equal(state.offer, null);
+    // User B must not finish User A's unconfirmed request
+    assert.equal(controller.getState().learningVersion, 0);
 
     // If someone maliciously attempted to call choose with an offer bound to OWNER_A
     const fakeOfferA = Object.freeze({

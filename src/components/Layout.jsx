@@ -2,7 +2,6 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useLayoutEffect, useRef, useState, Suspense } from 'react';
 import BottomNav from './BottomNav';
 import { useGuestImport } from '../lib/useGuestImport';
-import GuestImportNotice from './GuestImportNotice';
 import { RouteErrorBoundary, RouteLoadingFallback } from './RouteErrorBoundary';
 
 export default function Layout() {
@@ -93,7 +92,6 @@ export default function Layout() {
           paddingBottom: isSessionActive ? '0' : '100px'
         }}
       >
-        {!isSessionActive && <GuestImportNotice />}
         <div ref={viewRef} style={{ display: 'contents' }}>
           <RouteErrorBoundary>
             <Suspense fallback={<RouteLoadingFallback />}>

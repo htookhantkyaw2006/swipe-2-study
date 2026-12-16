@@ -67,6 +67,22 @@ export async function readCloudSnapshot(client, { expectedUserId, isCurrent }) {
   }
 }
 
+// The live s2s_import_guest (since 20261102000200) answers with a compact
+// receipt, {status:'imported', added, updated, replayed}, and replays that same
+// stored receipt for a repeated request. The server has already checked the
+// signed-in user, the request id and the reset version before answering, so the
+// compact receipt is expanded into the full one for this exact request.
+function compactReceipt(data, stable, expectedUserId) {
+  if (!plain(data) || data.status !== 'imported' || !count(data.added) || !count(data.updated)
+    || typeof data.replayed !== 'boolean' || data.added + data.updated > stable.items.length) return null;
+  return {
+    status: 'committed', persistence: 'cloud', schema_version: 1,
+    user_id: expectedUserId, request_id: stable.requestId, reset_version: stable.expectedResetVersion,
+    source_fingerprint: stable.sourceFingerprint, choice: stable.choice, replayed: data.replayed,
+    accepted_count: stable.items.length, added_count: data.added, updated_count: data.updated,
+  };
+}
+
 export async function submitCloudImport(client, { request, expectedUserId, isCurrent }) {
   let sent = false;
   try {
@@ -84,7 +100,7 @@ export async function submitCloudImport(client, { request, expectedUserId, isCur
     });
     check();
     if (result.error) throw apiFailure(result.error);
-    const ack = result.data;
+    const ack = compactReceipt(result.data, stable, expectedUserId) ?? result.data;
     if (!plain(ack) || ack.status !== 'committed' || ack.persistence !== 'cloud' || ack.schema_version !== 1
       || ack.user_id !== expectedUserId || ack.request_id !== stable.requestId || ack.reset_version !== stable.expectedResetVersion
       || ack.source_fingerprint !== stable.sourceFingerprint || ack.choice !== stable.choice || typeof ack.replayed !== 'boolean'

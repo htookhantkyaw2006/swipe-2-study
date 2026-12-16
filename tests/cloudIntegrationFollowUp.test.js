@@ -129,11 +129,10 @@ test('sign-in restore: verified sign-in restores cloud snapshot with 0 guest rec
     controller.setAccount({ id: USER_A, generation: 1 });
 
     // Inspect triggers sign-in restore through the controller entry point
-    await controller.inspect({ automatic: true });
+    await controller.run();
 
     const state = controller.getState();
-    assert.equal(state.open, false, 'Guest dialog must NEVER open when guest records are 0');
-    assert.equal(state.offer, null);
+    assert.equal(state.learningVersion, 0, 'Nothing is merged when guest records are 0');
 
     // Verify local account tables were hydrated with cloud data
     const accountScope = storageOwner.scope(USER_A);
@@ -315,15 +314,9 @@ test('recovery after reload: unconfirmed persisted request is discovered and ret
     const controller = createGuestImportController(service, { allowCloud: true });
     controller.setAccount({ id: USER_A, generation: 1 });
 
-    // 1. Controller inspects on reload and discovers the unconfirmed offer
-    await controller.inspect();
-    const state = controller.getState();
-    assert.equal(state.open, true, 'Controller must open offer for unconfirmed request');
-    assert.equal(state.offer.status, 'available');
-    assert.equal(state.offer.summary[0].savedWords, 1);
-
-    // 2. User chooses merge to retry
-    await controller.choose('merge');
+    // 1-2. On reload the controller discovers the unconfirmed request and
+    // finishes it without asking
+    await controller.run();
 
     // 3. Verify server received exact same requestId and payload
     assert.equal(receivedPayloads.length, 1);
@@ -335,7 +328,7 @@ test('recovery after reload: unconfirmed persisted request is discovered and ret
     // 4. Verify durable record transitioned to locally_applied
     const durable = readDurableRecord(storage, USER_A);
     assert.equal(durable.record.state, 'locally_applied');
-    assert.equal(controller.getState().notice.kind, 'success');
+    assert.equal(controller.getState().learningVersion, 1);
   } finally {
     globalThis.localStorage = oldStorage;
   }
@@ -802,12 +795,11 @@ test('activation & evidence: gate enabled + unavailable RPCs fails closed with a
     const controller = createGuestImportController(service, { allowCloud: true });
     controller.setAccount({ id: USER_A, generation: 1 });
 
-    await controller.inspect();
+    await controller.run();
 
     const state = controller.getState();
-    assert.equal(state.open, false, 'Dialog must NOT open on RPC failure');
-    assert.ok(state.error, 'Must report actionable error');
-    assert.match(state.error, /Could not check or save guest learning/);
+    assert.equal(state.busy, false, 'An RPC failure is silent');
+    assert.equal(state.learningVersion, 0, 'An RPC failure leaves the account as it is');
 
     // No durable request should be marked locally_applied
     const durable = readDurableRecord(storage, USER_A);

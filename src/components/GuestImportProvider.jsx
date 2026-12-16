@@ -4,8 +4,10 @@ import { useAuth } from '../lib/useAuth.js';
 import { guestImportService } from '../lib/guestImport.js';
 import { createGuestImportController, guestImportRouteAllowed } from '../lib/guestImportController.js';
 import { GuestImportContext } from '../lib/guestImportContext.js';
-import GuestImportDialog from './GuestImportDialog.jsx';
 
+// Quietly adds this device's guest learning to the account that signs in.
+// There is no dialog: the learner is never asked, and a failure leaves the
+// account as it is.
 export default function GuestImportProvider({ children, service = guestImportService }) {
   const auth = useAuth();
   const { pathname } = useLocation();
@@ -16,28 +18,14 @@ export default function GuestImportProvider({ children, service = guestImportSer
   const ownerId = ready ? auth.user.id : null;
   const generation = ready ? auth.generation : null;
   const allowed = ready && guestImportRouteAllowed(pathname);
-  const aligned = ownerId !== null && state.accountId === ownerId && state.generation === generation;
 
   useEffect(() => () => controller.cancel(), [controller]);
   useEffect(() => {
     controller.setAccount(ownerId ? { id: ownerId, generation } : null);
-    if (allowed) void controller.inspect({ automatic: true });
+    if (allowed) void controller.run();
   }, [controller, ownerId, generation, allowed]);
 
-  const value = {
-    ...state,
-    available: ready,
-    checking: aligned && state.checking,
-    pending: aligned && state.pending,
-    notice: aligned ? state.notice : null,
-    openGuestImport: () => allowed && controller.inspect(),
-    dismissNotice: controller.dismissNotice,
-  };
-  return <GuestImportContext.Provider value={value}>
+  return <GuestImportContext.Provider value={{ learningVersion: state.learningVersion }}>
     {children}
-    <GuestImportDialog open={allowed && aligned && state.open} summary={state.offer?.summary ?? []}
-      pending={state.pending} error={state.error} onChoose={controller.choose}
-      onClose={controller.close} onReload={() => controller.inspect()}
-      isRetry={Boolean(state.offer?.isRetry)} retryChoice={state.offer?.retryChoice ?? null} />
   </GuestImportContext.Provider>;
 }
