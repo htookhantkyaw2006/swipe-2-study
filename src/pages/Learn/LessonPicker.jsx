@@ -18,6 +18,7 @@ import { storageOwner } from '../../lib/storageOwner';
 import { safeNavigateBack } from '../../lib/navigation';
 import { getActiveLanguageId } from '../../lib/activeLanguage';
 import KnownWordsDialog from '../../components/KnownWordsDialog.jsx';
+import './BrowseWordsTable.css';
 
 export default function LessonPicker() {
   const navigate = useNavigate();
@@ -485,13 +486,14 @@ export default function LessonPicker() {
               </div>
             </div>
 
-            <div className="surface-card lesson-word-list" style={{ borderRadius: '16px', overflow: 'hidden', padding: 0, border: '1px solid var(--color-border)' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: stack ? 'auto minmax(0, 1fr) auto' : 'auto auto minmax(0, 1fr) auto' }}>
+            <div className="surface-card lesson-word-list browse-words" style={{ borderRadius: '16px', overflow: 'hidden', padding: 0, border: '1px solid var(--color-border)' }}>
+              <div className={`browse-words__grid${stack ? ' browse-words__grid--stacked' : ''}`}>
 
                 {/* Header */}
                 {headers.map((label, i) => (
                   <div
                     key={label}
+                    className={!stack && i === 1 ? 'browse-words__reading-head' : undefined}
                     style={{
                       padding: '12px 10px', backgroundColor: 'var(--color-ghost-blue)',
                       borderBottom: '2px solid var(--color-border)',
@@ -560,16 +562,16 @@ export default function LessonPicker() {
                         {kanaOf(word) && (
                           <span style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-secondary-blue)', marginTop: '2px', whiteSpace: 'nowrap' }}>{kanaOf(word)}</span>
                         )}
-                        {stack && reading && (
-                          <span style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-secondary-blue)', marginTop: '2px', whiteSpace: 'nowrap' }}>{reading}</span>
-                        )}
+                        {/* Shown here when the course always stacks it, or when the
+                            table is too narrow for the reading column. */}
+                        {reading && <span className="browse-words__reading">{reading}</span>}
                       </div>
                       {!stack && (
-                        <div style={cell({ borderRight: '1px solid var(--color-border)', fontSize: '0.85rem', color: 'var(--color-secondary-blue)', whiteSpace: 'nowrap' })}>
+                        <div className="browse-words__reading-cell" style={cell({ display: undefined, borderRight: '1px solid var(--color-border)', fontSize: '0.85rem', color: 'var(--color-secondary-blue)', whiteSpace: 'nowrap' })}>
                           {reading}
                         </div>
                       )}
-                      <div style={cell({ borderRight: '1px solid var(--color-border)', fontSize: '0.95rem', fontWeight: 600, color: 'var(--color-text-navy)', overflowWrap: 'break-word', minWidth: 0 })}>
+                      <div style={cell({ borderRight: '1px solid var(--color-border)', fontSize: '0.95rem', fontWeight: 600, color: 'var(--color-text-navy)', overflowWrap: 'anywhere', minWidth: 0 })}>
                         {definition}
                       </div>
                       <div style={cell({ justifyContent: 'center' })}>

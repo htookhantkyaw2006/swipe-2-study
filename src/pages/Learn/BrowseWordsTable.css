@@ -1,0 +1,20 @@
+/* Browse Words table. The columns follow the width of the table rather than the
+   screen, because on a tablet it sits in a half-width column and is as tight as
+   on a phone. */
+.browse-words { container-type: inline-size; }
+
+.browse-words__grid { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.browse-words__grid--stacked { grid-template-columns: auto minmax(0, 1fr) auto; }
+
+.browse-words__reading-cell { display: flex; }
+
+.browse-words__reading { display: none; margin-top: 2px; font-size: 0.7rem; font-weight: 600; line-height: 1.35; color: var(--color-secondary-blue); white-space: nowrap; }
+.browse-words__grid--stacked .browse-words__reading { display: block; }
+
+/* Neither the word nor its reading wraps, so together they used to leave the
+   meaning a sliver. Below this width the reading moves under the word. */
+@container (max-width: 480px) {
+  .browse-words__grid { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .browse-words__reading-head, .browse-words__reading-cell { display: none; }
+  .browse-words__reading { display: block; max-width: 112px; white-space: normal; overflow-wrap: break-word; }
+}
