@@ -76,6 +76,7 @@ before(async () => {
     '../supabase/migrations/20261216000100_add_course_zh_hsk2.sql',
     '../supabase/migrations/20261216000200_add_course_zh_hsk3.sql',
     '../supabase/migrations/20261216000300_add_course_zh_hsk4.sql',
+    '../supabase/migrations/20261216000400_add_course_zh_hsk5.sql',
   ];
   for (const file of migrationFiles) {
     const sql = await readFile(new URL(file, import.meta.url), 'utf8');
@@ -92,28 +93,30 @@ after(async () => {
   await db.close();
 });
 
-test('1. Course scope restriction: only zh-hsk1 to zh-hsk4 and ja-n5 permitted', async () => {
+test('1. Course scope restriction: only zh-hsk1 to zh-hsk5 and ja-n5 permitted', async () => {
   assert.equal(SUPPORTED_COURSES.has('zh-hsk1'), true);
   assert.equal(SUPPORTED_COURSES.has('zh-hsk2'), true);
   assert.equal(SUPPORTED_COURSES.has('ja-n5'), true);
   assert.equal(SUPPORTED_COURSES.has('zh-hsk3'), true);
   assert.equal(SUPPORTED_COURSES.has('zh-hsk4'), true);
-  assert.equal(SUPPORTED_COURSES.has('zh-hsk5'), false);
+  assert.equal(SUPPORTED_COURSES.has('zh-hsk5'), true);
+  assert.equal(SUPPORTED_COURSES.has('zh-hsk6'), false);
   assert.equal(SUPPORTED_COURSES.has('es-a1'), false);
 
-  // The HSK 2, 3 and 4 migrations create the courses unpublished
-  const added = await db.query("select id, level_id, is_published from public.courses where id in ('zh-hsk2', 'zh-hsk3', 'zh-hsk4') order by id");
+  // The HSK 2, 3, 4 and 5 migrations create the courses unpublished
+  const added = await db.query("select id, level_id, is_published from public.courses where id in ('zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5') order by id");
   assert.deepEqual(added.rows, [
     { id: 'zh-hsk2', level_id: 'HSK2', is_published: false },
     { id: 'zh-hsk3', level_id: 'HSK3', is_published: false },
     { id: 'zh-hsk4', level_id: 'HSK4', is_published: false },
+    { id: 'zh-hsk5', level_id: 'HSK5', is_published: false },
   ]);
 
   // Inserting unsupported course violates CHECK constraint
   await assert.rejects(
     async () => {
       await db.query(
-        "insert into public.courses (id, language, level_id, title) values ('zh-hsk5', 'zh', 'HSK5', 'Chinese HSK 5')"
+        "insert into public.courses (id, language, level_id, title) values ('zh-hsk6', 'zh', 'HSK6', 'Chinese HSK 6')"
       );
     },
     /courses_supported_scope/

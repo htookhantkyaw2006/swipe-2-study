@@ -38,8 +38,8 @@ test('analytics: event allowlist and metadata keys contain exactly in-scope defi
     'scope',
     'recordCount',
   ]);
-  assert.deepEqual(APPROVED_COURSE_IDS, ['zh', 'ja', 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'ja-n5']);
-  assert.deepEqual(APPROVED_LEVEL_IDS, ['1', 'hsk1', 'HSK1', '2', 'hsk2', 'HSK2', '3', 'hsk3', 'HSK3', '4', 'hsk4', 'HSK4', '5', 'n5', 'N5']);
+  assert.deepEqual(APPROVED_COURSE_IDS, ['zh', 'ja', 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'ja-n5']);
+  assert.deepEqual(APPROVED_LEVEL_IDS, ['1', 'hsk1', 'HSK1', '2', 'hsk2', 'HSK2', '3', 'hsk3', 'HSK3', '4', 'hsk4', 'HSK4', 'hsk5', 'HSK5', '5', 'n5', 'N5']);
 });
 
 test('analytics: unlisted events are rejected', async () => {

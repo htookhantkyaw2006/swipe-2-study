@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const SUPPORTED_COURSES = new Set(['zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'ja-n5']);
+export const SUPPORTED_COURSES = new Set(['zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'ja-n5']);
 
 /**
  * Computes SHA-256 hex string of a buffer or string.
@@ -383,7 +383,7 @@ export async function stageContent({
   retiredIds = [],
 }) {
   if (!SUPPORTED_COURSES.has(courseId)) {
-    throw new Error(`Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4' and 'ja-n5' are permitted.`);
+    throw new Error(`Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5' and 'ja-n5' are permitted.`);
   }
 
   const checksum = computeSha256(rawBuffer);
@@ -430,7 +430,7 @@ export async function publishStagedContent({
   backupDir = './content-backups',
 }) {
   if (!SUPPORTED_COURSES.has(courseId)) {
-    throw new Error(`Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4' and 'ja-n5' are permitted.`);
+    throw new Error(`Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5' and 'ja-n5' are permitted.`);
   }
 
   // 1. Fetch current published items for recoverable export
@@ -497,7 +497,7 @@ export async function rollbackContent({
   backupDir = './content-backups',
 }) {
   if (!SUPPORTED_COURSES.has(courseId)) {
-    throw new Error(`Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4' and 'ja-n5' are permitted.`);
+    throw new Error(`Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5' and 'ja-n5' are permitted.`);
   }
 
   // 1. Fetch current published items for recoverable export
