@@ -203,6 +203,7 @@ function loadSidecarMapping(csvPath) {
     'HSK1_Swipe2Study_mapping.json',
     'HSK2_Swipe2Study_mapping.json',
     'HSK3_Swipe2Study_mapping.json',
+    'HSK4_Swipe2Study_mapping.json',
   ];
   for (const name of candidateNames) {
     const candidatePath = path.join(dir, name);
@@ -343,7 +344,7 @@ export async function runCli(argv = process.argv.slice(2), { dbClient = null } =
     const courseId = incomingItems[0]?.course_id;
 
     if (!SUPPORTED_COURSES.has(courseId)) {
-      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3' and 'ja-n5' are permitted.\n`, process.stderr);
+      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4' and 'ja-n5' are permitted.\n`, process.stderr);
       return;
     }
 
@@ -504,7 +505,7 @@ export async function runCli(argv = process.argv.slice(2), { dbClient = null } =
     const courseId = incomingItems[0]?.course_id;
 
     if (!SUPPORTED_COURSES.has(courseId)) {
-      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3' and 'ja-n5' are permitted.\n`, process.stderr);
+      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4' and 'ja-n5' are permitted.\n`, process.stderr);
       return;
     }
 
@@ -673,7 +674,7 @@ export async function runCli(argv = process.argv.slice(2), { dbClient = null } =
     const courseId = incomingItems[0]?.course_id;
 
     if (!SUPPORTED_COURSES.has(courseId)) {
-      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3' and 'ja-n5' are permitted.\n`, process.stderr);
+      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4' and 'ja-n5' are permitted.\n`, process.stderr);
       return;
     }
 

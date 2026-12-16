@@ -108,7 +108,7 @@ export const APPROVED_APP_ROUTES = Object.freeze([
   '/support',
 ]);
 
-const APPROVED_LEVEL_IDS_SET = new Set(['1', 'hsk1', 'HSK1', '2', 'hsk2', 'HSK2', '3', 'hsk3', 'HSK3', '5', 'n5', 'N5']);
+const APPROVED_LEVEL_IDS_SET = new Set(['1', 'hsk1', 'HSK1', '2', 'hsk2', 'HSK2', '3', 'hsk3', 'HSK3', '4', 'hsk4', 'HSK4', '5', 'n5', 'N5']);
 
 export function isApprovedRoute(pathname) {
   if (!pathname || typeof pathname !== 'string') return false;

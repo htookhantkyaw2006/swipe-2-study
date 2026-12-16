@@ -4,7 +4,7 @@ import { readSupabaseConfig } from './supabaseConfig.js';
  * Published HSK1/N5 Content Capability Gate
  *
  * When VITE_PUBLISHED_CONTENT_ENABLED === 'true' and Supabase backend is configured,
- * published course content (zh-hsk1, zh-hsk2, zh-hsk3 and ja-n5) is fetched from the database using public read RLS.
+ * published course content (zh-hsk1, zh-hsk2, zh-hsk3, zh-hsk4 and ja-n5) is fetched from the database using public read RLS.
  * When disabled (default: false), content loading remains strictly local/demo-based.
  * Completely independent of other feature gates (sync, preferences, account deletion).
  */

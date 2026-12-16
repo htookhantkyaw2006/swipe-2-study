@@ -24,6 +24,8 @@ const HSK2_CSV_PATH = path.join(DATA_DIR, 'HSK2_Swipe2Study_import.csv');
 const HSK2_MAPPING_PATH = path.join(DATA_DIR, 'HSK2_Swipe2Study_mapping.json');
 const HSK3_CSV_PATH = path.join(DATA_DIR, 'HSK3_Swipe2Study_import.csv');
 const HSK3_MAPPING_PATH = path.join(DATA_DIR, 'HSK3_Swipe2Study_mapping.json');
+const HSK4_CSV_PATH = path.join(DATA_DIR, 'HSK4_Swipe2Study_import.csv');
+const HSK4_MAPPING_PATH = path.join(DATA_DIR, 'HSK4_Swipe2Study_mapping.json');
 
 let tempBackupDir;
 
@@ -149,6 +151,7 @@ before(async () => {
     '../supabase/migrations/20261102000200_vocabulary_japanese_fields.sql',
     '../supabase/migrations/20261216000100_add_course_zh_hsk2.sql',
     '../supabase/migrations/20261216000200_add_course_zh_hsk3.sql',
+    '../supabase/migrations/20261216000300_add_course_zh_hsk4.sql',
   ];
 
   for (const m of migrations) {
@@ -183,7 +186,7 @@ test('1. Migration: zh-hsk2 exists unpublished and is hidden from learners', asy
   assert.equal(client.items.length, 0);
 
   await assert.rejects(
-    () => query("insert into public.courses (id, language, level_id, title) values ('zh-hsk4', 'zh', 'HSK4', 'Chinese HSK 4')"),
+    () => query("insert into public.courses (id, language, level_id, title) values ('zh-hsk5', 'zh', 'HSK5', 'Chinese HSK 5')"),
     /courses_supported_scope/,
   );
 });
@@ -283,4 +286,33 @@ test('4. Real staging & publication: all 500 HSK 3 words and 1,500 examples', as
 
   const others = await query("select course_id, count(*) as n from public.vocabulary where is_active group by course_id order by course_id");
   assert.deepEqual(others.rows.map((r) => [r.course_id, Number(r.n)]), [['zh-hsk1', 300], ['zh-hsk2', 200], ['zh-hsk3', 500]]);
+});
+
+test('5. Real staging & publication: all 1,000 HSK 4 words and 3,000 examples', async () => {
+  const unpublished = await query("select is_published from public.courses where id = 'zh-hsk4'");
+  assert.deepEqual(unpublished.rows, [{ is_published: false }]);
+
+  const csvRaw = fs.readFileSync(HSK4_CSV_PATH, 'utf8');
+  const mapping = JSON.parse(fs.readFileSync(HSK4_MAPPING_PATH, 'utf8'));
+  const items = mapCsvRowsToItems(parseCsv(csvRaw).rows, { mapping });
+  assert.equal(items.length, 1000);
+  assert.ok(items.every((i) => i.course_id === 'zh-hsk4' && i.level_id === 'HSK4' && i.language === 'zh'));
+
+  const stageRes = await stageContent({ db, courseId: 'zh-hsk4', incomingItems: items, rawBuffer: Buffer.from(csvRaw, 'utf8'), operator: 'operator-alice' });
+  assert.equal(stageRes.item_count, 1000);
+  const pubRes = await publishStagedContent({ db, courseId: 'zh-hsk4', stageId: stageRes.stage_id, operator: 'operator-alice', reason: 'Initial publication of Chinese HSK 4 curriculum', backupDir: tempBackupDir });
+  assert.equal(pubRes.version, 1);
+  assert.equal(pubRes.inserted, 1000);
+
+  const counts = await query("select count(*) as total, sum(jsonb_array_length(examples)) as examples from public.vocabulary where course_id = 'zh-hsk4' and is_active = true");
+  assert.equal(Number(counts.rows[0].total), 1000);
+  assert.equal(Number(counts.rows[0].examples), 3000);
+
+  const client = await fetchPublishedCourseContent('zh-hsk4', { client: createSupabaseDbWrapper(db) });
+  assert.equal(client.isPublished, true);
+  assert.equal(client.items.length, 1000);
+  assert.ok(client.items.every((c) => c.level === 'HSK4' && c.lesson_name === 'HSK 4 Vocabulary'));
+
+  const others = await query("select course_id, count(*) as n from public.vocabulary where is_active group by course_id order by course_id");
+  assert.deepEqual(others.rows.map((r) => [r.course_id, Number(r.n)]), [['zh-hsk1', 300], ['zh-hsk2', 200], ['zh-hsk3', 500], ['zh-hsk4', 1000]]);
 });
