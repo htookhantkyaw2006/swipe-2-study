@@ -43,7 +43,7 @@ export default function LessonPicker() {
   const isAvailable = Boolean(resolvedCourseId);
   const course = (resolvedCourseId === 'ja-n5' && activeCourse.id !== 'ja')
     ? getCourse('ja')
-    : ((resolvedCourseId === 'zh-hsk1' && activeCourse.id !== 'zh') ? getCourse('zh') : activeCourse);
+    : ((resolvedCourseId?.startsWith('zh-') && activeCourse.id !== 'zh') ? getCourse('zh') : activeCourse);
   const matchedLevel =
     course.levels.find((l) => l.id === levelId) ||
     course.levels.find((l) => String(l.num) === String(levelId).replace(/\D/g, ''));

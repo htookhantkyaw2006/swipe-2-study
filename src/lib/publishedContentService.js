@@ -2,7 +2,14 @@ import { getSupabaseClient } from './supabase.js';
 
 export const SUPPORTED_PUBLISHED_COURSES = Object.freeze({
   'zh-hsk1': { courseId: 'zh-hsk1', languageId: 'zh', levelId: 'HSK1' },
+  'zh-hsk2': { courseId: 'zh-hsk2', languageId: 'zh', levelId: 'HSK2' },
   'ja-n5': { courseId: 'ja-n5', languageId: 'ja', levelId: 'N5' },
+});
+
+const LESSON_NAMES = Object.freeze({
+  'zh-hsk1': 'HSK 1 Vocabulary',
+  'zh-hsk2': 'HSK 2 Vocabulary',
+  'ja-n5': 'JLPT N5 Vocabulary',
 });
 
 /**
@@ -20,8 +27,14 @@ export function resolvePublishedCourseId(languageId, levelId) {
   if (lvl === 'HSK1' || lvl === 'HSK 1') {
     return 'zh-hsk1';
   }
+  if (lvl === 'HSK2' || lvl === 'HSK 2') {
+    return 'zh-hsk2';
+  }
   if (lang === 'zh' && lvl === '1') {
     return 'zh-hsk1';
+  }
+  if (lang === 'zh' && lvl === '2') {
+    return 'zh-hsk2';
   }
   if (lang === 'ja' && lvl === '5') {
     return 'ja-n5';
@@ -46,9 +59,10 @@ export function mapVocabularyToCard(vocab, courseData, index = 0) {
     throw new TypeError('Vocabulary record must be an object');
   }
 
-  const isJa = (courseData?.language || (vocab.course_id === 'ja-n5' ? 'ja' : 'zh')) === 'ja';
+  const knownCourse = SUPPORTED_PUBLISHED_COURSES[vocab.course_id];
+  const isJa = (courseData?.language || knownCourse?.languageId || 'zh') === 'ja';
   const reading = vocab.reading || '';
-  const levelId = courseData?.level_id || (vocab.course_id === 'zh-hsk1' ? 'HSK1' : 'N5');
+  const levelId = courseData?.level_id || knownCourse?.levelId || 'N5';
 
   // Handle Japanese kana and romaji cleanly without mislabelling
   const kana = vocab.kana || (isJa ? reading : undefined);
@@ -61,7 +75,7 @@ export function mapVocabularyToCard(vocab, courseData, index = 0) {
     id: vocab.id,
     card_id: vocab.id,
     course_id: vocab.course_id,
-    language: courseData?.language || (vocab.course_id === 'zh-hsk1' ? 'zh' : 'ja'),
+    language: courseData?.language || knownCourse?.languageId || 'ja',
     level: levelId,
     character: vocab.written_form,
     pronunciation,
@@ -77,13 +91,13 @@ export function mapVocabularyToCard(vocab, courseData, index = 0) {
     sort_order: typeof vocab.sort_order === 'number' ? vocab.sort_order : index,
     card_order: index + 1,
     lesson_order: 1,
-    lesson_name: vocab.course_id === 'zh-hsk1' ? 'HSK 1 Vocabulary' : 'JLPT N5 Vocabulary',
+    lesson_name: LESSON_NAMES[vocab.course_id] || 'JLPT N5 Vocabulary',
     is_active: Boolean(vocab.is_active),
   };
 }
 
 /**
- * Loads published course content for zh-hsk1 or ja-n5.
+ * Loads published course content for a supported course (zh-hsk1, zh-hsk2, ja-n5).
  * Uses public read permissions (anon / authenticated) and handles complete pagination.
  *
  * Returns:
@@ -99,7 +113,7 @@ function formatDecimalString(val) {
 
 export async function fetchPublishedCourseContent(courseId, { client = null, pageSize = 1000, maxRetries = MAX_PUBLICATION_RETRIES } = {}) {
   if (!SUPPORTED_PUBLISHED_COURSES[courseId]) {
-    throw new Error(`Unsupported published course '${courseId}'. Only 'zh-hsk1' and 'ja-n5' are permitted.`);
+    throw new Error(`Unsupported published course '${courseId}'. Only ${Object.keys(SUPPORTED_PUBLISHED_COURSES).join(', ')} are permitted.`);
   }
 
   const dbClient = client || getSupabaseClient();

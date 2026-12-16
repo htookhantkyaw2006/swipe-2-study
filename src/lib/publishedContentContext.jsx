@@ -158,13 +158,15 @@ export function PublishedContentProvider({ children, client = null, enabledOverr
     return loadCourse(courseId, { force: true });
   }, [loadCourse]);
 
-  // When active language switches and gate is on, proactively load that language's in-scope course
+  // When active language switches and gate is on, proactively load that language's in-scope courses
+  // (e.g. HSK 1 and HSK 2 for Chinese) so level cards can show their word counts.
   useEffect(() => {
     if (!enabled) return;
-    const activeCourseId = languageId === 'zh' ? 'zh-hsk1' : languageId === 'ja' ? 'ja-n5' : null;
-    if (activeCourseId) {
-      loadCourse(activeCourseId).catch(() => {});
-    }
+    Object.values(SUPPORTED_PUBLISHED_COURSES)
+      .filter((c) => c.languageId === languageId)
+      .forEach((c) => {
+        loadCourse(c.courseId).catch(() => {});
+      });
   }, [enabled, languageId, loadCourse]);
 
   const contextValue = useMemo(() => ({
@@ -200,7 +202,7 @@ export function usePublishedContent() {
 
 /**
  * Convenient hook to consume a specific level's published content.
- * Accepts courseId ('zh-hsk1', 'ja-n5') or levelId ('HSK1', 'N5') with current language.
+ * Accepts courseId ('zh-hsk1', 'zh-hsk2', 'ja-n5') or levelId ('HSK1', 'HSK2', 'N5') with current language.
  */
 export function usePublishedCourse(courseIdOrLevelId) {
   const { languageId } = useLanguage();

@@ -1,0 +1,3435 @@
+{
+  "course_id": "zh-hsk2",
+  "level_id": "HSK2",
+  "language": "zh",
+  "total_records": 200,
+  "total_examples": 600,
+  "id_generation": {
+    "strategy": "deterministic_sha256",
+    "format": "zh-hsk2-<sha256(JSON.stringify([course_id, written_form, reading])).slice(0, 24)>",
+    "reconciled_against_canonical": false,
+    "reconciled_count": 0,
+    "hosted_reconciliation_status": "pending_before_publication"
+  },
+  "audio_attachment_convention": {
+    "serving_location": "public/audio/zh/hsk2/<id>.mp3",
+    "csv_relative_path": "audio/zh/hsk2/<id>.mp3",
+    "filename_pattern": "<id>.mp3",
+    "example": "audio/zh/hsk2/zh-hsk2-27f4601c9a1665390a473570.mp3",
+    "serving_convention": "same_origin_static_asset",
+    "note": "Static assets under public/ are served at origin root (/audio/...). The application wordAudio helper resolves CSV relative paths against origin root, ensuring identical URL resolution regardless of current route. Hosted canonical-ID reconciliation remains pending."
+  },
+  "intentional_same_identity_pairs": [
+    {
+      "written_form": "花",
+      "reading": "huā",
+      "ids": [
+        "zh-hsk2-0327eff06cb1a25ea9f08d73",
+        "zh-hsk2-8929f9fdcd675c753a9b248c"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "source_row": 1,
+      "source_csv_line": 2,
+      "id": "zh-hsk2-27f4601c9a1665390a473570",
+      "hash": "27f4601c9a1665390a473570",
+      "natural_identity": {
+        "written_form": "啊",
+        "reading": "a"
+      },
+      "part_of_speech": "auxiliary",
+      "meaning_english": "ah, oh (adds feeling to a sentence)",
+      "meaning_burmese": "အာမေဋိတ်ပြ စကားလုံး (…လိုက်တာ၊ …ပါဦး)",
+      "examples_count": 3,
+      "sort_order": 10,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-27f4601c9a1665390a473570.mp3"
+    },
+    {
+      "source_row": 2,
+      "source_csv_line": 3,
+      "id": "zh-hsk2-55b3c937feca32e8265a96aa",
+      "hash": "55b3c937feca32e8265a96aa",
+      "natural_identity": {
+        "written_form": "爱好",
+        "reading": "àihào"
+      },
+      "part_of_speech": "noun, verb",
+      "meaning_english": "hobby; to like doing",
+      "meaning_burmese": "ဝါသနာ၊ ဝါသနာပါသည်",
+      "examples_count": 3,
+      "sort_order": 20,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-55b3c937feca32e8265a96aa.mp3"
+    },
+    {
+      "source_row": 3,
+      "source_csv_line": 4,
+      "id": "zh-hsk2-aca92a155135b893bd451639",
+      "hash": "aca92a155135b893bd451639",
+      "natural_identity": {
+        "written_form": "白色",
+        "reading": "báisè"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "white",
+      "meaning_burmese": "အဖြူရောင်",
+      "examples_count": 3,
+      "sort_order": 30,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-aca92a155135b893bd451639.mp3"
+    },
+    {
+      "source_row": 4,
+      "source_csv_line": 5,
+      "id": "zh-hsk2-1eebe9fdeff91071382714ee",
+      "hash": "1eebe9fdeff91071382714ee",
+      "natural_identity": {
+        "written_form": "班",
+        "reading": "bān"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "class (group of students)",
+      "meaning_burmese": "အတန်း",
+      "examples_count": 3,
+      "sort_order": 40,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-1eebe9fdeff91071382714ee.mp3"
+    },
+    {
+      "source_row": 5,
+      "source_csv_line": 6,
+      "id": "zh-hsk2-3224cb7b07b54f87e2012607",
+      "hash": "3224cb7b07b54f87e2012607",
+      "natural_identity": {
+        "written_form": "帮",
+        "reading": "bāng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to help",
+      "meaning_burmese": "ကူညီသည်",
+      "examples_count": 3,
+      "sort_order": 50,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-3224cb7b07b54f87e2012607.mp3"
+    },
+    {
+      "source_row": 6,
+      "source_csv_line": 7,
+      "id": "zh-hsk2-68061352dad271cf260e4b1b",
+      "hash": "68061352dad271cf260e4b1b",
+      "natural_identity": {
+        "written_form": "帮忙",
+        "reading": "bāngmáng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to help, to do a favour",
+      "meaning_burmese": "အကူအညီပေးသည်",
+      "examples_count": 3,
+      "sort_order": 60,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-68061352dad271cf260e4b1b.mp3"
+    },
+    {
+      "source_row": 7,
+      "source_csv_line": 8,
+      "id": "zh-hsk2-020c7c95afd1f7415f016805",
+      "hash": "020c7c95afd1f7415f016805",
+      "natural_identity": {
+        "written_form": "包",
+        "reading": "bāo"
+      },
+      "part_of_speech": "noun, verb",
+      "meaning_english": "bag; to wrap",
+      "meaning_burmese": "အိတ်၊ ထုပ်သည်",
+      "examples_count": 3,
+      "sort_order": 70,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-020c7c95afd1f7415f016805.mp3"
+    },
+    {
+      "source_row": 8,
+      "source_csv_line": 9,
+      "id": "zh-hsk2-f9c8ded728a8a5fcb90d6ba7",
+      "hash": "f9c8ded728a8a5fcb90d6ba7",
+      "natural_identity": {
+        "written_form": "本子",
+        "reading": "běnzi"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "notebook",
+      "meaning_burmese": "မှတ်စုစာအုပ်",
+      "examples_count": 3,
+      "sort_order": 80,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f9c8ded728a8a5fcb90d6ba7.mp3"
+    },
+    {
+      "source_row": 9,
+      "source_csv_line": 10,
+      "id": "zh-hsk2-5b02e3c8f4480c781ff4d221",
+      "hash": "5b02e3c8f4480c781ff4d221",
+      "natural_identity": {
+        "written_form": "比",
+        "reading": "bǐ"
+      },
+      "part_of_speech": "preposition",
+      "meaning_english": "than; to compare",
+      "meaning_burmese": "ထက်",
+      "examples_count": 3,
+      "sort_order": 90,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-5b02e3c8f4480c781ff4d221.mp3"
+    },
+    {
+      "source_row": 10,
+      "source_csv_line": 11,
+      "id": "zh-hsk2-c709c580b9def07cfe44b1d2",
+      "hash": "c709c580b9def07cfe44b1d2",
+      "natural_identity": {
+        "written_form": "笔",
+        "reading": "bǐ"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "pen",
+      "meaning_burmese": "ဘောပင်",
+      "examples_count": 3,
+      "sort_order": 100,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c709c580b9def07cfe44b1d2.mp3"
+    },
+    {
+      "source_row": 11,
+      "source_csv_line": 12,
+      "id": "zh-hsk2-fbdd35d15a8566e9067bb2d6",
+      "hash": "fbdd35d15a8566e9067bb2d6",
+      "natural_identity": {
+        "written_form": "别",
+        "reading": "bié"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "don't",
+      "meaning_burmese": "မ…နဲ့",
+      "examples_count": 3,
+      "sort_order": 110,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-fbdd35d15a8566e9067bb2d6.mp3"
+    },
+    {
+      "source_row": 12,
+      "source_csv_line": 13,
+      "id": "zh-hsk2-6284f55ed15ae7e30a9f5509",
+      "hash": "6284f55ed15ae7e30a9f5509",
+      "natural_identity": {
+        "written_form": "不错",
+        "reading": "búcuò"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "not bad, pretty good",
+      "meaning_burmese": "တော်တော်ကောင်းသည်",
+      "examples_count": 3,
+      "sort_order": 120,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-6284f55ed15ae7e30a9f5509.mp3"
+    },
+    {
+      "source_row": 13,
+      "source_csv_line": 14,
+      "id": "zh-hsk2-f69db676a4e98b7cba154fa2",
+      "hash": "f69db676a4e98b7cba154fa2",
+      "natural_identity": {
+        "written_form": "不好意思",
+        "reading": "bù hǎoyìsi"
+      },
+      "part_of_speech": "phrase",
+      "meaning_english": "sorry; excuse me",
+      "meaning_burmese": "အားနာပါတယ်",
+      "examples_count": 3,
+      "sort_order": 130,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f69db676a4e98b7cba154fa2.mp3"
+    },
+    {
+      "source_row": 14,
+      "source_csv_line": 15,
+      "id": "zh-hsk2-0388aa8c734187cf29b32498",
+      "hash": "0388aa8c734187cf29b32498",
+      "natural_identity": {
+        "written_form": "长",
+        "reading": "cháng"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "long",
+      "meaning_burmese": "ရှည်သည်",
+      "examples_count": 3,
+      "sort_order": 140,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-0388aa8c734187cf29b32498.mp3"
+    },
+    {
+      "source_row": 15,
+      "source_csv_line": 16,
+      "id": "zh-hsk2-634528bfe3fdd82ade87f8f6",
+      "hash": "634528bfe3fdd82ade87f8f6",
+      "natural_identity": {
+        "written_form": "车站",
+        "reading": "chēzhàn"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "station, stop",
+      "meaning_burmese": "ဘူတာ၊ ကားမှတ်တိုင်",
+      "examples_count": 3,
+      "sort_order": 150,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-634528bfe3fdd82ade87f8f6.mp3"
+    },
+    {
+      "source_row": 16,
+      "source_csv_line": 17,
+      "id": "zh-hsk2-fcc358f75d171a5b3519d799",
+      "hash": "fcc358f75d171a5b3519d799",
+      "natural_identity": {
+        "written_form": "出",
+        "reading": "chū"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go out, to come out",
+      "meaning_burmese": "ထွက်သည်",
+      "examples_count": 3,
+      "sort_order": 160,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-fcc358f75d171a5b3519d799.mp3"
+    },
+    {
+      "source_row": 17,
+      "source_csv_line": 18,
+      "id": "zh-hsk2-26fa7c1350dc5ba7498f78b6",
+      "hash": "26fa7c1350dc5ba7498f78b6",
+      "natural_identity": {
+        "written_form": "出国",
+        "reading": "chūguó"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go abroad",
+      "meaning_burmese": "နိုင်ငံခြား သွားသည်",
+      "examples_count": 3,
+      "sort_order": 170,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-26fa7c1350dc5ba7498f78b6.mp3"
+    },
+    {
+      "source_row": 18,
+      "source_csv_line": 19,
+      "id": "zh-hsk2-65bdd700f1e4dd715d244307",
+      "hash": "65bdd700f1e4dd715d244307",
+      "natural_identity": {
+        "written_form": "出来",
+        "reading": "chūlái"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to come out",
+      "meaning_burmese": "ထွက်လာသည်",
+      "examples_count": 3,
+      "sort_order": 180,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-65bdd700f1e4dd715d244307.mp3"
+    },
+    {
+      "source_row": 19,
+      "source_csv_line": 20,
+      "id": "zh-hsk2-12d7314c5147f5d2410a9b61",
+      "hash": "12d7314c5147f5d2410a9b61",
+      "natural_identity": {
+        "written_form": "出门",
+        "reading": "chūmén"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go out, to leave home",
+      "meaning_burmese": "အိမ်က ထွက်သည်",
+      "examples_count": 3,
+      "sort_order": 190,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-12d7314c5147f5d2410a9b61.mp3"
+    },
+    {
+      "source_row": 20,
+      "source_csv_line": 21,
+      "id": "zh-hsk2-d5bec6efafd29b7e78c11be2",
+      "hash": "d5bec6efafd29b7e78c11be2",
+      "natural_identity": {
+        "written_form": "出去",
+        "reading": "chūqù"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go out",
+      "meaning_burmese": "အပြင်ထွက်သည်",
+      "examples_count": 3,
+      "sort_order": 200,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-d5bec6efafd29b7e78c11be2.mp3"
+    },
+    {
+      "source_row": 21,
+      "source_csv_line": 22,
+      "id": "zh-hsk2-9fe323077ff6a512ce751213",
+      "hash": "9fe323077ff6a512ce751213",
+      "natural_identity": {
+        "written_form": "床",
+        "reading": "chuáng"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "bed",
+      "meaning_burmese": "ကုတင်",
+      "examples_count": 3,
+      "sort_order": 210,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-9fe323077ff6a512ce751213.mp3"
+    },
+    {
+      "source_row": 22,
+      "source_csv_line": 23,
+      "id": "zh-hsk2-16c7affee9895cebbb5e7868",
+      "hash": "16c7affee9895cebbb5e7868",
+      "natural_identity": {
+        "written_form": "词",
+        "reading": "cí"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "word",
+      "meaning_burmese": "စကားလုံး",
+      "examples_count": 3,
+      "sort_order": 220,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-16c7affee9895cebbb5e7868.mp3"
+    },
+    {
+      "source_row": 23,
+      "source_csv_line": 24,
+      "id": "zh-hsk2-68eda4d9b666569bdf5468f0",
+      "hash": "68eda4d9b666569bdf5468f0",
+      "natural_identity": {
+        "written_form": "次",
+        "reading": "cì"
+      },
+      "part_of_speech": "classifier",
+      "meaning_english": "time (occurrence)",
+      "meaning_burmese": "ကြိမ်၊ ခါ",
+      "examples_count": 3,
+      "sort_order": 230,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-68eda4d9b666569bdf5468f0.mp3"
+    },
+    {
+      "source_row": 24,
+      "source_csv_line": 25,
+      "id": "zh-hsk2-7f7afd1280de8fccc0dc1c03",
+      "hash": "7f7afd1280de8fccc0dc1c03",
+      "natural_identity": {
+        "written_form": "从",
+        "reading": "cóng"
+      },
+      "part_of_speech": "preposition",
+      "meaning_english": "from",
+      "meaning_burmese": "…က၊ …ကနေ",
+      "examples_count": 3,
+      "sort_order": 240,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-7f7afd1280de8fccc0dc1c03.mp3"
+    },
+    {
+      "source_row": 25,
+      "source_csv_line": 26,
+      "id": "zh-hsk2-7ae2e97834d4424f72264378",
+      "hash": "7ae2e97834d4424f72264378",
+      "natural_identity": {
+        "written_form": "从小",
+        "reading": "cóngxiǎo"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "since childhood",
+      "meaning_burmese": "ငယ်ငယ်ကတည်းက",
+      "examples_count": 3,
+      "sort_order": 250,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-7ae2e97834d4424f72264378.mp3"
+    },
+    {
+      "source_row": 26,
+      "source_csv_line": 27,
+      "id": "zh-hsk2-044930a60aaa9eceef6f23d7",
+      "hash": "044930a60aaa9eceef6f23d7",
+      "natural_identity": {
+        "written_form": "错",
+        "reading": "cuò"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "wrong",
+      "meaning_burmese": "မှားသည်",
+      "examples_count": 3,
+      "sort_order": 260,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-044930a60aaa9eceef6f23d7.mp3"
+    },
+    {
+      "source_row": 27,
+      "source_csv_line": 28,
+      "id": "zh-hsk2-cc2a41979372d70a48e420f7",
+      "hash": "cc2a41979372d70a48e420f7",
+      "natural_identity": {
+        "written_form": "打",
+        "reading": "dǎ"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to hit; to play (a ball game)",
+      "meaning_burmese": "ရိုက်သည်၊ (ဘော) ကစားသည်",
+      "examples_count": 3,
+      "sort_order": 270,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-cc2a41979372d70a48e420f7.mp3"
+    },
+    {
+      "source_row": 28,
+      "source_csv_line": 29,
+      "id": "zh-hsk2-29c800fbbc40f54ae92d766b",
+      "hash": "29c800fbbc40f54ae92d766b",
+      "natural_identity": {
+        "written_form": "打车",
+        "reading": "dǎchē"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to take a taxi",
+      "meaning_burmese": "တက္ကစီ ငှားစီးသည်",
+      "examples_count": 3,
+      "sort_order": 280,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-29c800fbbc40f54ae92d766b.mp3"
+    },
+    {
+      "source_row": 29,
+      "source_csv_line": 30,
+      "id": "zh-hsk2-c1d1ed30d4c79945cb317713",
+      "hash": "c1d1ed30d4c79945cb317713",
+      "natural_identity": {
+        "written_form": "打开",
+        "reading": "dǎkāi"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to open; to turn on",
+      "meaning_burmese": "ဖွင့်သည်",
+      "examples_count": 3,
+      "sort_order": 290,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c1d1ed30d4c79945cb317713.mp3"
+    },
+    {
+      "source_row": 30,
+      "source_csv_line": 31,
+      "id": "zh-hsk2-e4da74fdfa9d3fdd9cb61862",
+      "hash": "e4da74fdfa9d3fdd9cb61862",
+      "natural_identity": {
+        "written_form": "但",
+        "reading": "dàn"
+      },
+      "part_of_speech": "conjunction",
+      "meaning_english": "but",
+      "meaning_burmese": "ဒါပေမဲ့",
+      "examples_count": 3,
+      "sort_order": 300,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-e4da74fdfa9d3fdd9cb61862.mp3"
+    },
+    {
+      "source_row": 31,
+      "source_csv_line": 32,
+      "id": "zh-hsk2-b02dc2c6c4f884e34cadde46",
+      "hash": "b02dc2c6c4f884e34cadde46",
+      "natural_identity": {
+        "written_form": "但是",
+        "reading": "dànshì"
+      },
+      "part_of_speech": "conjunction",
+      "meaning_english": "but, however",
+      "meaning_burmese": "ဒါပေမဲ့",
+      "examples_count": 3,
+      "sort_order": 310,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b02dc2c6c4f884e34cadde46.mp3"
+    },
+    {
+      "source_row": 32,
+      "source_csv_line": 33,
+      "id": "zh-hsk2-5a1e80755a2cf5be1619a320",
+      "hash": "5a1e80755a2cf5be1619a320",
+      "natural_identity": {
+        "written_form": "得",
+        "reading": "de"
+      },
+      "part_of_speech": "auxiliary",
+      "meaning_english": "particle showing how something is done",
+      "meaning_burmese": "လုပ်ပုံ၊ အတိုင်းအတာ ပြ စကားလုံး",
+      "examples_count": 3,
+      "sort_order": 320,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-5a1e80755a2cf5be1619a320.mp3"
+    },
+    {
+      "source_row": 33,
+      "source_csv_line": 34,
+      "id": "zh-hsk2-b7400364167df6b5f83d03cc",
+      "hash": "b7400364167df6b5f83d03cc",
+      "natural_identity": {
+        "written_form": "地",
+        "reading": "de"
+      },
+      "part_of_speech": "auxiliary",
+      "meaning_english": "particle that makes an adverb (-ly)",
+      "meaning_burmese": "ကြိယာဝိသေသန ဖြစ်စေသော စကားလုံး",
+      "examples_count": 3,
+      "sort_order": 330,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b7400364167df6b5f83d03cc.mp3"
+    },
+    {
+      "source_row": 34,
+      "source_csv_line": 35,
+      "id": "zh-hsk2-c1973b37b08c6fc08a7ca25a",
+      "hash": "c1973b37b08c6fc08a7ca25a",
+      "natural_identity": {
+        "written_form": "等",
+        "reading": "děng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to wait",
+      "meaning_burmese": "စောင့်သည်",
+      "examples_count": 3,
+      "sort_order": 340,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c1973b37b08c6fc08a7ca25a.mp3"
+    },
+    {
+      "source_row": 35,
+      "source_csv_line": 36,
+      "id": "zh-hsk2-e6c7f8284a677d9efcfe9842",
+      "hash": "e6c7f8284a677d9efcfe9842",
+      "natural_identity": {
+        "written_form": "地铁",
+        "reading": "dìtiě"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "subway, metro",
+      "meaning_burmese": "မြေအောက်ရထား",
+      "examples_count": 3,
+      "sort_order": 350,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-e6c7f8284a677d9efcfe9842.mp3"
+    },
+    {
+      "source_row": 36,
+      "source_csv_line": 37,
+      "id": "zh-hsk2-98f64c80a96011bc1f6a3040",
+      "hash": "98f64c80a96011bc1f6a3040",
+      "natural_identity": {
+        "written_form": "点",
+        "reading": "diǎn"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to order (food)",
+      "meaning_burmese": "(အစားအစာ) မှာသည်",
+      "examples_count": 3,
+      "sort_order": 360,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-98f64c80a96011bc1f6a3040.mp3"
+    },
+    {
+      "source_row": 37,
+      "source_csv_line": 38,
+      "id": "zh-hsk2-301c81bd8e0f508f4966c3af",
+      "hash": "301c81bd8e0f508f4966c3af",
+      "natural_identity": {
+        "written_form": "懂",
+        "reading": "dǒng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to understand",
+      "meaning_burmese": "နားလည်သည်",
+      "examples_count": 3,
+      "sort_order": 370,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-301c81bd8e0f508f4966c3af.mp3"
+    },
+    {
+      "source_row": 38,
+      "source_csv_line": 39,
+      "id": "zh-hsk2-bb6122645f0622440ee7ff95",
+      "hash": "bb6122645f0622440ee7ff95",
+      "natural_identity": {
+        "written_form": "动",
+        "reading": "dòng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to move",
+      "meaning_burmese": "လှုပ်သည်",
+      "examples_count": 3,
+      "sort_order": 380,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-bb6122645f0622440ee7ff95.mp3"
+    },
+    {
+      "source_row": 39,
+      "source_csv_line": 40,
+      "id": "zh-hsk2-d861907669197de05fb978e6",
+      "hash": "d861907669197de05fb978e6",
+      "natural_identity": {
+        "written_form": "饭馆",
+        "reading": "fànguǎn"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "restaurant",
+      "meaning_burmese": "စားသောက်ဆိုင်",
+      "examples_count": 3,
+      "sort_order": 390,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-d861907669197de05fb978e6.mp3"
+    },
+    {
+      "source_row": 40,
+      "source_csv_line": 41,
+      "id": "zh-hsk2-64b77356e0adf4820b4bad5f",
+      "hash": "64b77356e0adf4820b4bad5f",
+      "natural_identity": {
+        "written_form": "飞",
+        "reading": "fēi"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to fly",
+      "meaning_burmese": "ပျံသည်",
+      "examples_count": 3,
+      "sort_order": 400,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-64b77356e0adf4820b4bad5f.mp3"
+    },
+    {
+      "source_row": 41,
+      "source_csv_line": 42,
+      "id": "zh-hsk2-04375ec4a2b896dcb2303123",
+      "hash": "04375ec4a2b896dcb2303123",
+      "natural_identity": {
+        "written_form": "高",
+        "reading": "gāo"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "tall, high",
+      "meaning_burmese": "မြင့်သည်၊ အရပ်ရှည်သည်",
+      "examples_count": 3,
+      "sort_order": 410,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-04375ec4a2b896dcb2303123.mp3"
+    },
+    {
+      "source_row": 42,
+      "source_csv_line": 43,
+      "id": "zh-hsk2-b5a1cfea476c743b903cbcd8",
+      "hash": "b5a1cfea476c743b903cbcd8",
+      "natural_identity": {
+        "written_form": "高中",
+        "reading": "gāozhōng"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "high school",
+      "meaning_burmese": "အထက်တန်းကျောင်း",
+      "examples_count": 3,
+      "sort_order": 420,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b5a1cfea476c743b903cbcd8.mp3"
+    },
+    {
+      "source_row": 43,
+      "source_csv_line": 44,
+      "id": "zh-hsk2-7aa43db346338e43a0e59ce0",
+      "hash": "7aa43db346338e43a0e59ce0",
+      "natural_identity": {
+        "written_form": "告诉",
+        "reading": "gàosu"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to tell",
+      "meaning_burmese": "ပြောပြသည်",
+      "examples_count": 3,
+      "sort_order": 430,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-7aa43db346338e43a0e59ce0.mp3"
+    },
+    {
+      "source_row": 44,
+      "source_csv_line": 45,
+      "id": "zh-hsk2-b610d39a31b193279759ac9d",
+      "hash": "b610d39a31b193279759ac9d",
+      "natural_identity": {
+        "written_form": "个子",
+        "reading": "gèzi"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "height, build",
+      "meaning_burmese": "အရပ်",
+      "examples_count": 3,
+      "sort_order": 440,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b610d39a31b193279759ac9d.mp3"
+    },
+    {
+      "source_row": 45,
+      "source_csv_line": 46,
+      "id": "zh-hsk2-5e570105bcc3108daf635db9",
+      "hash": "5e570105bcc3108daf635db9",
+      "natural_identity": {
+        "written_form": "跟",
+        "reading": "gēn"
+      },
+      "part_of_speech": "preposition",
+      "meaning_english": "with",
+      "meaning_burmese": "…နဲ့",
+      "examples_count": 3,
+      "sort_order": 450,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-5e570105bcc3108daf635db9.mp3"
+    },
+    {
+      "source_row": 46,
+      "source_csv_line": 47,
+      "id": "zh-hsk2-4cc1eb755f88f7dad11cae60",
+      "hash": "4cc1eb755f88f7dad11cae60",
+      "natural_identity": {
+        "written_form": "公交车",
+        "reading": "gōngjiāochē"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "bus",
+      "meaning_burmese": "ဘတ်စ်ကား",
+      "examples_count": 3,
+      "sort_order": 460,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-4cc1eb755f88f7dad11cae60.mp3"
+    },
+    {
+      "source_row": 47,
+      "source_csv_line": 48,
+      "id": "zh-hsk2-6ad4a04dcbd9c6dcae271b8c",
+      "hash": "6ad4a04dcbd9c6dcae271b8c",
+      "natural_identity": {
+        "written_form": "过",
+        "reading": "guò"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to pass, to cross; to spend (time)",
+      "meaning_burmese": "ဖြတ်သည်၊ ကျော်သည်",
+      "examples_count": 3,
+      "sort_order": 470,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-6ad4a04dcbd9c6dcae271b8c.mp3"
+    },
+    {
+      "source_row": 48,
+      "source_csv_line": 49,
+      "id": "zh-hsk2-e13a1c45b1df54e86f535d37",
+      "hash": "e13a1c45b1df54e86f535d37",
+      "natural_identity": {
+        "written_form": "过来",
+        "reading": "guòlái"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to come over",
+      "meaning_burmese": "ဒီဘက် လာသည်",
+      "examples_count": 3,
+      "sort_order": 480,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-e13a1c45b1df54e86f535d37.mp3"
+    },
+    {
+      "source_row": 49,
+      "source_csv_line": 50,
+      "id": "zh-hsk2-55f81223f6a725c8a211c93b",
+      "hash": "55f81223f6a725c8a211c93b",
+      "natural_identity": {
+        "written_form": "过年",
+        "reading": "guònián"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to celebrate (Chinese) New Year",
+      "meaning_burmese": "(တရုတ်) နှစ်သစ်ကူးသည်",
+      "examples_count": 3,
+      "sort_order": 490,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-55f81223f6a725c8a211c93b.mp3"
+    },
+    {
+      "source_row": 50,
+      "source_csv_line": 51,
+      "id": "zh-hsk2-810b888295caa0351d069759",
+      "hash": "810b888295caa0351d069759",
+      "natural_identity": {
+        "written_form": "过去",
+        "reading": "guòqù"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go over",
+      "meaning_burmese": "ဟိုဘက် သွားသည်",
+      "examples_count": 3,
+      "sort_order": 500,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-810b888295caa0351d069759.mp3"
+    },
+    {
+      "source_row": 51,
+      "source_csv_line": 52,
+      "id": "zh-hsk2-5d9aee8b44babc8dbea7f315",
+      "hash": "5d9aee8b44babc8dbea7f315",
+      "natural_identity": {
+        "written_form": "过",
+        "reading": "guo"
+      },
+      "part_of_speech": "auxiliary",
+      "meaning_english": "particle showing past experience (have ever…)",
+      "meaning_burmese": "ဖူးသည် (အတွေ့အကြုံ ပြ)",
+      "examples_count": 3,
+      "sort_order": 510,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-5d9aee8b44babc8dbea7f315.mp3"
+    },
+    {
+      "source_row": 52,
+      "source_csv_line": 53,
+      "id": "zh-hsk2-659e3ee5c3cdfd6a2463d59a",
+      "hash": "659e3ee5c3cdfd6a2463d59a",
+      "natural_identity": {
+        "written_form": "还是",
+        "reading": "háishi"
+      },
+      "part_of_speech": "conjunction, adverb",
+      "meaning_english": "or (in questions); still",
+      "meaning_burmese": "ဒါမှမဟုတ်၊ …လား…လား",
+      "examples_count": 3,
+      "sort_order": 520,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-659e3ee5c3cdfd6a2463d59a.mp3"
+    },
+    {
+      "source_row": 53,
+      "source_csv_line": 54,
+      "id": "zh-hsk2-2730015932ff92eead5c728e",
+      "hash": "2730015932ff92eead5c728e",
+      "natural_identity": {
+        "written_form": "黑色",
+        "reading": "hēisè"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "black",
+      "meaning_burmese": "အနက်ရောင်",
+      "examples_count": 3,
+      "sort_order": 530,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-2730015932ff92eead5c728e.mp3"
+    },
+    {
+      "source_row": 54,
+      "source_csv_line": 55,
+      "id": "zh-hsk2-27ea0956f815132e4805dd61",
+      "hash": "27ea0956f815132e4805dd61",
+      "natural_identity": {
+        "written_form": "红茶",
+        "reading": "hóngchá"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "black tea",
+      "meaning_burmese": "လက်ဖက်ရည်ကြမ်း (Black tea)",
+      "examples_count": 3,
+      "sort_order": 540,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-27ea0956f815132e4805dd61.mp3"
+    },
+    {
+      "source_row": 55,
+      "source_csv_line": 56,
+      "id": "zh-hsk2-b01c1ad645a3442f049df112",
+      "hash": "b01c1ad645a3442f049df112",
+      "natural_identity": {
+        "written_form": "红色",
+        "reading": "hóngsè"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "red",
+      "meaning_burmese": "အနီရောင်",
+      "examples_count": 3,
+      "sort_order": 550,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b01c1ad645a3442f049df112.mp3"
+    },
+    {
+      "source_row": 56,
+      "source_csv_line": 57,
+      "id": "zh-hsk2-b7b79743339053809efb78ac",
+      "hash": "b7b79743339053809efb78ac",
+      "natural_identity": {
+        "written_form": "后面",
+        "reading": "hòumiàn"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "behind, at the back",
+      "meaning_burmese": "နောက်ဘက်",
+      "examples_count": 3,
+      "sort_order": 560,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b7b79743339053809efb78ac.mp3"
+    },
+    {
+      "source_row": 57,
+      "source_csv_line": 58,
+      "id": "zh-hsk2-0327eff06cb1a25ea9f08d73",
+      "hash": "0327eff06cb1a25ea9f08d73",
+      "natural_identity": {
+        "written_form": "花",
+        "reading": "huā"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to spend (money, time)",
+      "meaning_burmese": "(ငွေ၊ အချိန်) သုံးသည်",
+      "examples_count": 3,
+      "sort_order": 570,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-0327eff06cb1a25ea9f08d73.mp3"
+    },
+    {
+      "source_row": 58,
+      "source_csv_line": 59,
+      "id": "zh-hsk2-8929f9fdcd675c753a9b248c",
+      "hash": "8929f9fdcd675c753a9b248c",
+      "natural_identity": {
+        "written_form": "花",
+        "reading": "huā"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "flower",
+      "meaning_burmese": "ပန်း",
+      "examples_count": 3,
+      "sort_order": 580,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-8929f9fdcd675c753a9b248c.mp3",
+      "sense_index": 2
+    },
+    {
+      "source_row": 59,
+      "source_csv_line": 60,
+      "id": "zh-hsk2-7c9ee8553995bd20aeecca11",
+      "hash": "7c9ee8553995bd20aeecca11",
+      "natural_identity": {
+        "written_form": "画",
+        "reading": "huà"
+      },
+      "part_of_speech": "verb, noun",
+      "meaning_english": "to draw, to paint; picture",
+      "meaning_burmese": "ပုံဆွဲသည်၊ ပန်းချီကား",
+      "examples_count": 3,
+      "sort_order": 590,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-7c9ee8553995bd20aeecca11.mp3"
+    },
+    {
+      "source_row": 60,
+      "source_csv_line": 61,
+      "id": "zh-hsk2-a1b3be303491f9e75c505cd1",
+      "hash": "a1b3be303491f9e75c505cd1",
+      "natural_identity": {
+        "written_form": "坏",
+        "reading": "huài"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "bad; broken",
+      "meaning_burmese": "ဆိုးသည်၊ ပျက်သည်",
+      "examples_count": 3,
+      "sort_order": 600,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-a1b3be303491f9e75c505cd1.mp3"
+    },
+    {
+      "source_row": 61,
+      "source_csv_line": 62,
+      "id": "zh-hsk2-c282f432a412a8042e8a6d8c",
+      "hash": "c282f432a412a8042e8a6d8c",
+      "natural_identity": {
+        "written_form": "回来",
+        "reading": "huílái"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to come back",
+      "meaning_burmese": "ပြန်လာသည်",
+      "examples_count": 3,
+      "sort_order": 610,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c282f432a412a8042e8a6d8c.mp3"
+    },
+    {
+      "source_row": 62,
+      "source_csv_line": 63,
+      "id": "zh-hsk2-2b39d6f35f14cf13fbe05da4",
+      "hash": "2b39d6f35f14cf13fbe05da4",
+      "natural_identity": {
+        "written_form": "回去",
+        "reading": "huíqù"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go back",
+      "meaning_burmese": "ပြန်သွားသည်",
+      "examples_count": 3,
+      "sort_order": 620,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-2b39d6f35f14cf13fbe05da4.mp3"
+    },
+    {
+      "source_row": 63,
+      "source_csv_line": 64,
+      "id": "zh-hsk2-560184eff09cbbc90991e183",
+      "hash": "560184eff09cbbc90991e183",
+      "natural_identity": {
+        "written_form": "机场",
+        "reading": "jīchǎng"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "airport",
+      "meaning_burmese": "လေဆိပ်",
+      "examples_count": 3,
+      "sort_order": 630,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-560184eff09cbbc90991e183.mp3"
+    },
+    {
+      "source_row": 64,
+      "source_csv_line": 65,
+      "id": "zh-hsk2-882ec36060446f3654bc3195",
+      "hash": "882ec36060446f3654bc3195",
+      "natural_identity": {
+        "written_form": "机票",
+        "reading": "jīpiào"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "plane ticket",
+      "meaning_burmese": "လေယာဉ်လက်မှတ်",
+      "examples_count": 3,
+      "sort_order": 640,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-882ec36060446f3654bc3195.mp3"
+    },
+    {
+      "source_row": 65,
+      "source_csv_line": 66,
+      "id": "zh-hsk2-673a2035573e6404823c17d0",
+      "hash": "673a2035573e6404823c17d0",
+      "natural_identity": {
+        "written_form": "记得",
+        "reading": "jìde"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to remember",
+      "meaning_burmese": "မှတ်မိသည်",
+      "examples_count": 3,
+      "sort_order": 650,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-673a2035573e6404823c17d0.mp3"
+    },
+    {
+      "source_row": 66,
+      "source_csv_line": 67,
+      "id": "zh-hsk2-78bf93f0cc16ad64e4c3577e",
+      "hash": "78bf93f0cc16ad64e4c3577e",
+      "natural_identity": {
+        "written_form": "间",
+        "reading": "jiān"
+      },
+      "part_of_speech": "classifier",
+      "meaning_english": "(measure word for rooms)",
+      "meaning_burmese": "(အခန်းအတွက် ရေတွက်ပုဒ်) ခန်း",
+      "examples_count": 3,
+      "sort_order": 660,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-78bf93f0cc16ad64e4c3577e.mp3"
+    },
+    {
+      "source_row": 67,
+      "source_csv_line": 68,
+      "id": "zh-hsk2-d4f255356eff0120a5616e8f",
+      "hash": "d4f255356eff0120a5616e8f",
+      "natural_identity": {
+        "written_form": "教",
+        "reading": "jiāo"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to teach",
+      "meaning_burmese": "သင်ပေးသည်",
+      "examples_count": 3,
+      "sort_order": 670,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-d4f255356eff0120a5616e8f.mp3"
+    },
+    {
+      "source_row": 68,
+      "source_csv_line": 69,
+      "id": "zh-hsk2-1e1943a1ca090b1de2216187",
+      "hash": "1e1943a1ca090b1de2216187",
+      "natural_identity": {
+        "written_form": "教室",
+        "reading": "jiàoshì"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "classroom",
+      "meaning_burmese": "စာသင်ခန်း",
+      "examples_count": 3,
+      "sort_order": 680,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-1e1943a1ca090b1de2216187.mp3"
+    },
+    {
+      "source_row": 69,
+      "source_csv_line": 70,
+      "id": "zh-hsk2-7303d8911b8098f4cb6c78ea",
+      "hash": "7303d8911b8098f4cb6c78ea",
+      "natural_identity": {
+        "written_form": "介绍",
+        "reading": "jièshào"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to introduce",
+      "meaning_burmese": "မိတ်ဆက်သည်",
+      "examples_count": 3,
+      "sort_order": 690,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-7303d8911b8098f4cb6c78ea.mp3"
+    },
+    {
+      "source_row": 70,
+      "source_csv_line": 71,
+      "id": "zh-hsk2-c802c731e6f18de3d82a4aab",
+      "hash": "c802c731e6f18de3d82a4aab",
+      "natural_identity": {
+        "written_form": "进",
+        "reading": "jìn"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to enter, to go in",
+      "meaning_burmese": "ဝင်သည်",
+      "examples_count": 3,
+      "sort_order": 700,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c802c731e6f18de3d82a4aab.mp3"
+    },
+    {
+      "source_row": 71,
+      "source_csv_line": 72,
+      "id": "zh-hsk2-f38225b07cee6e3a6a43a0bd",
+      "hash": "f38225b07cee6e3a6a43a0bd",
+      "natural_identity": {
+        "written_form": "近",
+        "reading": "jìn"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "near, close",
+      "meaning_burmese": "နီးသည်",
+      "examples_count": 3,
+      "sort_order": 710,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f38225b07cee6e3a6a43a0bd.mp3"
+    },
+    {
+      "source_row": 72,
+      "source_csv_line": 73,
+      "id": "zh-hsk2-d8eaef685f44ddc9d4874d94",
+      "hash": "d8eaef685f44ddc9d4874d94",
+      "natural_identity": {
+        "written_form": "进来",
+        "reading": "jìnlái"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to come in",
+      "meaning_burmese": "ဝင်လာသည်",
+      "examples_count": 3,
+      "sort_order": 720,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-d8eaef685f44ddc9d4874d94.mp3"
+    },
+    {
+      "source_row": 73,
+      "source_csv_line": 74,
+      "id": "zh-hsk2-8bc4e759e8694e16252fc81c",
+      "hash": "8bc4e759e8694e16252fc81c",
+      "natural_identity": {
+        "written_form": "进去",
+        "reading": "jìnqù"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go in",
+      "meaning_burmese": "ဝင်သွားသည်",
+      "examples_count": 3,
+      "sort_order": 730,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-8bc4e759e8694e16252fc81c.mp3"
+    },
+    {
+      "source_row": 74,
+      "source_csv_line": 75,
+      "id": "zh-hsk2-a3d4bf8aa311969755ca0009",
+      "hash": "a3d4bf8aa311969755ca0009",
+      "natural_identity": {
+        "written_form": "经常",
+        "reading": "jīngcháng"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "often",
+      "meaning_burmese": "မကြာခဏ",
+      "examples_count": 3,
+      "sort_order": 740,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-a3d4bf8aa311969755ca0009.mp3"
+    },
+    {
+      "source_row": 75,
+      "source_csv_line": 76,
+      "id": "zh-hsk2-b09a9f8e1d6c11f1ae50121a",
+      "hash": "b09a9f8e1d6c11f1ae50121a",
+      "natural_identity": {
+        "written_form": "酒店",
+        "reading": "jiǔdiàn"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "hotel",
+      "meaning_burmese": "ဟိုတယ်",
+      "examples_count": 3,
+      "sort_order": 750,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b09a9f8e1d6c11f1ae50121a.mp3"
+    },
+    {
+      "source_row": 76,
+      "source_csv_line": 77,
+      "id": "zh-hsk2-683b08bd5e9e38caba1b1590",
+      "hash": "683b08bd5e9e38caba1b1590",
+      "natural_identity": {
+        "written_form": "就",
+        "reading": "jiù"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "just, right away; then",
+      "meaning_burmese": "ပဲ၊ ချက်ချင်း၊ ဒါဆို",
+      "examples_count": 3,
+      "sort_order": 760,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-683b08bd5e9e38caba1b1590.mp3"
+    },
+    {
+      "source_row": 77,
+      "source_csv_line": 78,
+      "id": "zh-hsk2-b3a4bf497a04ea6bcd7efad9",
+      "hash": "b3a4bf497a04ea6bcd7efad9",
+      "natural_identity": {
+        "written_form": "咖啡",
+        "reading": "kāfēi"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "coffee",
+      "meaning_burmese": "ကော်ဖီ",
+      "examples_count": 3,
+      "sort_order": 770,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b3a4bf497a04ea6bcd7efad9.mp3"
+    },
+    {
+      "source_row": 78,
+      "source_csv_line": 79,
+      "id": "zh-hsk2-57df41dd9edb67f79972be56",
+      "hash": "57df41dd9edb67f79972be56",
+      "natural_identity": {
+        "written_form": "开始",
+        "reading": "kāishǐ"
+      },
+      "part_of_speech": "verb, noun",
+      "meaning_english": "to start; beginning",
+      "meaning_burmese": "စသည်၊ အစ",
+      "examples_count": 3,
+      "sort_order": 780,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-57df41dd9edb67f79972be56.mp3"
+    },
+    {
+      "source_row": 79,
+      "source_csv_line": 80,
+      "id": "zh-hsk2-fa3d2cc298e57a4fc91a2967",
+      "hash": "fa3d2cc298e57a4fc91a2967",
+      "natural_identity": {
+        "written_form": "开学",
+        "reading": "kāixué"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "school starts (new term)",
+      "meaning_burmese": "ကျောင်းဖွင့်သည်",
+      "examples_count": 3,
+      "sort_order": 790,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-fa3d2cc298e57a4fc91a2967.mp3"
+    },
+    {
+      "source_row": 80,
+      "source_csv_line": 81,
+      "id": "zh-hsk2-9869a1daad99236bc50cdbbc",
+      "hash": "9869a1daad99236bc50cdbbc",
+      "natural_identity": {
+        "written_form": "考",
+        "reading": "kǎo"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to test; to take (an exam)",
+      "meaning_burmese": "စာမေးပွဲ ဖြေသည်",
+      "examples_count": 3,
+      "sort_order": 800,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-9869a1daad99236bc50cdbbc.mp3"
+    },
+    {
+      "source_row": 81,
+      "source_csv_line": 82,
+      "id": "zh-hsk2-1e0ee43fc7ef58d9d657aa80",
+      "hash": "1e0ee43fc7ef58d9d657aa80",
+      "natural_identity": {
+        "written_form": "考试",
+        "reading": "kǎoshì"
+      },
+      "part_of_speech": "noun, verb",
+      "meaning_english": "exam; to take an exam",
+      "meaning_burmese": "စာမေးပွဲ၊ စာမေးပွဲ ဖြေသည်",
+      "examples_count": 3,
+      "sort_order": 810,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-1e0ee43fc7ef58d9d657aa80.mp3"
+    },
+    {
+      "source_row": 82,
+      "source_csv_line": 83,
+      "id": "zh-hsk2-26a42283fa4ddaa95d67584a",
+      "hash": "26a42283fa4ddaa95d67584a",
+      "natural_identity": {
+        "written_form": "可能",
+        "reading": "kěnéng"
+      },
+      "part_of_speech": "adverb, adjective",
+      "meaning_english": "maybe, possibly; possible",
+      "meaning_burmese": "ဖြစ်နိုင်သည်၊ …လိမ့်မယ်",
+      "examples_count": 3,
+      "sort_order": 820,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-26a42283fa4ddaa95d67584a.mp3"
+    },
+    {
+      "source_row": 83,
+      "source_csv_line": 84,
+      "id": "zh-hsk2-9fd92999372dd7b3cac28ad8",
+      "hash": "9fd92999372dd7b3cac28ad8",
+      "natural_identity": {
+        "written_form": "裤子",
+        "reading": "kùzi"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "trousers, pants",
+      "meaning_burmese": "ဘောင်းဘီ",
+      "examples_count": 3,
+      "sort_order": 830,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-9fd92999372dd7b3cac28ad8.mp3"
+    },
+    {
+      "source_row": 84,
+      "source_csv_line": 85,
+      "id": "zh-hsk2-8ec2836ce7953b110aed43be",
+      "hash": "8ec2836ce7953b110aed43be",
+      "natural_identity": {
+        "written_form": "快",
+        "reading": "kuài"
+      },
+      "part_of_speech": "adjective, adverb",
+      "meaning_english": "fast; quickly; soon",
+      "meaning_burmese": "မြန်သည်၊ မြန်မြန်",
+      "examples_count": 3,
+      "sort_order": 840,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-8ec2836ce7953b110aed43be.mp3"
+    },
+    {
+      "source_row": 85,
+      "source_csv_line": 86,
+      "id": "zh-hsk2-bf87bb3a52d033d261de6095",
+      "hash": "bf87bb3a52d033d261de6095",
+      "natural_identity": {
+        "written_form": "快乐",
+        "reading": "kuàilè"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "happy",
+      "meaning_burmese": "ပျော်ရွှင်သည်",
+      "examples_count": 3,
+      "sort_order": 850,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-bf87bb3a52d033d261de6095.mp3"
+    },
+    {
+      "source_row": 86,
+      "source_csv_line": 87,
+      "id": "zh-hsk2-cc39f23aad266fb257b77e24",
+      "hash": "cc39f23aad266fb257b77e24",
+      "natural_identity": {
+        "written_form": "快要",
+        "reading": "kuàiyào"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "about to, soon",
+      "meaning_burmese": "…တော့မယ်",
+      "examples_count": 3,
+      "sort_order": 860,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-cc39f23aad266fb257b77e24.mp3"
+    },
+    {
+      "source_row": 87,
+      "source_csv_line": 88,
+      "id": "zh-hsk2-52a0c59ef6eb5ca40a56e1cd",
+      "hash": "52a0c59ef6eb5ca40a56e1cd",
+      "natural_identity": {
+        "written_form": "篮球",
+        "reading": "lánqiú"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "basketball",
+      "meaning_burmese": "ဘတ်စကက်ဘော",
+      "examples_count": 3,
+      "sort_order": 870,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-52a0c59ef6eb5ca40a56e1cd.mp3"
+    },
+    {
+      "source_row": 88,
+      "source_csv_line": 89,
+      "id": "zh-hsk2-2e2870016790bebddbe27d08",
+      "hash": "2e2870016790bebddbe27d08",
+      "natural_identity": {
+        "written_form": "累",
+        "reading": "lèi"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "tired",
+      "meaning_burmese": "ပင်ပန်းသည်",
+      "examples_count": 3,
+      "sort_order": 880,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-2e2870016790bebddbe27d08.mp3"
+    },
+    {
+      "source_row": 89,
+      "source_csv_line": 90,
+      "id": "zh-hsk2-5bdefedcc747f03aa17aee5b",
+      "hash": "5bdefedcc747f03aa17aee5b",
+      "natural_identity": {
+        "written_form": "离",
+        "reading": "lí"
+      },
+      "part_of_speech": "preposition",
+      "meaning_english": "from (distance)",
+      "meaning_burmese": "…နဲ့ (ဝေး/နီး)",
+      "examples_count": 3,
+      "sort_order": 890,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-5bdefedcc747f03aa17aee5b.mp3"
+    },
+    {
+      "source_row": 90,
+      "source_csv_line": 91,
+      "id": "zh-hsk2-98f3ff951f73737f9b48f308",
+      "hash": "98f3ff951f73737f9b48f308",
+      "natural_identity": {
+        "written_form": "里面",
+        "reading": "lǐmiàn"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "inside",
+      "meaning_burmese": "အထဲ",
+      "examples_count": 3,
+      "sort_order": 900,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-98f3ff951f73737f9b48f308.mp3"
+    },
+    {
+      "source_row": 91,
+      "source_csv_line": 92,
+      "id": "zh-hsk2-5dc7cb37c3a7fcc4b1c9d8c0",
+      "hash": "5dc7cb37c3a7fcc4b1c9d8c0",
+      "natural_identity": {
+        "written_form": "楼",
+        "reading": "lóu"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "building; floor",
+      "meaning_burmese": "အဆောက်အဦ၊ အထပ်",
+      "examples_count": 3,
+      "sort_order": 910,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-5dc7cb37c3a7fcc4b1c9d8c0.mp3"
+    },
+    {
+      "source_row": 92,
+      "source_csv_line": 93,
+      "id": "zh-hsk2-c2c06e8cdb859beaaa4156a9",
+      "hash": "c2c06e8cdb859beaaa4156a9",
+      "natural_identity": {
+        "written_form": "路",
+        "reading": "lù"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "road, way",
+      "meaning_burmese": "လမ်း",
+      "examples_count": 3,
+      "sort_order": 920,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c2c06e8cdb859beaaa4156a9.mp3"
+    },
+    {
+      "source_row": 93,
+      "source_csv_line": 94,
+      "id": "zh-hsk2-8bdc8fc47f5422600f85bb7f",
+      "hash": "8bdc8fc47f5422600f85bb7f",
+      "natural_identity": {
+        "written_form": "路上",
+        "reading": "lùshang"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "on the way",
+      "meaning_burmese": "လမ်းမှာ၊ လမ်းခရီးမှာ",
+      "examples_count": 3,
+      "sort_order": 930,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-8bdc8fc47f5422600f85bb7f.mp3"
+    },
+    {
+      "source_row": 94,
+      "source_csv_line": 95,
+      "id": "zh-hsk2-f18082ed96358029e21ae334",
+      "hash": "f18082ed96358029e21ae334",
+      "natural_identity": {
+        "written_form": "旅游",
+        "reading": "lǚyóu"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to travel, to tour",
+      "meaning_burmese": "ခရီးထွက်သည်",
+      "examples_count": 3,
+      "sort_order": 940,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f18082ed96358029e21ae334.mp3"
+    },
+    {
+      "source_row": 95,
+      "source_csv_line": 96,
+      "id": "zh-hsk2-93b23d51777ccfe73796e9ce",
+      "hash": "93b23d51777ccfe73796e9ce",
+      "natural_identity": {
+        "written_form": "绿茶",
+        "reading": "lǜchá"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "green tea",
+      "meaning_burmese": "ရေနွေးကြမ်း (Green tea)",
+      "examples_count": 3,
+      "sort_order": 950,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-93b23d51777ccfe73796e9ce.mp3"
+    },
+    {
+      "source_row": 96,
+      "source_csv_line": 97,
+      "id": "zh-hsk2-b081286caf1c954c3bb4a7df",
+      "hash": "b081286caf1c954c3bb4a7df",
+      "natural_identity": {
+        "written_form": "绿色",
+        "reading": "lǜsè"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "green",
+      "meaning_burmese": "အစိမ်းရောင်",
+      "examples_count": 3,
+      "sort_order": 960,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b081286caf1c954c3bb4a7df.mp3"
+    },
+    {
+      "source_row": 97,
+      "source_csv_line": 98,
+      "id": "zh-hsk2-8c2d12c0ab26cc8eb807f2f0",
+      "hash": "8c2d12c0ab26cc8eb807f2f0",
+      "natural_identity": {
+        "written_form": "慢",
+        "reading": "màn"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "slow",
+      "meaning_burmese": "နှေးသည်",
+      "examples_count": 3,
+      "sort_order": 970,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-8c2d12c0ab26cc8eb807f2f0.mp3"
+    },
+    {
+      "source_row": 98,
+      "source_csv_line": 99,
+      "id": "zh-hsk2-96e926f2d72093b707235c14",
+      "hash": "96e926f2d72093b707235c14",
+      "natural_identity": {
+        "written_form": "没意思",
+        "reading": "méi yìsi"
+      },
+      "part_of_speech": "phrase",
+      "meaning_english": "boring",
+      "meaning_burmese": "ပျင်းစရာကောင်းသည်",
+      "examples_count": 3,
+      "sort_order": 980,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-96e926f2d72093b707235c14.mp3"
+    },
+    {
+      "source_row": 99,
+      "source_csv_line": 100,
+      "id": "zh-hsk2-3f3a267ef1c08f6fe9fcafe2",
+      "hash": "3f3a267ef1c08f6fe9fcafe2",
+      "natural_identity": {
+        "written_form": "每",
+        "reading": "měi"
+      },
+      "part_of_speech": "pronoun",
+      "meaning_english": "every, each",
+      "meaning_burmese": "တိုင်း",
+      "examples_count": 3,
+      "sort_order": 990,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-3f3a267ef1c08f6fe9fcafe2.mp3"
+    },
+    {
+      "source_row": 100,
+      "source_csv_line": 101,
+      "id": "zh-hsk2-b827d69e8ef9b84b7348ac87",
+      "hash": "b827d69e8ef9b84b7348ac87",
+      "natural_identity": {
+        "written_form": "门",
+        "reading": "mén"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "door, gate",
+      "meaning_burmese": "တံခါး",
+      "examples_count": 3,
+      "sort_order": 1000,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b827d69e8ef9b84b7348ac87.mp3"
+    },
+    {
+      "source_row": 101,
+      "source_csv_line": 102,
+      "id": "zh-hsk2-90ac9f06c3eda4c05b9a4a4d",
+      "hash": "90ac9f06c3eda4c05b9a4a4d",
+      "natural_identity": {
+        "written_form": "门口",
+        "reading": "ménkǒu"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "doorway, entrance",
+      "meaning_burmese": "ဝင်ပေါက်၊ တံခါးဝ",
+      "examples_count": 3,
+      "sort_order": 1010,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-90ac9f06c3eda4c05b9a4a4d.mp3"
+    },
+    {
+      "source_row": 102,
+      "source_csv_line": 103,
+      "id": "zh-hsk2-a0b611481a045fa5f639d0dc",
+      "hash": "a0b611481a045fa5f639d0dc",
+      "natural_identity": {
+        "written_form": "门票",
+        "reading": "ménpiào"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "entrance ticket",
+      "meaning_burmese": "ဝင်ကြေးလက်မှတ်",
+      "examples_count": 3,
+      "sort_order": 1020,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-a0b611481a045fa5f639d0dc.mp3"
+    },
+    {
+      "source_row": 103,
+      "source_csv_line": 104,
+      "id": "zh-hsk2-50695359c317fa3cee3a5d97",
+      "hash": "50695359c317fa3cee3a5d97",
+      "natural_identity": {
+        "written_form": "面",
+        "reading": "miàn"
+      },
+      "part_of_speech": "suffix",
+      "meaning_english": "side (in direction words like 前面, 对面)",
+      "meaning_burmese": "ဘက် (နေရာပြ)",
+      "examples_count": 3,
+      "sort_order": 1030,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-50695359c317fa3cee3a5d97.mp3"
+    },
+    {
+      "source_row": 104,
+      "source_csv_line": 105,
+      "id": "zh-hsk2-b5f5d95e4959b1e9a0c8aa15",
+      "hash": "b5f5d95e4959b1e9a0c8aa15",
+      "natural_identity": {
+        "written_form": "名",
+        "reading": "míng"
+      },
+      "part_of_speech": "classifier, noun",
+      "meaning_english": "(measure word for people); name; place in a ranking",
+      "meaning_burmese": "(လူအတွက် ရေတွက်ပုဒ်) ဦး၊ နာမည်၊ အဆင့်",
+      "examples_count": 3,
+      "sort_order": 1040,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b5f5d95e4959b1e9a0c8aa15.mp3"
+    },
+    {
+      "source_row": 105,
+      "source_csv_line": 106,
+      "id": "zh-hsk2-e57e0e06d500bdf4ad60f5b6",
+      "hash": "e57e0e06d500bdf4ad60f5b6",
+      "natural_identity": {
+        "written_form": "拿",
+        "reading": "ná"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to take, to hold, to carry",
+      "meaning_burmese": "ယူသည်၊ ကိုင်သည်",
+      "examples_count": 3,
+      "sort_order": 1050,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-e57e0e06d500bdf4ad60f5b6.mp3"
+    },
+    {
+      "source_row": 106,
+      "source_csv_line": 107,
+      "id": "zh-hsk2-f387f7c57a7c6d7712f2e1bb",
+      "hash": "f387f7c57a7c6d7712f2e1bb",
+      "natural_identity": {
+        "written_form": "那么",
+        "reading": "nàme"
+      },
+      "part_of_speech": "pronoun",
+      "meaning_english": "so, that (much); then",
+      "meaning_burmese": "အဲဒီလောက်၊ ဒါဆို",
+      "examples_count": 3,
+      "sort_order": 1060,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f387f7c57a7c6d7712f2e1bb.mp3"
+    },
+    {
+      "source_row": 107,
+      "source_csv_line": 108,
+      "id": "zh-hsk2-f0617138357735b3f275f96b",
+      "hash": "f0617138357735b3f275f96b",
+      "natural_identity": {
+        "written_form": "那样",
+        "reading": "nàyàng"
+      },
+      "part_of_speech": "pronoun",
+      "meaning_english": "like that, that way",
+      "meaning_burmese": "အဲဒီလို",
+      "examples_count": 3,
+      "sort_order": 1070,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f0617138357735b3f275f96b.mp3"
+    },
+    {
+      "source_row": 108,
+      "source_csv_line": 109,
+      "id": "zh-hsk2-3232451b01c2125ba233f693",
+      "hash": "3232451b01c2125ba233f693",
+      "natural_identity": {
+        "written_form": "奶茶",
+        "reading": "nǎichá"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "milk tea",
+      "meaning_burmese": "နို့လက်ဖက်ရည်",
+      "examples_count": 3,
+      "sort_order": 1080,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-3232451b01c2125ba233f693.mp3"
+    },
+    {
+      "source_row": 109,
+      "source_csv_line": 110,
+      "id": "zh-hsk2-094e868db80d5b49a5466453",
+      "hash": "094e868db80d5b49a5466453",
+      "natural_identity": {
+        "written_form": "奶奶",
+        "reading": "nǎinai"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "grandmother (father's mother)",
+      "meaning_burmese": "အဖွား (အဖေဘက်)",
+      "examples_count": 3,
+      "sort_order": 1090,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-094e868db80d5b49a5466453.mp3"
+    },
+    {
+      "source_row": 110,
+      "source_csv_line": 111,
+      "id": "zh-hsk2-cfb67f4017bf5ff10a49bf96",
+      "hash": "cfb67f4017bf5ff10a49bf96",
+      "natural_identity": {
+        "written_form": "男孩儿",
+        "reading": "nánháir"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "boy",
+      "meaning_burmese": "ယောကျ်ားလေး",
+      "examples_count": 3,
+      "sort_order": 1100,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-cfb67f4017bf5ff10a49bf96.mp3"
+    },
+    {
+      "source_row": 111,
+      "source_csv_line": 112,
+      "id": "zh-hsk2-6fcad32316d6fa890daf8f4b",
+      "hash": "6fcad32316d6fa890daf8f4b",
+      "natural_identity": {
+        "written_form": "鸟",
+        "reading": "niǎo"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "bird",
+      "meaning_burmese": "ငှက်",
+      "examples_count": 3,
+      "sort_order": 1110,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-6fcad32316d6fa890daf8f4b.mp3"
+    },
+    {
+      "source_row": 112,
+      "source_csv_line": 113,
+      "id": "zh-hsk2-f3e4fa5095c667e61f3e07a7",
+      "hash": "f3e4fa5095c667e61f3e07a7",
+      "natural_identity": {
+        "written_form": "女孩儿",
+        "reading": "nǚháir"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "girl",
+      "meaning_burmese": "မိန်းကလေး",
+      "examples_count": 3,
+      "sort_order": 1120,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f3e4fa5095c667e61f3e07a7.mp3"
+    },
+    {
+      "source_row": 113,
+      "source_csv_line": 114,
+      "id": "zh-hsk2-4cd5fe26ea6c1627b1ae1c08",
+      "hash": "4cd5fe26ea6c1627b1ae1c08",
+      "natural_identity": {
+        "written_form": "旁边",
+        "reading": "pángbiān"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "beside, next to",
+      "meaning_burmese": "ဘေး",
+      "examples_count": 3,
+      "sort_order": 1130,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-4cd5fe26ea6c1627b1ae1c08.mp3"
+    },
+    {
+      "source_row": 114,
+      "source_csv_line": 115,
+      "id": "zh-hsk2-e372e772ed3cfe2491d0fcd2",
+      "hash": "e372e772ed3cfe2491d0fcd2",
+      "natural_identity": {
+        "written_form": "跑",
+        "reading": "pǎo"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to run",
+      "meaning_burmese": "ပြေးသည်",
+      "examples_count": 3,
+      "sort_order": 1140,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-e372e772ed3cfe2491d0fcd2.mp3"
+    },
+    {
+      "source_row": 115,
+      "source_csv_line": 116,
+      "id": "zh-hsk2-21891e961513d8226bc3e3bd",
+      "hash": "21891e961513d8226bc3e3bd",
+      "natural_identity": {
+        "written_form": "跑步",
+        "reading": "pǎobù"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to jog, to run (for exercise)",
+      "meaning_burmese": "အပြေးလေ့ကျင့်သည်",
+      "examples_count": 3,
+      "sort_order": 1150,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-21891e961513d8226bc3e3bd.mp3"
+    },
+    {
+      "source_row": 116,
+      "source_csv_line": 117,
+      "id": "zh-hsk2-979a97dca5f2dfc33e903063",
+      "hash": "979a97dca5f2dfc33e903063",
+      "natural_identity": {
+        "written_form": "票",
+        "reading": "piào"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "ticket",
+      "meaning_burmese": "လက်မှတ်",
+      "examples_count": 3,
+      "sort_order": 1160,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-979a97dca5f2dfc33e903063.mp3"
+    },
+    {
+      "source_row": 117,
+      "source_csv_line": 118,
+      "id": "zh-hsk2-b06dca5b497b52f5f524d1bd",
+      "hash": "b06dca5b497b52f5f524d1bd",
+      "natural_identity": {
+        "written_form": "妻子",
+        "reading": "qīzi"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "wife",
+      "meaning_burmese": "ဇနီး",
+      "examples_count": 3,
+      "sort_order": 1170,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b06dca5b497b52f5f524d1bd.mp3"
+    },
+    {
+      "source_row": 118,
+      "source_csv_line": 119,
+      "id": "zh-hsk2-23f2481dbe7b1e26b7060b1b",
+      "hash": "23f2481dbe7b1e26b7060b1b",
+      "natural_identity": {
+        "written_form": "起来",
+        "reading": "qǐlái"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to get up, to stand up; (after a verb) start to",
+      "meaning_burmese": "ထသည်၊ (ကြိယာနောက်) စ…လာသည်",
+      "examples_count": 3,
+      "sort_order": 1180,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-23f2481dbe7b1e26b7060b1b.mp3"
+    },
+    {
+      "source_row": 119,
+      "source_csv_line": 120,
+      "id": "zh-hsk2-4f3e1b6d6c8581851c02d55e",
+      "hash": "4f3e1b6d6c8581851c02d55e",
+      "natural_identity": {
+        "written_form": "前面",
+        "reading": "qiánmiàn"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "in front, ahead",
+      "meaning_burmese": "ရှေ့",
+      "examples_count": 3,
+      "sort_order": 1190,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-4f3e1b6d6c8581851c02d55e.mp3"
+    },
+    {
+      "source_row": 120,
+      "source_csv_line": 121,
+      "id": "zh-hsk2-d16f9d066f2c5bc90ffd79cf",
+      "hash": "d16f9d066f2c5bc90ffd79cf",
+      "natural_identity": {
+        "written_form": "晴",
+        "reading": "qíng"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "sunny, clear",
+      "meaning_burmese": "နေသာသည်",
+      "examples_count": 3,
+      "sort_order": 1200,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-d16f9d066f2c5bc90ffd79cf.mp3"
+    },
+    {
+      "source_row": 121,
+      "source_csv_line": 122,
+      "id": "zh-hsk2-42bee94daa633c21b7064510",
+      "hash": "42bee94daa633c21b7064510",
+      "natural_identity": {
+        "written_form": "球",
+        "reading": "qiú"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "ball",
+      "meaning_burmese": "ဘောလုံး",
+      "examples_count": 3,
+      "sort_order": 1210,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-42bee94daa633c21b7064510.mp3"
+    },
+    {
+      "source_row": 122,
+      "source_csv_line": 123,
+      "id": "zh-hsk2-b5c45787157b2a158d51b7c3",
+      "hash": "b5c45787157b2a158d51b7c3",
+      "natural_identity": {
+        "written_form": "让",
+        "reading": "ràng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to let, to make (someone do)",
+      "meaning_burmese": "ခိုင်းသည်၊ …ခွင့်ပေးသည်",
+      "examples_count": 3,
+      "sort_order": 1220,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b5c45787157b2a158d51b7c3.mp3"
+    },
+    {
+      "source_row": 123,
+      "source_csv_line": 124,
+      "id": "zh-hsk2-8d6c3693803e12796b6b40d0",
+      "hash": "8d6c3693803e12796b6b40d0",
+      "natural_identity": {
+        "written_form": "肉",
+        "reading": "ròu"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "meat",
+      "meaning_burmese": "အသား",
+      "examples_count": 3,
+      "sort_order": 1230,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-8d6c3693803e12796b6b40d0.mp3"
+    },
+    {
+      "source_row": 124,
+      "source_csv_line": 125,
+      "id": "zh-hsk2-bccf4a1d4df89c6f57abc185",
+      "hash": "bccf4a1d4df89c6f57abc185",
+      "natural_identity": {
+        "written_form": "商场",
+        "reading": "shāngchǎng"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "shopping mall",
+      "meaning_burmese": "ရှော့ပင်းမော",
+      "examples_count": 3,
+      "sort_order": 1240,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-bccf4a1d4df89c6f57abc185.mp3"
+    },
+    {
+      "source_row": 125,
+      "source_csv_line": 126,
+      "id": "zh-hsk2-cba7cf12a42178aa3a31971b",
+      "hash": "cba7cf12a42178aa3a31971b",
+      "natural_identity": {
+        "written_form": "上来",
+        "reading": "shànglái"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to come up",
+      "meaning_burmese": "တက်လာသည်",
+      "examples_count": 3,
+      "sort_order": 1250,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-cba7cf12a42178aa3a31971b.mp3"
+    },
+    {
+      "source_row": 126,
+      "source_csv_line": 127,
+      "id": "zh-hsk2-de0dd2afe9328a2c440e6363",
+      "hash": "de0dd2afe9328a2c440e6363",
+      "natural_identity": {
+        "written_form": "上面",
+        "reading": "shàngmiàn"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "on top, above",
+      "meaning_burmese": "အပေါ်",
+      "examples_count": 3,
+      "sort_order": 1260,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-de0dd2afe9328a2c440e6363.mp3"
+    },
+    {
+      "source_row": 127,
+      "source_csv_line": 128,
+      "id": "zh-hsk2-f0906aba6211443b60680175",
+      "hash": "f0906aba6211443b60680175",
+      "natural_identity": {
+        "written_form": "上去",
+        "reading": "shàngqù"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go up",
+      "meaning_burmese": "တက်သွားသည်",
+      "examples_count": 3,
+      "sort_order": 1270,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f0906aba6211443b60680175.mp3"
+    },
+    {
+      "source_row": 128,
+      "source_csv_line": 129,
+      "id": "zh-hsk2-449470d953557dea26883b7a",
+      "hash": "449470d953557dea26883b7a",
+      "natural_identity": {
+        "written_form": "上网",
+        "reading": "shàngwǎng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go online",
+      "meaning_burmese": "အင်တာနက် သုံးသည်",
+      "examples_count": 3,
+      "sort_order": 1280,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-449470d953557dea26883b7a.mp3"
+    },
+    {
+      "source_row": 129,
+      "source_csv_line": 130,
+      "id": "zh-hsk2-cd2d8c6ff257b8230adcd38f",
+      "hash": "cd2d8c6ff257b8230adcd38f",
+      "natural_identity": {
+        "written_form": "身体",
+        "reading": "shēntǐ"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "body; health",
+      "meaning_burmese": "ခန္ဓာကိုယ်၊ ကျန်းမာရေး",
+      "examples_count": 3,
+      "sort_order": 1290,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-cd2d8c6ff257b8230adcd38f.mp3"
+    },
+    {
+      "source_row": 130,
+      "source_csv_line": 131,
+      "id": "zh-hsk2-7b28e9ed00207f604dcbd5b7",
+      "hash": "7b28e9ed00207f604dcbd5b7",
+      "natural_identity": {
+        "written_form": "生日",
+        "reading": "shēngrì"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "birthday",
+      "meaning_burmese": "မွေးနေ့",
+      "examples_count": 3,
+      "sort_order": 1300,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-7b28e9ed00207f604dcbd5b7.mp3"
+    },
+    {
+      "source_row": 131,
+      "source_csv_line": 132,
+      "id": "zh-hsk2-25d066542fec40c928d1a946",
+      "hash": "25d066542fec40c928d1a946",
+      "natural_identity": {
+        "written_form": "时",
+        "reading": "shí"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "time, when",
+      "meaning_burmese": "အချိန်၊ …တုန်း",
+      "examples_count": 3,
+      "sort_order": 1310,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-25d066542fec40c928d1a946.mp3"
+    },
+    {
+      "source_row": 132,
+      "source_csv_line": 133,
+      "id": "zh-hsk2-c3f01720fac185e0298a1b0e",
+      "hash": "c3f01720fac185e0298a1b0e",
+      "natural_identity": {
+        "written_form": "事情",
+        "reading": "shìqing"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "matter, thing, business",
+      "meaning_burmese": "ကိစ္စ",
+      "examples_count": 3,
+      "sort_order": 1320,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c3f01720fac185e0298a1b0e.mp3"
+    },
+    {
+      "source_row": 133,
+      "source_csv_line": 134,
+      "id": "zh-hsk2-55b64b06b79817319a11d816",
+      "hash": "55b64b06b79817319a11d816",
+      "natural_identity": {
+        "written_form": "手",
+        "reading": "shǒu"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "hand",
+      "meaning_burmese": "လက်",
+      "examples_count": 3,
+      "sort_order": 1330,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-55b64b06b79817319a11d816.mp3"
+    },
+    {
+      "source_row": 134,
+      "source_csv_line": 135,
+      "id": "zh-hsk2-d3de01b24522454564fc76b1",
+      "hash": "d3de01b24522454564fc76b1",
+      "natural_identity": {
+        "written_form": "手表",
+        "reading": "shǒubiǎo"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "wristwatch",
+      "meaning_burmese": "လက်ပတ်နာရီ",
+      "examples_count": 3,
+      "sort_order": 1340,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-d3de01b24522454564fc76b1.mp3"
+    },
+    {
+      "source_row": 135,
+      "source_csv_line": 136,
+      "id": "zh-hsk2-c1797c8b5b30e7096a407ecf",
+      "hash": "c1797c8b5b30e7096a407ecf",
+      "natural_identity": {
+        "written_form": "书包",
+        "reading": "shūbāo"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "schoolbag, backpack",
+      "meaning_burmese": "ကျောင်းလွယ်အိတ်",
+      "examples_count": 3,
+      "sort_order": 1350,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c1797c8b5b30e7096a407ecf.mp3"
+    },
+    {
+      "source_row": 136,
+      "source_csv_line": 137,
+      "id": "zh-hsk2-0e1296fc80c8b9f460c8d650",
+      "hash": "0e1296fc80c8b9f460c8d650",
+      "natural_identity": {
+        "written_form": "舒服",
+        "reading": "shūfu"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "comfortable; feeling well",
+      "meaning_burmese": "သက်တောင့်သက်သာ ရှိသည်",
+      "examples_count": 3,
+      "sort_order": 1360,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-0e1296fc80c8b9f460c8d650.mp3"
+    },
+    {
+      "source_row": 137,
+      "source_csv_line": 138,
+      "id": "zh-hsk2-7abc589400fd13d85c24fa51",
+      "hash": "7abc589400fd13d85c24fa51",
+      "natural_identity": {
+        "written_form": "送",
+        "reading": "sòng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to give (a gift); to see off; to deliver",
+      "meaning_burmese": "ပေးသည်၊ လိုက်ပို့သည်",
+      "examples_count": 3,
+      "sort_order": 1370,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-7abc589400fd13d85c24fa51.mp3"
+    },
+    {
+      "source_row": 138,
+      "source_csv_line": 139,
+      "id": "zh-hsk2-ee574e50a46d5cb02b23ea78",
+      "hash": "ee574e50a46d5cb02b23ea78",
+      "natural_identity": {
+        "written_form": "虽然",
+        "reading": "suīrán"
+      },
+      "part_of_speech": "conjunction",
+      "meaning_english": "although",
+      "meaning_burmese": "…ပေမဲ့",
+      "examples_count": 3,
+      "sort_order": 1380,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-ee574e50a46d5cb02b23ea78.mp3"
+    },
+    {
+      "source_row": 139,
+      "source_csv_line": 140,
+      "id": "zh-hsk2-ed1d3a4b0dd7b52115bae8c0",
+      "hash": "ed1d3a4b0dd7b52115bae8c0",
+      "natural_identity": {
+        "written_form": "所以",
+        "reading": "suǒyǐ"
+      },
+      "part_of_speech": "conjunction",
+      "meaning_english": "so, therefore",
+      "meaning_burmese": "ဒါကြောင့်",
+      "examples_count": 3,
+      "sort_order": 1390,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-ed1d3a4b0dd7b52115bae8c0.mp3"
+    },
+    {
+      "source_row": 140,
+      "source_csv_line": 141,
+      "id": "zh-hsk2-5bc046db1b79f0809d25191c",
+      "hash": "5bc046db1b79f0809d25191c",
+      "natural_identity": {
+        "written_form": "疼",
+        "reading": "téng"
+      },
+      "part_of_speech": "adjective, verb",
+      "meaning_english": "painful, sore; to hurt",
+      "meaning_burmese": "နာသည်",
+      "examples_count": 3,
+      "sort_order": 1400,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-5bc046db1b79f0809d25191c.mp3"
+    },
+    {
+      "source_row": 141,
+      "source_csv_line": 142,
+      "id": "zh-hsk2-ba87ef8feb41e155188a45b7",
+      "hash": "ba87ef8feb41e155188a45b7",
+      "natural_identity": {
+        "written_form": "踢",
+        "reading": "tī"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to kick",
+      "meaning_burmese": "ကန်သည်",
+      "examples_count": 3,
+      "sort_order": 1410,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-ba87ef8feb41e155188a45b7.mp3"
+    },
+    {
+      "source_row": 142,
+      "source_csv_line": 143,
+      "id": "zh-hsk2-9306cbebc42fbaee22b6af49",
+      "hash": "9306cbebc42fbaee22b6af49",
+      "natural_identity": {
+        "written_form": "题",
+        "reading": "tí"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "question, problem (in a test)",
+      "meaning_burmese": "ပုစ္ဆာ၊ မေးခွန်း",
+      "examples_count": 3,
+      "sort_order": 1420,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-9306cbebc42fbaee22b6af49.mp3"
+    },
+    {
+      "source_row": 143,
+      "source_csv_line": 144,
+      "id": "zh-hsk2-f91c7d211b3d8f3a4e97cdcc",
+      "hash": "f91c7d211b3d8f3a4e97cdcc",
+      "natural_identity": {
+        "written_form": "条",
+        "reading": "tiáo"
+      },
+      "part_of_speech": "classifier",
+      "meaning_english": "(measure word for long, thin things: roads, fish, trousers)",
+      "meaning_burmese": "(ရှည်သော အရာများ အတွက် ရေတွက်ပုဒ်) ကောင်၊ ထည်၊ လမ်း",
+      "examples_count": 3,
+      "sort_order": 1430,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f91c7d211b3d8f3a4e97cdcc.mp3"
+    },
+    {
+      "source_row": 144,
+      "source_csv_line": 145,
+      "id": "zh-hsk2-9df5b9ba2688a1b2c1bf329e",
+      "hash": "9df5b9ba2688a1b2c1bf329e",
+      "natural_identity": {
+        "written_form": "跳舞",
+        "reading": "tiàowǔ"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to dance",
+      "meaning_burmese": "ကသည်",
+      "examples_count": 3,
+      "sort_order": 1440,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-9df5b9ba2688a1b2c1bf329e.mp3"
+    },
+    {
+      "source_row": 145,
+      "source_csv_line": 146,
+      "id": "zh-hsk2-f02e45bc1fcc09aeeac374ae",
+      "hash": "f02e45bc1fcc09aeeac374ae",
+      "natural_identity": {
+        "written_form": "头",
+        "reading": "tóu"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "head",
+      "meaning_burmese": "ခေါင်း",
+      "examples_count": 3,
+      "sort_order": 1450,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f02e45bc1fcc09aeeac374ae.mp3"
+    },
+    {
+      "source_row": 146,
+      "source_csv_line": 147,
+      "id": "zh-hsk2-af0564f047bfdc29ff85030d",
+      "hash": "af0564f047bfdc29ff85030d",
+      "natural_identity": {
+        "written_form": "外国",
+        "reading": "wàiguó"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "foreign country",
+      "meaning_burmese": "နိုင်ငံခြား",
+      "examples_count": 3,
+      "sort_order": 1460,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-af0564f047bfdc29ff85030d.mp3"
+    },
+    {
+      "source_row": 147,
+      "source_csv_line": 148,
+      "id": "zh-hsk2-227f8acc316af999e1da78f4",
+      "hash": "227f8acc316af999e1da78f4",
+      "natural_identity": {
+        "written_form": "外面",
+        "reading": "wàimiàn"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "outside",
+      "meaning_burmese": "အပြင်",
+      "examples_count": 3,
+      "sort_order": 1470,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-227f8acc316af999e1da78f4.mp3"
+    },
+    {
+      "source_row": 148,
+      "source_csv_line": 149,
+      "id": "zh-hsk2-87f74af1356ffccdfa1510fa",
+      "hash": "87f74af1356ffccdfa1510fa",
+      "natural_identity": {
+        "written_form": "完",
+        "reading": "wán"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to finish",
+      "meaning_burmese": "ပြီးသည်",
+      "examples_count": 3,
+      "sort_order": 1480,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-87f74af1356ffccdfa1510fa.mp3"
+    },
+    {
+      "source_row": 149,
+      "source_csv_line": 150,
+      "id": "zh-hsk2-311020e55b5bbe317a71be08",
+      "hash": "311020e55b5bbe317a71be08",
+      "natural_identity": {
+        "written_form": "万",
+        "reading": "wàn"
+      },
+      "part_of_speech": "number",
+      "meaning_english": "ten thousand",
+      "meaning_burmese": "သောင်း",
+      "examples_count": 3,
+      "sort_order": 1490,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-311020e55b5bbe317a71be08.mp3"
+    },
+    {
+      "source_row": 150,
+      "source_csv_line": 151,
+      "id": "zh-hsk2-881cece7b58c1fd0773d6345",
+      "hash": "881cece7b58c1fd0773d6345",
+      "natural_identity": {
+        "written_form": "往",
+        "reading": "wǎng"
+      },
+      "part_of_speech": "preposition",
+      "meaning_english": "toward, to",
+      "meaning_burmese": "…ဘက်ကို",
+      "examples_count": 3,
+      "sort_order": 1500,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-881cece7b58c1fd0773d6345.mp3"
+    },
+    {
+      "source_row": 151,
+      "source_csv_line": 152,
+      "id": "zh-hsk2-52ac157358ac783c1bef24f1",
+      "hash": "52ac157358ac783c1bef24f1",
+      "natural_identity": {
+        "written_form": "网上",
+        "reading": "wǎngshang"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "online, on the Internet",
+      "meaning_burmese": "အွန်လိုင်း",
+      "examples_count": 3,
+      "sort_order": 1510,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-52ac157358ac783c1bef24f1.mp3"
+    },
+    {
+      "source_row": 152,
+      "source_csv_line": 153,
+      "id": "zh-hsk2-71dadbaf8b053e14bfa68bcd",
+      "hash": "71dadbaf8b053e14bfa68bcd",
+      "natural_identity": {
+        "written_form": "忘",
+        "reading": "wàng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to forget",
+      "meaning_burmese": "မေ့သည်",
+      "examples_count": 3,
+      "sort_order": 1520,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-71dadbaf8b053e14bfa68bcd.mp3"
+    },
+    {
+      "source_row": 153,
+      "source_csv_line": 154,
+      "id": "zh-hsk2-299eea5fde05a92dddc026ca",
+      "hash": "299eea5fde05a92dddc026ca",
+      "natural_identity": {
+        "written_form": "位",
+        "reading": "wèi"
+      },
+      "part_of_speech": "classifier",
+      "meaning_english": "(polite measure word for people)",
+      "meaning_burmese": "(လူအတွက် ယဉ်ကျေးသော ရေတွက်ပုဒ်) ဦး၊ ယောက်",
+      "examples_count": 3,
+      "sort_order": 1530,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-299eea5fde05a92dddc026ca.mp3"
+    },
+    {
+      "source_row": 154,
+      "source_csv_line": 155,
+      "id": "zh-hsk2-758d5bce9ac6f2469938a55b",
+      "hash": "758d5bce9ac6f2469938a55b",
+      "natural_identity": {
+        "written_form": "为什么",
+        "reading": "wèi shénme"
+      },
+      "part_of_speech": "phrase",
+      "meaning_english": "why",
+      "meaning_burmese": "ဘာကြောင့်၊ ဘာလို့",
+      "examples_count": 3,
+      "sort_order": 1540,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-758d5bce9ac6f2469938a55b.mp3"
+    },
+    {
+      "source_row": 155,
+      "source_csv_line": 156,
+      "id": "zh-hsk2-2bcc4e40f743953c8d27bfac",
+      "hash": "2bcc4e40f743953c8d27bfac",
+      "natural_identity": {
+        "written_form": "希望",
+        "reading": "xīwàng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to hope",
+      "meaning_burmese": "မျှော်လင့်သည်",
+      "examples_count": 3,
+      "sort_order": 1550,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-2bcc4e40f743953c8d27bfac.mp3"
+    },
+    {
+      "source_row": 156,
+      "source_csv_line": 157,
+      "id": "zh-hsk2-a651c9893e70745e60171723",
+      "hash": "a651c9893e70745e60171723",
+      "natural_identity": {
+        "written_form": "洗",
+        "reading": "xǐ"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to wash",
+      "meaning_burmese": "ဆေးသည်၊ လျှော်သည်",
+      "examples_count": 3,
+      "sort_order": 1560,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-a651c9893e70745e60171723.mp3"
+    },
+    {
+      "source_row": 157,
+      "source_csv_line": 158,
+      "id": "zh-hsk2-f42a6f2e47abcf6c94f59f53",
+      "hash": "f42a6f2e47abcf6c94f59f53",
+      "natural_identity": {
+        "written_form": "洗手间",
+        "reading": "xǐshǒujiān"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "restroom, toilet",
+      "meaning_burmese": "အိမ်သာ",
+      "examples_count": 3,
+      "sort_order": 1570,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f42a6f2e47abcf6c94f59f53.mp3"
+    },
+    {
+      "source_row": 158,
+      "source_csv_line": 159,
+      "id": "zh-hsk2-15c3a390922345a47dfc3254",
+      "hash": "15c3a390922345a47dfc3254",
+      "natural_identity": {
+        "written_form": "下来",
+        "reading": "xiàlái"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to come down",
+      "meaning_burmese": "ဆင်းလာသည်",
+      "examples_count": 3,
+      "sort_order": 1580,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-15c3a390922345a47dfc3254.mp3"
+    },
+    {
+      "source_row": 159,
+      "source_csv_line": 160,
+      "id": "zh-hsk2-388797d5f2a819533629f399",
+      "hash": "388797d5f2a819533629f399",
+      "natural_identity": {
+        "written_form": "下面",
+        "reading": "xiàmiàn"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "below, under; next",
+      "meaning_burmese": "အောက်၊ နောက်တစ်ခု",
+      "examples_count": 3,
+      "sort_order": 1590,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-388797d5f2a819533629f399.mp3"
+    },
+    {
+      "source_row": 160,
+      "source_csv_line": 161,
+      "id": "zh-hsk2-2792ff460024fddeefcb1360",
+      "hash": "2792ff460024fddeefcb1360",
+      "natural_identity": {
+        "written_form": "下去",
+        "reading": "xiàqù"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go down; (after a verb) to continue",
+      "meaning_burmese": "ဆင်းသွားသည်၊ ဆက်…သည်",
+      "examples_count": 3,
+      "sort_order": 1600,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-2792ff460024fddeefcb1360.mp3"
+    },
+    {
+      "source_row": 161,
+      "source_csv_line": 162,
+      "id": "zh-hsk2-ac7a78668baec44c62f09cc3",
+      "hash": "ac7a78668baec44c62f09cc3",
+      "natural_identity": {
+        "written_form": "小孩儿",
+        "reading": "xiǎoháir"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "child, kid",
+      "meaning_burmese": "ကလေး",
+      "examples_count": 3,
+      "sort_order": 1610,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-ac7a78668baec44c62f09cc3.mp3"
+    },
+    {
+      "source_row": 162,
+      "source_csv_line": 163,
+      "id": "zh-hsk2-a65c82866e07a07116f4b13b",
+      "hash": "a65c82866e07a07116f4b13b",
+      "natural_identity": {
+        "written_form": "小时候",
+        "reading": "xiǎoshíhou"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "childhood, when (one was) little",
+      "meaning_burmese": "ငယ်ငယ်တုန်းက",
+      "examples_count": 3,
+      "sort_order": 1620,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-a65c82866e07a07116f4b13b.mp3"
+    },
+    {
+      "source_row": 163,
+      "source_csv_line": 164,
+      "id": "zh-hsk2-0b16476cae4816684675f67b",
+      "hash": "0b16476cae4816684675f67b",
+      "natural_identity": {
+        "written_form": "笑",
+        "reading": "xiào"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to laugh, to smile",
+      "meaning_burmese": "ရယ်သည်၊ ပြုံးသည်",
+      "examples_count": 3,
+      "sort_order": 1630,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-0b16476cae4816684675f67b.mp3"
+    },
+    {
+      "source_row": 164,
+      "source_csv_line": 165,
+      "id": "zh-hsk2-1cd0da70a9d1fc2505195a6e",
+      "hash": "1cd0da70a9d1fc2505195a6e",
+      "natural_identity": {
+        "written_form": "姓",
+        "reading": "xìng"
+      },
+      "part_of_speech": "verb, noun",
+      "meaning_english": "to be surnamed; surname",
+      "meaning_burmese": "မျိုးရိုးအမည် …ဖြစ်သည်၊ မျိုးရိုးအမည်",
+      "examples_count": 3,
+      "sort_order": 1640,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-1cd0da70a9d1fc2505195a6e.mp3"
+    },
+    {
+      "source_row": 165,
+      "source_csv_line": 166,
+      "id": "zh-hsk2-25f94820e400f41aa13985a8",
+      "hash": "25f94820e400f41aa13985a8",
+      "natural_identity": {
+        "written_form": "姓名",
+        "reading": "xìngmíng"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "full name",
+      "meaning_burmese": "အမည်အပြည့်အစုံ",
+      "examples_count": 3,
+      "sort_order": 1650,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-25f94820e400f41aa13985a8.mp3"
+    },
+    {
+      "source_row": 166,
+      "source_csv_line": 167,
+      "id": "zh-hsk2-2195a13e780193e6dafecbe8",
+      "hash": "2195a13e780193e6dafecbe8",
+      "natural_identity": {
+        "written_form": "颜色",
+        "reading": "yánsè"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "colour",
+      "meaning_burmese": "အရောင်",
+      "examples_count": 3,
+      "sort_order": 1660,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-2195a13e780193e6dafecbe8.mp3"
+    },
+    {
+      "source_row": 167,
+      "source_csv_line": 168,
+      "id": "zh-hsk2-ac76129c624f2c17140f03d0",
+      "hash": "ac76129c624f2c17140f03d0",
+      "natural_identity": {
+        "written_form": "眼睛",
+        "reading": "yǎnjing"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "eye",
+      "meaning_burmese": "မျက်လုံး",
+      "examples_count": 3,
+      "sort_order": 1670,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-ac76129c624f2c17140f03d0.mp3"
+    },
+    {
+      "source_row": 168,
+      "source_csv_line": 169,
+      "id": "zh-hsk2-5dad3bd6cd4a88dea3815280",
+      "hash": "5dad3bd6cd4a88dea3815280",
+      "natural_identity": {
+        "written_form": "药",
+        "reading": "yào"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "medicine",
+      "meaning_burmese": "ဆေး",
+      "examples_count": 3,
+      "sort_order": 1680,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-5dad3bd6cd4a88dea3815280.mp3"
+    },
+    {
+      "source_row": 169,
+      "source_csv_line": 170,
+      "id": "zh-hsk2-2fb337aa10ce4ce3b4af0428",
+      "hash": "2fb337aa10ce4ce3b4af0428",
+      "natural_identity": {
+        "written_form": "药店",
+        "reading": "yàodiàn"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "pharmacy",
+      "meaning_burmese": "ဆေးဆိုင်",
+      "examples_count": 3,
+      "sort_order": 1690,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-2fb337aa10ce4ce3b4af0428.mp3"
+    },
+    {
+      "source_row": 170,
+      "source_csv_line": 171,
+      "id": "zh-hsk2-28c0583d600053ca9fdde818",
+      "hash": "28c0583d600053ca9fdde818",
+      "natural_identity": {
+        "written_form": "爷爷",
+        "reading": "yéye"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "grandfather (father's father)",
+      "meaning_burmese": "အဖိုး (အဖေဘက်)",
+      "examples_count": 3,
+      "sort_order": 1700,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-28c0583d600053ca9fdde818.mp3"
+    },
+    {
+      "source_row": 171,
+      "source_csv_line": 172,
+      "id": "zh-hsk2-f9033ce5a76571241403361d",
+      "hash": "f9033ce5a76571241403361d",
+      "natural_identity": {
+        "written_form": "一会儿",
+        "reading": "yíhuìr"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "a moment, a little while",
+      "meaning_burmese": "ခဏ",
+      "examples_count": 3,
+      "sort_order": 1710,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-f9033ce5a76571241403361d.mp3"
+    },
+    {
+      "source_row": 172,
+      "source_csv_line": 173,
+      "id": "zh-hsk2-b8c6870092508ddcc3d75642",
+      "hash": "b8c6870092508ddcc3d75642",
+      "natural_identity": {
+        "written_form": "已经",
+        "reading": "yǐjīng"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "already",
+      "meaning_burmese": "…ပြီ (ပြီးသွားပြီ)",
+      "examples_count": 3,
+      "sort_order": 1720,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b8c6870092508ddcc3d75642.mp3"
+    },
+    {
+      "source_row": 173,
+      "source_csv_line": 174,
+      "id": "zh-hsk2-c4475a973a861681253c1c4e",
+      "hash": "c4475a973a861681253c1c4e",
+      "natural_identity": {
+        "written_form": "一起",
+        "reading": "yìqǐ"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "together",
+      "meaning_burmese": "အတူတူ",
+      "examples_count": 3,
+      "sort_order": 1730,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c4475a973a861681253c1c4e.mp3"
+    },
+    {
+      "source_row": 174,
+      "source_csv_line": 175,
+      "id": "zh-hsk2-9dd7cbd820e852c100025876",
+      "hash": "9dd7cbd820e852c100025876",
+      "natural_identity": {
+        "written_form": "意思",
+        "reading": "yìsi"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "meaning",
+      "meaning_burmese": "အဓိပ္ပာယ်",
+      "examples_count": 3,
+      "sort_order": 1740,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-9dd7cbd820e852c100025876.mp3"
+    },
+    {
+      "source_row": 175,
+      "source_csv_line": 176,
+      "id": "zh-hsk2-7f119d712f4c86a58b7f5473",
+      "hash": "7f119d712f4c86a58b7f5473",
+      "natural_identity": {
+        "written_form": "阴",
+        "reading": "yīn"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "cloudy, overcast",
+      "meaning_burmese": "မိုးအုံ့သည်",
+      "examples_count": 3,
+      "sort_order": 1750,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-7f119d712f4c86a58b7f5473.mp3"
+    },
+    {
+      "source_row": 176,
+      "source_csv_line": 177,
+      "id": "zh-hsk2-018646c5efdde41e2e5e1744",
+      "hash": "018646c5efdde41e2e5e1744",
+      "natural_identity": {
+        "written_form": "因为",
+        "reading": "yīnwèi"
+      },
+      "part_of_speech": "conjunction",
+      "meaning_english": "because",
+      "meaning_burmese": "ဘာကြောင့်လဲဆိုတော့၊ …လို့",
+      "examples_count": 3,
+      "sort_order": 1760,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-018646c5efdde41e2e5e1744.mp3"
+    },
+    {
+      "source_row": 177,
+      "source_csv_line": 178,
+      "id": "zh-hsk2-44452fea73f5daaa27b97d21",
+      "hash": "44452fea73f5daaa27b97d21",
+      "natural_identity": {
+        "written_form": "游",
+        "reading": "yóu"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to swim",
+      "meaning_burmese": "ရေကူးသည်",
+      "examples_count": 3,
+      "sort_order": 1770,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-44452fea73f5daaa27b97d21.mp3"
+    },
+    {
+      "source_row": 178,
+      "source_csv_line": 179,
+      "id": "zh-hsk2-cfa4b34c9319fde8ddf533da",
+      "hash": "cfa4b34c9319fde8ddf533da",
+      "natural_identity": {
+        "written_form": "游泳",
+        "reading": "yóuyǒng"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to swim",
+      "meaning_burmese": "ရေကူးသည်",
+      "examples_count": 3,
+      "sort_order": 1780,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-cfa4b34c9319fde8ddf533da.mp3"
+    },
+    {
+      "source_row": 179,
+      "source_csv_line": 180,
+      "id": "zh-hsk2-6c8310a365b786902873d334",
+      "hash": "6c8310a365b786902873d334",
+      "natural_identity": {
+        "written_form": "有意思",
+        "reading": "yǒu yìsi"
+      },
+      "part_of_speech": "phrase",
+      "meaning_english": "interesting, fun",
+      "meaning_burmese": "စိတ်ဝင်စားစရာ ကောင်းသည်",
+      "examples_count": 3,
+      "sort_order": 1790,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-6c8310a365b786902873d334.mp3"
+    },
+    {
+      "source_row": 180,
+      "source_csv_line": 181,
+      "id": "zh-hsk2-cc6079fd6096320d55ed8af8",
+      "hash": "cc6079fd6096320d55ed8af8",
+      "natural_identity": {
+        "written_form": "有时",
+        "reading": "yǒushí"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "sometimes",
+      "meaning_burmese": "တစ်ခါတလေ",
+      "examples_count": 3,
+      "sort_order": 1800,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-cc6079fd6096320d55ed8af8.mp3"
+    },
+    {
+      "source_row": 181,
+      "source_csv_line": 182,
+      "id": "zh-hsk2-68045302429a8c45633022f6",
+      "hash": "68045302429a8c45633022f6",
+      "natural_identity": {
+        "written_form": "右",
+        "reading": "yòu"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "right (side)",
+      "meaning_burmese": "ညာ",
+      "examples_count": 3,
+      "sort_order": 1810,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-68045302429a8c45633022f6.mp3"
+    },
+    {
+      "source_row": 182,
+      "source_csv_line": 183,
+      "id": "zh-hsk2-0532b174b889d23ce0379de0",
+      "hash": "0532b174b889d23ce0379de0",
+      "natural_identity": {
+        "written_form": "右边",
+        "reading": "yòubian"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "right side",
+      "meaning_burmese": "ညာဘက်",
+      "examples_count": 3,
+      "sort_order": 1820,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-0532b174b889d23ce0379de0.mp3"
+    },
+    {
+      "source_row": 183,
+      "source_csv_line": 184,
+      "id": "zh-hsk2-c6dd1c6bfb2953555765611c",
+      "hash": "c6dd1c6bfb2953555765611c",
+      "natural_identity": {
+        "written_form": "鱼",
+        "reading": "yú"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "fish",
+      "meaning_burmese": "ငါး",
+      "examples_count": 3,
+      "sort_order": 1830,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c6dd1c6bfb2953555765611c.mp3"
+    },
+    {
+      "source_row": 184,
+      "source_csv_line": 185,
+      "id": "zh-hsk2-d4e3d080a778dfe6f7c69d6f",
+      "hash": "d4e3d080a778dfe6f7c69d6f",
+      "natural_identity": {
+        "written_form": "远",
+        "reading": "yuǎn"
+      },
+      "part_of_speech": "adjective",
+      "meaning_english": "far",
+      "meaning_burmese": "ဝေးသည်",
+      "examples_count": 3,
+      "sort_order": 1840,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-d4e3d080a778dfe6f7c69d6f.mp3"
+    },
+    {
+      "source_row": 185,
+      "source_csv_line": 186,
+      "id": "zh-hsk2-cb40f6c3aaa08ad8818511f0",
+      "hash": "cb40f6c3aaa08ad8818511f0",
+      "natural_identity": {
+        "written_form": "运动",
+        "reading": "yùndòng"
+      },
+      "part_of_speech": "noun, verb",
+      "meaning_english": "sport, exercise; to exercise",
+      "meaning_burmese": "အားကစား၊ လေ့ကျင့်ခန်း လုပ်သည်",
+      "examples_count": 3,
+      "sort_order": 1850,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-cb40f6c3aaa08ad8818511f0.mp3"
+    },
+    {
+      "source_row": 186,
+      "source_csv_line": 187,
+      "id": "zh-hsk2-7db95780dbba81bc07baa060",
+      "hash": "7db95780dbba81bc07baa060",
+      "natural_identity": {
+        "written_form": "站",
+        "reading": "zhàn"
+      },
+      "part_of_speech": "noun, verb",
+      "meaning_english": "station, stop; to stand",
+      "meaning_burmese": "မှတ်တိုင်၊ ရပ်သည်",
+      "examples_count": 3,
+      "sort_order": 1860,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-7db95780dbba81bc07baa060.mp3"
+    },
+    {
+      "source_row": 187,
+      "source_csv_line": 188,
+      "id": "zh-hsk2-c6a520cbc6f6681123f4d4b6",
+      "hash": "c6a520cbc6f6681123f4d4b6",
+      "natural_identity": {
+        "written_form": "丈夫",
+        "reading": "zhàngfu"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "husband",
+      "meaning_burmese": "ခင်ပွန်း",
+      "examples_count": 3,
+      "sort_order": 1870,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-c6a520cbc6f6681123f4d4b6.mp3"
+    },
+    {
+      "source_row": 188,
+      "source_csv_line": 189,
+      "id": "zh-hsk2-60edda658ebc65b31d9cc3ec",
+      "hash": "60edda658ebc65b31d9cc3ec",
+      "natural_identity": {
+        "written_form": "这么",
+        "reading": "zhème"
+      },
+      "part_of_speech": "pronoun",
+      "meaning_english": "so, this (much), like this",
+      "meaning_burmese": "ဒီလောက်၊ ဒီလို",
+      "examples_count": 3,
+      "sort_order": 1880,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-60edda658ebc65b31d9cc3ec.mp3"
+    },
+    {
+      "source_row": 189,
+      "source_csv_line": 190,
+      "id": "zh-hsk2-213db82bb6a6656807ce95e4",
+      "hash": "213db82bb6a6656807ce95e4",
+      "natural_identity": {
+        "written_form": "这样",
+        "reading": "zhèyàng"
+      },
+      "part_of_speech": "pronoun",
+      "meaning_english": "like this, this way",
+      "meaning_burmese": "ဒီလို",
+      "examples_count": 3,
+      "sort_order": 1890,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-213db82bb6a6656807ce95e4.mp3"
+    },
+    {
+      "source_row": 190,
+      "source_csv_line": 191,
+      "id": "zh-hsk2-56c97b6d1b86aefd2ad39435",
+      "hash": "56c97b6d1b86aefd2ad39435",
+      "natural_identity": {
+        "written_form": "着",
+        "reading": "zhe"
+      },
+      "part_of_speech": "auxiliary",
+      "meaning_english": "particle showing an ongoing state (-ing)",
+      "meaning_burmese": "ဆဲ၊ …ထားသည် (အခြေအနေ ပြ)",
+      "examples_count": 3,
+      "sort_order": 1900,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-56c97b6d1b86aefd2ad39435.mp3"
+    },
+    {
+      "source_row": 191,
+      "source_csv_line": 192,
+      "id": "zh-hsk2-6d5bdfd4af83da502cfb7778",
+      "hash": "6d5bdfd4af83da502cfb7778",
+      "natural_identity": {
+        "written_form": "正",
+        "reading": "zhèng"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "just, right (in the middle of)",
+      "meaning_burmese": "…နေတုန်း",
+      "examples_count": 3,
+      "sort_order": 1910,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-6d5bdfd4af83da502cfb7778.mp3"
+    },
+    {
+      "source_row": 192,
+      "source_csv_line": 193,
+      "id": "zh-hsk2-75ecef7c98f4c7c037371177",
+      "hash": "75ecef7c98f4c7c037371177",
+      "natural_identity": {
+        "written_form": "周",
+        "reading": "zhōu"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "week",
+      "meaning_burmese": "အပတ်",
+      "examples_count": 3,
+      "sort_order": 1920,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-75ecef7c98f4c7c037371177.mp3"
+    },
+    {
+      "source_row": 193,
+      "source_csv_line": 194,
+      "id": "zh-hsk2-9d875427cae0adeed072a8d7",
+      "hash": "9d875427cae0adeed072a8d7",
+      "natural_identity": {
+        "written_form": "准备",
+        "reading": "zhǔnbèi"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to prepare; to plan to",
+      "meaning_burmese": "ပြင်ဆင်သည်၊ …ဖို့ စီစဉ်သည်",
+      "examples_count": 3,
+      "sort_order": 1930,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-9d875427cae0adeed072a8d7.mp3"
+    },
+    {
+      "source_row": 194,
+      "source_csv_line": 195,
+      "id": "zh-hsk2-d239eebbbd31e2c337c7dd69",
+      "hash": "d239eebbbd31e2c337c7dd69",
+      "natural_identity": {
+        "written_form": "自己",
+        "reading": "zìjǐ"
+      },
+      "part_of_speech": "pronoun",
+      "meaning_english": "oneself",
+      "meaning_burmese": "ကိုယ်တိုင်",
+      "examples_count": 3,
+      "sort_order": 1940,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-d239eebbbd31e2c337c7dd69.mp3"
+    },
+    {
+      "source_row": 195,
+      "source_csv_line": 196,
+      "id": "zh-hsk2-b5d2c95d28dd236876db0ac2",
+      "hash": "b5d2c95d28dd236876db0ac2",
+      "natural_identity": {
+        "written_form": "走",
+        "reading": "zǒu"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to walk; to leave",
+      "meaning_burmese": "လမ်းလျှောက်သည်၊ ထွက်သွားသည်",
+      "examples_count": 3,
+      "sort_order": 1950,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-b5d2c95d28dd236876db0ac2.mp3"
+    },
+    {
+      "source_row": 196,
+      "source_csv_line": 197,
+      "id": "zh-hsk2-7321f7aa1a0aef2c01263cee",
+      "hash": "7321f7aa1a0aef2c01263cee",
+      "natural_identity": {
+        "written_form": "走路",
+        "reading": "zǒulù"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to walk, to go on foot",
+      "meaning_burmese": "လမ်းလျှောက်သည်",
+      "examples_count": 3,
+      "sort_order": 1960,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-7321f7aa1a0aef2c01263cee.mp3"
+    },
+    {
+      "source_row": 197,
+      "source_csv_line": 198,
+      "id": "zh-hsk2-685025defbc8814a3772042d",
+      "hash": "685025defbc8814a3772042d",
+      "natural_identity": {
+        "written_form": "足球",
+        "reading": "zúqiú"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "football, soccer",
+      "meaning_burmese": "ဘောလုံး",
+      "examples_count": 3,
+      "sort_order": 1970,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-685025defbc8814a3772042d.mp3"
+    },
+    {
+      "source_row": 198,
+      "source_csv_line": 199,
+      "id": "zh-hsk2-fc72d87e2074c2e30faf7abf",
+      "hash": "fc72d87e2074c2e30faf7abf",
+      "natural_identity": {
+        "written_form": "最",
+        "reading": "zuì"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "most, -est",
+      "meaning_burmese": "အ…ဆုံး",
+      "examples_count": 3,
+      "sort_order": 1980,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-fc72d87e2074c2e30faf7abf.mp3"
+    },
+    {
+      "source_row": 199,
+      "source_csv_line": 200,
+      "id": "zh-hsk2-3cfd7f0f8b1ea1a653822511",
+      "hash": "3cfd7f0f8b1ea1a653822511",
+      "natural_identity": {
+        "written_form": "左",
+        "reading": "zuǒ"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "left (side)",
+      "meaning_burmese": "ဘယ်",
+      "examples_count": 3,
+      "sort_order": 1990,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-3cfd7f0f8b1ea1a653822511.mp3"
+    },
+    {
+      "source_row": 200,
+      "source_csv_line": 201,
+      "id": "zh-hsk2-53b9d5d63feca35ff6d7ad04",
+      "hash": "53b9d5d63feca35ff6d7ad04",
+      "natural_identity": {
+        "written_form": "左边",
+        "reading": "zuǒbian"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "left side",
+      "meaning_burmese": "ဘယ်ဘက်",
+      "examples_count": 3,
+      "sort_order": 2000,
+      "audio_path": null,
+      "planned_audio_path": "audio/zh/hsk2/zh-hsk2-53b9d5d63feca35ff6d7ad04.mp3"
+    }
+  ]
+}

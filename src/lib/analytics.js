@@ -38,6 +38,7 @@ export const APPROVED_COURSE_IDS = Object.freeze([
   'zh',
   'ja',
   'zh-hsk1',
+  'zh-hsk2',
   'ja-n5',
 ]);
 
@@ -45,6 +46,9 @@ export const APPROVED_LEVEL_IDS = Object.freeze([
   '1',
   'hsk1',
   'HSK1',
+  '2',
+  'hsk2',
+  'HSK2',
   '5',
   'n5',
   'N5',

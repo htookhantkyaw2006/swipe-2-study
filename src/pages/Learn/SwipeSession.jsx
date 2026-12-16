@@ -849,7 +849,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
   const resolvedCourseId = resolvePublishedCourseId(activeCourse.id, targetLevel);
   const course = (resolvedCourseId === 'ja-n5' && activeCourse.id !== 'ja')
     ? getCourse('ja')
-    : ((resolvedCourseId === 'zh-hsk1' && activeCourse.id !== 'zh') ? getCourse('zh') : activeCourse);
+    : ((resolvedCourseId?.startsWith('zh-') && activeCourse.id !== 'zh') ? getCourse('zh') : activeCourse);
   const publishedCourse = usePublishedCourse(targetLevel);
   const isPublishedSession = !isReview && !isSaved && !isPhrases && publishedCourse.enabled && publishedCourse.isInScope;
   const isNormalLearn = !isReview && !isSaved && !isPhrases;
@@ -857,7 +857,9 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
   // resolvedCourseId already computed above
   const isHsk1 = resolvedCourseId === 'zh-hsk1';
   const isJaN5 = resolvedCourseId === 'ja-n5';
-  const isAvailableCurriculum = isHsk1 || isJaN5;
+  const isAvailableCurriculum = Boolean(resolvedCourseId);
+  // Only HSK 1 and N5 have built-in starter cards for when published content is off.
+  const starterLevelId = (isHsk1 || isJaN5) ? (course.levels[0]?.id || levelId) : levelId;
   const isTrialApplicable = isNormalLearn && isAvailableCurriculum;
 
   const isLevelSpecified = Boolean(levelId);
@@ -888,7 +890,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
       return [];
     }
     if (isNormalLearn) {
-      const allCards = readSessionCards(db, { mode: 'learn', levelId: isAvailableCurriculum ? (course.levels[0]?.id || levelId) : levelId });
+      const allCards = readSessionCards(db, { mode: 'learn', levelId: starterLevelId });
       const result = snapshotLearnSession(allCards, {
         isTrialGuest,
         isGuest: isConfirmedGuest,
@@ -920,7 +922,7 @@ export default function SwipeSession({ isReview = false, isSaved = false, isPhra
         };
       }
     } else if (isNormalLearn && !isPublishedSession) {
-      const allCards = readSessionCards(db, { mode: 'learn', levelId: isAvailableCurriculum ? (course.levels[0]?.id || levelId) : levelId });
+      const allCards = readSessionCards(db, { mode: 'learn', levelId: starterLevelId });
       if (allCards.length > 0) {
         const result = snapshotLearnSession(allCards, {
           isTrialGuest,
