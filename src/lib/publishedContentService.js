@@ -6,6 +6,7 @@ export const SUPPORTED_PUBLISHED_COURSES = Object.freeze({
   'zh-hsk3': { courseId: 'zh-hsk3', languageId: 'zh', levelId: 'HSK3' },
   'zh-hsk4': { courseId: 'zh-hsk4', languageId: 'zh', levelId: 'HSK4' },
   'zh-hsk5': { courseId: 'zh-hsk5', languageId: 'zh', levelId: 'HSK5' },
+  'zh-hsk6': { courseId: 'zh-hsk6', languageId: 'zh', levelId: 'HSK6' },
   'ja-n5': { courseId: 'ja-n5', languageId: 'ja', levelId: 'N5' },
 });
 
@@ -15,6 +16,7 @@ const LESSON_NAMES = Object.freeze({
   'zh-hsk3': 'HSK 3 Vocabulary',
   'zh-hsk4': 'HSK 4 Vocabulary',
   'zh-hsk5': 'HSK 5 Vocabulary',
+  'zh-hsk6': 'HSK 6 Vocabulary',
   'ja-n5': 'JLPT N5 Vocabulary',
 });
 

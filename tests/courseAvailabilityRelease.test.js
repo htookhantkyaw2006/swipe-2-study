@@ -102,7 +102,7 @@ beforeEach(() => {
 // 1. Available Courses and Levels Architecture
 // ---------------------------------------------------------------------------
 
-test('Architecture: zh-hsk1-5 and ja-n5 are active; English is coming-soon; HSK6-9 and N4-1 are coming soon', () => {
+test('Architecture: zh-hsk1-6 and ja-n5 are active; English is coming-soon; HSK7-9 and N4-1 are coming soon', () => {
   // Course-level status
   assert.equal(COURSES.zh.status, 'active');
   assert.equal(COURSES.ja.status, 'active');
@@ -138,9 +138,12 @@ test('Architecture: zh-hsk1-5 and ja-n5 are active; English is coming-soon; HSK6
   assert.equal(resolvePublishedCourseId('zh', 'HSK5'), 'zh-hsk5');
   assert.equal(resolvePublishedCourseId('zh', '5'), 'zh-hsk5');
   assert.equal(isLevelAvailable('zh', 'HSK5'), true);
+  assert.equal(resolvePublishedCourseId('zh', 'HSK6'), 'zh-hsk6');
+  assert.equal(resolvePublishedCourseId('zh', '6'), 'zh-hsk6');
+  assert.equal(isLevelAvailable('zh', 'HSK6'), true);
 
-  // HSK6-HSK9 must NOT resolve
-  for (let lvl = 6; lvl <= 9; lvl++) {
+  // HSK7-HSK9 must NOT resolve
+  for (let lvl = 7; lvl <= 9; lvl++) {
     assert.equal(resolvePublishedCourseId('zh', `HSK${lvl}`), null);
     assert.equal(resolvePublishedCourseId('zh', String(lvl)), null);
     assert.equal(isLevelAvailable('zh', `HSK${lvl}`), false);
@@ -225,12 +228,12 @@ test('Flashcards (Phrases Tab): HSK1 is active; HSK2-9 are visibly disabled with
 // 4. Direct Overview URLs: Guarded Against Silent Fallback & Demo Content
 // ---------------------------------------------------------------------------
 
-test('Direct Overview URL: /learn/level/HSK6 renders Coming soon with return action, no silent HSK1', () => {
+test('Direct Overview URL: /learn/level/HSK7 renders Coming soon with return action, no silent HSK1', () => {
   setActiveLanguageId('zh');
   const zhItems = createPublishedItems(300, { courseId: 'zh-hsk1', level: 'HSK1' });
 
   const html = renderTree(createElement(LessonPicker), {
-    initialRoute: '/learn/level/HSK6',
+    initialRoute: '/learn/level/HSK7',
     zhItems,
   });
 
@@ -270,12 +273,12 @@ test('Direct Overview URL: /flashcards/level/HSK2 renders Coming soon with Back 
 // 5. Direct Session URLs: Guarded Against Starting or Writing Progress
 // ---------------------------------------------------------------------------
 
-test('Direct Session URL: /learn/session?level=HSK6 renders Coming soon, no swipe session started', () => {
+test('Direct Session URL: /learn/session?level=HSK7 renders Coming soon, no swipe session started', () => {
   setActiveLanguageId('zh');
   const zhItems = createPublishedItems(300, { courseId: 'zh-hsk1', level: 'HSK1' });
 
   const html = renderTree(createElement(SwipeSession), {
-    initialRoute: '/learn/session?level=HSK6',
+    initialRoute: '/learn/session?level=HSK7',
     zhItems,
   });
 
