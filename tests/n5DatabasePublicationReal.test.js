@@ -30,6 +30,10 @@ const N5_CSV_PATH = path.join(DATA_DIR, 'N5_Swipe2Study_import.csv');
 const N5_MAPPING_PATH = path.join(DATA_DIR, 'N5_Swipe2Study_mapping.json');
 const N4_CSV_PATH = path.join(DATA_DIR, 'N4_Swipe2Study_import.csv');
 const N4_MAPPING_PATH = path.join(DATA_DIR, 'N4_Swipe2Study_mapping.json');
+const N3_CSV_PATH = path.join(DATA_DIR, 'N3_Swipe2Study_import.csv');
+const N3_MAPPING_PATH = path.join(DATA_DIR, 'N3_Swipe2Study_mapping.json');
+const N2_CSV_PATH = path.join(DATA_DIR, 'N2_Swipe2Study_import.csv');
+const N2_MAPPING_PATH = path.join(DATA_DIR, 'N2_Swipe2Study_mapping.json');
 
 let tempBackupDir;
 
@@ -159,6 +163,8 @@ before(async () => {
     '../supabase/migrations/20261216000400_add_course_zh_hsk5.sql',
     '../supabase/migrations/20261217000100_add_course_zh_hsk6.sql',
     '../supabase/migrations/20261218000100_add_course_ja_n4.sql',
+    '../supabase/migrations/20261218000200_add_course_ja_n3.sql',
+    '../supabase/migrations/20261218000300_add_course_ja_n2.sql',
   ];
 
   for (const m of migrations) {
@@ -1006,6 +1012,203 @@ test('8. Real Staging & Publication: all 249 N4 items and 747 examples, independ
       from public.vocabulary a
       join public.vocabulary b on a.id = b.id
      where a.course_id = 'ja-n4' and b.course_id = 'ja-n5';
+  `);
+  assert.equal(Number(shared.rows[0].n), 0);
+});
+
+test('9. Real Staging & Publication: all 396 N3 items and 1188 examples, independent of N5 and N4', async () => {
+  assert.ok(fs.existsSync(N3_CSV_PATH));
+  assert.ok(fs.existsSync(N3_MAPPING_PATH));
+
+  // The migration creates ja-n3 unpublished, so learners see nothing yet
+  const unpublished = await query("select is_published from public.courses where id = 'ja-n3'");
+  assert.deepEqual(unpublished.rows, [{ is_published: false }]);
+
+  const csvRaw = fs.readFileSync(N3_CSV_PATH, 'utf8');
+  const mapping = JSON.parse(fs.readFileSync(N3_MAPPING_PATH, 'utf8'));
+  const parsed = parseCsv(csvRaw);
+  assert.equal(parsed.rows.length, 396);
+
+  const items = mapCsvRowsToItems(parsed.rows, { mapping });
+  assert.equal(items.length, 396);
+  assert.ok(items.every((i) => i.course_id === 'ja-n3' && i.level_id === 'N3' && i.language === 'ja'));
+
+  // Every N3 item carries the same linguistic metadata N5 and N4 require
+  for (const item of items) {
+    assert.ok(item.kana && item.kana.trim().length > 0, `Item ${item.id} must have kana`);
+    assert.ok(item.romaji && item.romaji.trim().length > 0, `Item ${item.id} must have romaji`);
+    assert.ok(item.part_of_speech && item.part_of_speech.trim().length > 0, `Item ${item.id} must have part_of_speech`);
+  }
+
+  // 市場 appears twice with different readings (いちば / しじょう): two distinct words,
+  // so the ID formula must keep them apart rather than collapsing them.
+  const ichiba = items.filter((i) => i.written_form === '市場');
+  assert.equal(ichiba.length, 2);
+  assert.equal(new Set(ichiba.map((i) => i.id)).size, 2);
+  assert.deepEqual(ichiba.map((i) => i.kana).sort(), ['いちば', 'しじょう']);
+
+  const stageRes = await stageContent({
+    db,
+    courseId: 'ja-n3',
+    incomingItems: items,
+    rawBuffer: Buffer.from(csvRaw, 'utf8'),
+    operator: 'operator-alice',
+  });
+  assert.equal(stageRes.item_count, 396);
+
+  const pubRes = await publishStagedContent({
+    db,
+    courseId: 'ja-n3',
+    stageId: stageRes.stage_id,
+    operator: 'operator-alice',
+    reason: 'Initial publication of Japanese N3 curriculum',
+    backupDir: tempBackupDir,
+  });
+  assert.equal(pubRes.course_id, 'ja-n3');
+  assert.equal(pubRes.version, 1);
+  assert.equal(pubRes.inserted, 396);
+  assert.equal(pubRes.retired, 0);
+
+  const counts = await query(`
+    select count(*) as total,
+           count(kana) as with_kana,
+           count(romaji) as with_romaji,
+           count(part_of_speech) as with_pos,
+           sum(jsonb_array_length(examples)) as examples
+      from public.vocabulary
+     where course_id = 'ja-n3' and is_active = true;
+  `);
+  assert.equal(Number(counts.rows[0].total), 396);
+  assert.equal(Number(counts.rows[0].with_kana), 396);
+  assert.equal(Number(counts.rows[0].with_romaji), 396);
+  assert.equal(Number(counts.rows[0].with_pos), 396);
+  assert.equal(Number(counts.rows[0].examples), 1188);
+
+  // Client fetch maps N3 cards with the N3 level and lesson name
+  const clientFetch = await fetchPublishedCourseContent('ja-n3', { client: createSupabaseDbWrapper(db) });
+  assert.equal(clientFetch.isPublished, true);
+  assert.equal(clientFetch.items.length, 396);
+  assert.ok(clientFetch.items.every((c) => c.level === 'N3' && c.lesson_name === 'JLPT N3 Vocabulary' && c.language === 'ja'));
+  assert.ok(clientFetch.items[0].kana, 'Client mapped card has kana');
+  assert.ok(clientFetch.items[0].romaji, 'Client mapped card has romaji');
+
+  // N5 and N4 are untouched by the N3 publication
+  const others = await query(`
+    select course_id, count(*) as n
+      from public.vocabulary
+     where course_id in ('ja-n5', 'ja-n4') and is_active = true
+     group by course_id
+     order by course_id;
+  `);
+  assert.deepEqual(others.rows.map((r) => ({ course_id: r.course_id, n: Number(r.n) })), [
+    { course_id: 'ja-n4', n: 249 },
+    { course_id: 'ja-n5', n: 706 },
+  ]);
+
+  // No ID is shared with either earlier Japanese level
+  const shared = await query(`
+    select count(*) as n
+      from public.vocabulary a
+      join public.vocabulary b on a.id = b.id
+     where a.course_id = 'ja-n3' and b.course_id in ('ja-n5', 'ja-n4');
+  `);
+  assert.equal(Number(shared.rows[0].n), 0);
+});
+
+test('10. Real Staging & Publication: all 382 N2 items and 1146 examples, independent of N5, N4 and N3', async () => {
+  assert.ok(fs.existsSync(N2_CSV_PATH));
+  assert.ok(fs.existsSync(N2_MAPPING_PATH));
+
+  // The migration creates ja-n2 unpublished, so learners see nothing yet
+  const unpublished = await query("select is_published from public.courses where id = 'ja-n2'");
+  assert.deepEqual(unpublished.rows, [{ is_published: false }]);
+
+  const csvRaw = fs.readFileSync(N2_CSV_PATH, 'utf8');
+  const mapping = JSON.parse(fs.readFileSync(N2_MAPPING_PATH, 'utf8'));
+  const parsed = parseCsv(csvRaw);
+  assert.equal(parsed.rows.length, 382);
+
+  const items = mapCsvRowsToItems(parsed.rows, { mapping });
+  assert.equal(items.length, 382);
+  assert.ok(items.every((i) => i.course_id === 'ja-n2' && i.level_id === 'N2' && i.language === 'ja'));
+
+  // Every N2 item carries the same linguistic metadata the earlier levels require
+  for (const item of items) {
+    assert.ok(item.kana && item.kana.trim().length > 0, `Item ${item.id} must have kana`);
+    assert.ok(item.romaji && item.romaji.trim().length > 0, `Item ${item.id} must have romaji`);
+    assert.ok(item.part_of_speech && item.part_of_speech.trim().length > 0, `Item ${item.id} must have part_of_speech`);
+  }
+
+  // Unlike N3, the N2 sheet carries no repeated written form: every card is a
+  // distinct headword, so written_form alone is already unique here.
+  assert.equal(new Set(items.map((i) => i.written_form)).size, 382);
+  assert.equal(new Set(items.map((i) => i.id)).size, 382);
+
+  const stageRes = await stageContent({
+    db,
+    courseId: 'ja-n2',
+    incomingItems: items,
+    rawBuffer: Buffer.from(csvRaw, 'utf8'),
+    operator: 'operator-alice',
+  });
+  assert.equal(stageRes.item_count, 382);
+
+  const pubRes = await publishStagedContent({
+    db,
+    courseId: 'ja-n2',
+    stageId: stageRes.stage_id,
+    operator: 'operator-alice',
+    reason: 'Initial publication of Japanese N2 curriculum',
+    backupDir: tempBackupDir,
+  });
+  assert.equal(pubRes.course_id, 'ja-n2');
+  assert.equal(pubRes.version, 1);
+  assert.equal(pubRes.inserted, 382);
+  assert.equal(pubRes.retired, 0);
+
+  const counts = await query(`
+    select count(*) as total,
+           count(kana) as with_kana,
+           count(romaji) as with_romaji,
+           count(part_of_speech) as with_pos,
+           sum(jsonb_array_length(examples)) as examples
+      from public.vocabulary
+     where course_id = 'ja-n2' and is_active = true;
+  `);
+  assert.equal(Number(counts.rows[0].total), 382);
+  assert.equal(Number(counts.rows[0].with_kana), 382);
+  assert.equal(Number(counts.rows[0].with_romaji), 382);
+  assert.equal(Number(counts.rows[0].with_pos), 382);
+  assert.equal(Number(counts.rows[0].examples), 1146);
+
+  // Client fetch maps N2 cards with the N2 level and lesson name
+  const clientFetch = await fetchPublishedCourseContent('ja-n2', { client: createSupabaseDbWrapper(db) });
+  assert.equal(clientFetch.isPublished, true);
+  assert.equal(clientFetch.items.length, 382);
+  assert.ok(clientFetch.items.every((c) => c.level === 'N2' && c.lesson_name === 'JLPT N2 Vocabulary' && c.language === 'ja'));
+  assert.ok(clientFetch.items[0].kana, 'Client mapped card has kana');
+  assert.ok(clientFetch.items[0].romaji, 'Client mapped card has romaji');
+
+  // N5, N4 and N3 are untouched by the N2 publication
+  const others = await query(`
+    select course_id, count(*) as n
+      from public.vocabulary
+     where course_id in ('ja-n5', 'ja-n4', 'ja-n3') and is_active = true
+     group by course_id
+     order by course_id;
+  `);
+  assert.deepEqual(others.rows.map((r) => ({ course_id: r.course_id, n: Number(r.n) })), [
+    { course_id: 'ja-n3', n: 396 },
+    { course_id: 'ja-n4', n: 249 },
+    { course_id: 'ja-n5', n: 706 },
+  ]);
+
+  // No ID is shared with any earlier Japanese level
+  const shared = await query(`
+    select count(*) as n
+      from public.vocabulary a
+      join public.vocabulary b on a.id = b.id
+     where a.course_id = 'ja-n2' and b.course_id in ('ja-n5', 'ja-n4', 'ja-n3');
   `);
   assert.equal(Number(shared.rows[0].n), 0);
 });

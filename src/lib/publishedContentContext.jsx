@@ -202,7 +202,7 @@ export function usePublishedContent() {
 
 /**
  * Convenient hook to consume a specific level's published content.
- * Accepts courseId ('zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n5', 'ja-n4') or levelId ('HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6', 'N5', 'N4') with current language.
+ * Accepts courseId ('zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n5', 'ja-n4', 'ja-n3', 'ja-n2') or levelId ('HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6', 'N5', 'N4', 'N3', 'N2') with current language.
  */
 export function usePublishedCourse(courseIdOrLevelId) {
   const { languageId } = useLanguage();

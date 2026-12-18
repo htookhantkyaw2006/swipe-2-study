@@ -102,7 +102,7 @@ beforeEach(() => {
 // 1. Available Courses and Levels Architecture
 // ---------------------------------------------------------------------------
 
-test('Architecture: zh-hsk1-6, ja-n5 and ja-n4 are active; English is coming-soon; HSK7-9 and N3-1 are coming soon', () => {
+test('Architecture: zh-hsk1-6, ja-n5, ja-n4, ja-n3 and ja-n2 are active; English is coming-soon; HSK7-9 and N1 are coming soon', () => {
   // Course-level status
   assert.equal(COURSES.zh.status, 'active');
   assert.equal(COURSES.ja.status, 'active');
@@ -161,14 +161,24 @@ test('Architecture: zh-hsk1-6, ja-n5 and ja-n4 are active; English is coming-soo
   assert.equal(resolvePublishedCourseId('ja', 'JLPT N4'), 'ja-n4');
   assert.equal(isLevelAvailable('ja', 'N4'), true);
 
-  // Japanese N3-N1 must NOT resolve
-  for (const lvl of ['N3', 'N2', 'N1']) {
+  // Japanese N3 resolves cleanly
+  assert.equal(resolvePublishedCourseId('ja', 'N3'), 'ja-n3');
+  assert.equal(resolvePublishedCourseId('ja', '3'), 'ja-n3');
+  assert.equal(resolvePublishedCourseId('ja', 'JLPT N3'), 'ja-n3');
+  assert.equal(isLevelAvailable('ja', 'N3'), true);
+
+  // Japanese N2 resolves cleanly
+  assert.equal(resolvePublishedCourseId('ja', 'N2'), 'ja-n2');
+  assert.equal(resolvePublishedCourseId('ja', '2'), 'ja-n2');
+  assert.equal(resolvePublishedCourseId('ja', 'JLPT N2'), 'ja-n2');
+  assert.equal(isLevelAvailable('ja', 'N2'), true);
+
+  // Japanese N1 must NOT resolve
+  for (const lvl of ['N1']) {
     assert.equal(resolvePublishedCourseId('ja', lvl), null);
     assert.equal(isLevelAvailable('ja', lvl), false);
   }
-  for (let n = 1; n <= 3; n++) {
-    assert.equal(resolvePublishedCourseId('ja', String(n)), null);
-  }
+  assert.equal(resolvePublishedCourseId('ja', '1'), null);
 });
 
 // ---------------------------------------------------------------------------
@@ -294,12 +304,12 @@ test('Direct Session URL: /learn/session?level=HSK7 renders Coming soon, no swip
   assert.ok(!html.includes('swipe-card'), 'Must not render flashcards');
 });
 
-test('Direct Session URL: Japanese /learn/session?level=N3 renders Coming soon', () => {
+test('Direct Session URL: Japanese /learn/session?level=N1 renders Coming soon', () => {
   setActiveLanguageId('ja');
   const jaItems = createPublishedItems(300, { courseId: 'ja-n5', level: 'N5' });
 
   const html = renderTree(createElement(SwipeSession), {
-    initialRoute: '/learn/session?level=N3',
+    initialRoute: '/learn/session?level=N1',
     jaItems,
   });
 
