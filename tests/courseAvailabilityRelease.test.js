@@ -102,7 +102,7 @@ beforeEach(() => {
 // 1. Available Courses and Levels Architecture
 // ---------------------------------------------------------------------------
 
-test('Architecture: zh-hsk1-6 and ja-n5 are active; English is coming-soon; HSK7-9 and N4-1 are coming soon', () => {
+test('Architecture: zh-hsk1-6, ja-n5 and ja-n4 are active; English is coming-soon; HSK7-9 and N3-1 are coming soon', () => {
   // Course-level status
   assert.equal(COURSES.zh.status, 'active');
   assert.equal(COURSES.ja.status, 'active');
@@ -155,12 +155,18 @@ test('Architecture: zh-hsk1-6 and ja-n5 are active; English is coming-soon; HSK7
   assert.equal(resolvePublishedCourseId('ja', 'JLPT N5'), 'ja-n5');
   assert.equal(isLevelAvailable('ja', 'N5'), true);
 
-  // Japanese N4-N1 must NOT resolve
-  for (const lvl of ['N4', 'N3', 'N2', 'N1']) {
+  // Japanese N4 resolves cleanly
+  assert.equal(resolvePublishedCourseId('ja', 'N4'), 'ja-n4');
+  assert.equal(resolvePublishedCourseId('ja', '4'), 'ja-n4');
+  assert.equal(resolvePublishedCourseId('ja', 'JLPT N4'), 'ja-n4');
+  assert.equal(isLevelAvailable('ja', 'N4'), true);
+
+  // Japanese N3-N1 must NOT resolve
+  for (const lvl of ['N3', 'N2', 'N1']) {
     assert.equal(resolvePublishedCourseId('ja', lvl), null);
     assert.equal(isLevelAvailable('ja', lvl), false);
   }
-  for (let n = 1; n <= 4; n++) {
+  for (let n = 1; n <= 3; n++) {
     assert.equal(resolvePublishedCourseId('ja', String(n)), null);
   }
 });
@@ -288,12 +294,12 @@ test('Direct Session URL: /learn/session?level=HSK7 renders Coming soon, no swip
   assert.ok(!html.includes('swipe-card'), 'Must not render flashcards');
 });
 
-test('Direct Session URL: Japanese /learn/session?level=N4 renders Coming soon', () => {
+test('Direct Session URL: Japanese /learn/session?level=N3 renders Coming soon', () => {
   setActiveLanguageId('ja');
   const jaItems = createPublishedItems(300, { courseId: 'ja-n5', level: 'N5' });
 
   const html = renderTree(createElement(SwipeSession), {
-    initialRoute: '/learn/session?level=N4',
+    initialRoute: '/learn/session?level=N3',
     jaItems,
   });
 

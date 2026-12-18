@@ -59,8 +59,12 @@ test('2. Published Course Service: Scope is strictly limited to ja-n5 for Japane
   assert.equal(resolvePublishedCourseId('ja', 'JLPT N5'), 'ja-n5');
   assert.equal(isPublishedCourseLevel('ja', 'N5'), true);
 
-  // Unpublished levels (N4, N3, N2, N1) must return null (honestly unavailable)
-  assert.equal(resolvePublishedCourseId('ja', 'N4'), null);
+  // N4 resolves cleanly too
+  assert.equal(resolvePublishedCourseId('ja', 'N4'), 'ja-n4');
+  assert.equal(resolvePublishedCourseId('ja', 'JLPT N4'), 'ja-n4');
+  assert.equal(isPublishedCourseLevel('ja', 'N4'), true);
+
+  // Unpublished levels (N3, N2, N1) must return null (honestly unavailable)
   assert.equal(resolvePublishedCourseId('ja', 'N3'), null);
   assert.equal(resolvePublishedCourseId('ja', 'N2'), null);
   assert.equal(resolvePublishedCourseId('ja', 'N1'), null);

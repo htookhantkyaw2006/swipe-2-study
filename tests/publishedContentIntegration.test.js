@@ -370,7 +370,7 @@ test('1. Capability Gate: disabled by default, requires configured backend', () 
   );
 });
 
-test('2. Course resolution: maps HSK1-6 and N5 correctly, rejects unsupported levels', () => {
+test('2. Course resolution: maps HSK1-6, N5 and N4 correctly, rejects unsupported levels', () => {
   assert.equal(resolvePublishedCourseId('zh', 'HSK1'), 'zh-hsk1');
   assert.equal(resolvePublishedCourseId('zh', '1'), 'zh-hsk1');
   assert.equal(resolvePublishedCourseId('zh', 'hsk1'), 'zh-hsk1');
@@ -394,7 +394,11 @@ test('2. Course resolution: maps HSK1-6 and N5 correctly, rejects unsupported le
   assert.equal(resolvePublishedCourseId('ja', '5'), 'ja-n5');
   assert.equal(resolvePublishedCourseId('ja', 'n5'), 'ja-n5');
   assert.equal(resolvePublishedCourseId('ja', 'JLPT N5'), 'ja-n5');
-  assert.equal(resolvePublishedCourseId('ja', 'N4'), null);
+  assert.equal(resolvePublishedCourseId('ja', 'N4'), 'ja-n4');
+  assert.equal(resolvePublishedCourseId('ja', '4'), 'ja-n4');
+  assert.equal(resolvePublishedCourseId('ja', 'n4'), 'ja-n4');
+  assert.equal(resolvePublishedCourseId('ja', 'JLPT N4'), 'ja-n4');
+  assert.equal(resolvePublishedCourseId('ja', 'N3'), null);
   assert.equal(resolvePublishedCourseId('ja', 'N1'), null);
 
   assert.equal(isPublishedCourseLevel('zh', 'HSK1'), true);
@@ -405,7 +409,8 @@ test('2. Course resolution: maps HSK1-6 and N5 correctly, rejects unsupported le
   assert.equal(isPublishedCourseLevel('zh', 'HSK6'), true);
   assert.equal(isPublishedCourseLevel('zh', 'HSK7'), false);
   assert.equal(isPublishedCourseLevel('ja', 'N5'), true);
-  assert.equal(isPublishedCourseLevel('ja', 'N4'), false);
+  assert.equal(isPublishedCourseLevel('ja', 'N4'), true);
+  assert.equal(isPublishedCourseLevel('ja', 'N3'), false);
 });
 
 test('3. Published-only reads: public client reads published content, never draft or inactive', async () => {

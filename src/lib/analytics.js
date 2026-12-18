@@ -44,6 +44,7 @@ export const APPROVED_COURSE_IDS = Object.freeze([
   'zh-hsk5',
   'zh-hsk6',
   'ja-n5',
+  'ja-n4',
 ]);
 
 export const APPROVED_LEVEL_IDS = Object.freeze([
@@ -66,6 +67,8 @@ export const APPROVED_LEVEL_IDS = Object.freeze([
   '5',
   'n5',
   'N5',
+  'n4',
+  'N4',
 ]);
 
 export const EVENT_METADATA_RULES = Object.freeze({

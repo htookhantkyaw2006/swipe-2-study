@@ -1,0 +1,5751 @@
+{
+  "course_id": "ja-n4",
+  "level_id": "N4",
+  "language": "ja",
+  "source_sha256": "501c47215c2f366da7847c30c1051eaf6afecac4f75d69f91ea987ff5ccb68e8",
+  "total_records": 249,
+  "total_examples": 747,
+  "id_policy": "Initial IDs hash course, written form, kana and sense ordinal. The persisted mapping is authoritative thereafter. Never regenerate IDs from edited content or current row positions.",
+  "reading_policy": "Import reading is kana, as required by the Japanese speech/card mapping. Word romaji and part of speech are kept in word_metadata; example kana and romaji are both preserved in examples_json.",
+  "id_generation": {
+    "strategy": "deterministic_sha256",
+    "format": "ja-n4-<sha256(JSON.stringify([course_id, character, kana, sense_ordinal])).slice(0, 24)>"
+  },
+  "audio_attachment_convention": {
+    "serving_location": "public/audio/ja/n4/<id>.mp3",
+    "csv_relative_path": "audio/ja/n4/<id>.mp3",
+    "filename_pattern": "<id>.mp3",
+    "example": "audio/ja/n4/ja-n4-b6dced23bded98b30b1446ad.mp3",
+    "serving_convention": "same_origin_static_asset",
+    "note": "Static assets under public/ are served at origin root (/audio/...). The wordAudio helper resolves CSV relative paths against origin root, so the URL is the same from any route."
+  },
+  "records": [
+    {
+      "source_row": 1,
+      "source_csv_line": 2,
+      "id": "ja-n4-b6dced23bded98b30b1446ad",
+      "hash": "b6dced23bded98b30b1446ad",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "不便",
+        "kana": "ふべん"
+      },
+      "word_metadata": {
+        "kana": "ふべん",
+        "romaji": "fuben",
+        "part_of_speech": "na-adjective"
+      },
+      "part_of_speech": "na-adjective",
+      "meaning_english": "inconvenient",
+      "meaning_burmese": "အဆင်မပြေသော",
+      "examples_count": 3,
+      "sort_order": 10,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-b6dced23bded98b30b1446ad.mp3"
+    },
+    {
+      "source_row": 2,
+      "source_csv_line": 3,
+      "id": "ja-n4-a37038c2295f8ca86374aff0",
+      "hash": "a37038c2295f8ca86374aff0",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "親切",
+        "kana": "しんせつ"
+      },
+      "word_metadata": {
+        "kana": "しんせつ",
+        "romaji": "shinsetsu",
+        "part_of_speech": "na-adjective"
+      },
+      "part_of_speech": "na-adjective",
+      "meaning_english": "kind; helpful",
+      "meaning_burmese": "သဘောကောင်းသော၊ ကူညီတတ်သော",
+      "examples_count": 3,
+      "sort_order": 20,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-a37038c2295f8ca86374aff0.mp3"
+    },
+    {
+      "source_row": 3,
+      "source_csv_line": 4,
+      "id": "ja-n4-b18de4223d20445e1732de1d",
+      "hash": "b18de4223d20445e1732de1d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "丁寧",
+        "kana": "ていねい"
+      },
+      "word_metadata": {
+        "kana": "ていねい",
+        "romaji": "teinei",
+        "part_of_speech": "na-adjective"
+      },
+      "part_of_speech": "na-adjective",
+      "meaning_english": "polite; careful; thorough",
+      "meaning_burmese": "ယဉ်ကျေးသော၊ သေချာဂရုစိုက်သော",
+      "examples_count": 3,
+      "sort_order": 30,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-b18de4223d20445e1732de1d.mp3"
+    },
+    {
+      "source_row": 4,
+      "source_csv_line": 5,
+      "id": "ja-n4-dc0eac986ee3ca16dbc39f76",
+      "hash": "dc0eac986ee3ca16dbc39f76",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "簡単",
+        "kana": "かんたん"
+      },
+      "word_metadata": {
+        "kana": "かんたん",
+        "romaji": "kantan",
+        "part_of_speech": "na-adjective"
+      },
+      "part_of_speech": "na-adjective",
+      "meaning_english": "simple; easy",
+      "meaning_burmese": "လွယ်ကူသော၊ ရိုးရှင်းသော",
+      "examples_count": 3,
+      "sort_order": 40,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-dc0eac986ee3ca16dbc39f76.mp3"
+    },
+    {
+      "source_row": 5,
+      "source_csv_line": 6,
+      "id": "ja-n4-07db087eabdf75d350f65ca8",
+      "hash": "07db087eabdf75d350f65ca8",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "必要",
+        "kana": "ひつよう"
+      },
+      "word_metadata": {
+        "kana": "ひつよう",
+        "romaji": "hitsuyou",
+        "part_of_speech": "na-adjective"
+      },
+      "part_of_speech": "na-adjective",
+      "meaning_english": "necessary; needed",
+      "meaning_burmese": "လိုအပ်သော",
+      "examples_count": 3,
+      "sort_order": 50,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-07db087eabdf75d350f65ca8.mp3"
+    },
+    {
+      "source_row": 6,
+      "source_csv_line": 7,
+      "id": "ja-n4-5b4752a5dffc289064cc64c1",
+      "hash": "5b4752a5dffc289064cc64c1",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "苦い",
+        "kana": "にがい"
+      },
+      "word_metadata": {
+        "kana": "にがい",
+        "romaji": "nigai",
+        "part_of_speech": "i-adjective"
+      },
+      "part_of_speech": "i-adjective",
+      "meaning_english": "bitter",
+      "meaning_burmese": "ခါးသော",
+      "examples_count": 3,
+      "sort_order": 60,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-5b4752a5dffc289064cc64c1.mp3"
+    },
+    {
+      "source_row": 7,
+      "source_csv_line": 8,
+      "id": "ja-n4-d398270a13251acc0b91212a",
+      "hash": "d398270a13251acc0b91212a",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "厳しい",
+        "kana": "きびしい"
+      },
+      "word_metadata": {
+        "kana": "きびしい",
+        "romaji": "kibishii",
+        "part_of_speech": "i-adjective"
+      },
+      "part_of_speech": "i-adjective",
+      "meaning_english": "strict; severe; harsh",
+      "meaning_burmese": "တင်းကျပ်သော၊ ပြင်းထန်သော",
+      "examples_count": 3,
+      "sort_order": 70,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-d398270a13251acc0b91212a.mp3"
+    },
+    {
+      "source_row": 8,
+      "source_csv_line": 9,
+      "id": "ja-n4-50c0297ccc9f98b51d35bee2",
+      "hash": "50c0297ccc9f98b51d35bee2",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "眠い",
+        "kana": "ねむい"
+      },
+      "word_metadata": {
+        "kana": "ねむい",
+        "romaji": "nemui",
+        "part_of_speech": "i-adjective"
+      },
+      "part_of_speech": "i-adjective",
+      "meaning_english": "sleepy",
+      "meaning_burmese": "အိပ်ချင်သော",
+      "examples_count": 3,
+      "sort_order": 80,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-50c0297ccc9f98b51d35bee2.mp3"
+    },
+    {
+      "source_row": 9,
+      "source_csv_line": 10,
+      "id": "ja-n4-1744509b753188cdaa41b121",
+      "hash": "1744509b753188cdaa41b121",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "普通",
+        "kana": "ふつう"
+      },
+      "word_metadata": {
+        "kana": "ふつう",
+        "romaji": "futsuu",
+        "part_of_speech": "na-adjective"
+      },
+      "part_of_speech": "na-adjective",
+      "meaning_english": "normal; ordinary; usually",
+      "meaning_burmese": "ပုံမှန်၊ သာမန်",
+      "examples_count": 3,
+      "sort_order": 90,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-1744509b753188cdaa41b121.mp3"
+    },
+    {
+      "source_row": 10,
+      "source_csv_line": 11,
+      "id": "ja-n4-4a3f167fd0bdd4c629713dc2",
+      "hash": "4a3f167fd0bdd4c629713dc2",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "特別",
+        "kana": "とくべつ"
+      },
+      "word_metadata": {
+        "kana": "とくべつ",
+        "romaji": "tokubetsu",
+        "part_of_speech": "na-adjective"
+      },
+      "part_of_speech": "na-adjective",
+      "meaning_english": "special",
+      "meaning_burmese": "အထူး၊ ထူးခြားသော",
+      "examples_count": 3,
+      "sort_order": 100,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-4a3f167fd0bdd4c629713dc2.mp3"
+    },
+    {
+      "source_row": 11,
+      "source_csv_line": 12,
+      "id": "ja-n4-ae7a02561a2b6a2260af8760",
+      "hash": "ae7a02561a2b6a2260af8760",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "もったいない",
+        "kana": "もったいない"
+      },
+      "word_metadata": {
+        "kana": "もったいない",
+        "romaji": "mottainai",
+        "part_of_speech": "i-adjective"
+      },
+      "part_of_speech": "i-adjective",
+      "meaning_english": "wasteful; what a waste; too good for",
+      "meaning_burmese": "နှမြောစရာ၊ အလဟဿဖြစ်သော",
+      "examples_count": 3,
+      "sort_order": 110,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ae7a02561a2b6a2260af8760.mp3"
+    },
+    {
+      "source_row": 12,
+      "source_csv_line": 13,
+      "id": "ja-n4-0cb07f4c36671d7bfb411a4e",
+      "hash": "0cb07f4c36671d7bfb411a4e",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "珍しい",
+        "kana": "めずらしい"
+      },
+      "word_metadata": {
+        "kana": "めずらしい",
+        "romaji": "mezurashii",
+        "part_of_speech": "i-adjective"
+      },
+      "part_of_speech": "i-adjective",
+      "meaning_english": "rare; unusual",
+      "meaning_burmese": "ရှားပါးသော၊ ထူးဆန်းသော",
+      "examples_count": 3,
+      "sort_order": 120,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-0cb07f4c36671d7bfb411a4e.mp3"
+    },
+    {
+      "source_row": 13,
+      "source_csv_line": 14,
+      "id": "ja-n4-8a8149180b04137c464bd2ef",
+      "hash": "8a8149180b04137c464bd2ef",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "深い",
+        "kana": "ふかい"
+      },
+      "word_metadata": {
+        "kana": "ふかい",
+        "romaji": "fukai",
+        "part_of_speech": "i-adjective"
+      },
+      "part_of_speech": "i-adjective",
+      "meaning_english": "deep",
+      "meaning_burmese": "နက်သော",
+      "examples_count": 3,
+      "sort_order": 130,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-8a8149180b04137c464bd2ef.mp3"
+    },
+    {
+      "source_row": 14,
+      "source_csv_line": 15,
+      "id": "ja-n4-67da34b1123bb2ae6ddc8d76",
+      "hash": "67da34b1123bb2ae6ddc8d76",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "浅い",
+        "kana": "あさい"
+      },
+      "word_metadata": {
+        "kana": "あさい",
+        "romaji": "asai",
+        "part_of_speech": "i-adjective"
+      },
+      "part_of_speech": "i-adjective",
+      "meaning_english": "shallow",
+      "meaning_burmese": "တိမ်သော",
+      "examples_count": 3,
+      "sort_order": 140,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-67da34b1123bb2ae6ddc8d76.mp3"
+    },
+    {
+      "source_row": 15,
+      "source_csv_line": 16,
+      "id": "ja-n4-3eef8e9aaa0b20caa4b5a810",
+      "hash": "3eef8e9aaa0b20caa4b5a810",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "固い",
+        "kana": "かたい"
+      },
+      "word_metadata": {
+        "kana": "かたい",
+        "romaji": "katai",
+        "part_of_speech": "i-adjective"
+      },
+      "part_of_speech": "i-adjective",
+      "meaning_english": "hard; firm; stiff",
+      "meaning_burmese": "မာသော",
+      "examples_count": 3,
+      "sort_order": 150,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-3eef8e9aaa0b20caa4b5a810.mp3"
+    },
+    {
+      "source_row": 16,
+      "source_csv_line": 17,
+      "id": "ja-n4-3d8acd5ad078f0eea5808b76",
+      "hash": "3d8acd5ad078f0eea5808b76",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "適当",
+        "kana": "てきとう"
+      },
+      "word_metadata": {
+        "kana": "てきとう",
+        "romaji": "tekitou",
+        "part_of_speech": "na-adjective"
+      },
+      "part_of_speech": "na-adjective",
+      "meaning_english": "suitable; appropriate; careless; half-hearted",
+      "meaning_burmese": "သင့်တော်သော၊ (တစ်ခါတစ်ရံ) ပေါ့ပေါ့ဆဆ",
+      "examples_count": 3,
+      "sort_order": 160,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-3d8acd5ad078f0eea5808b76.mp3"
+    },
+    {
+      "source_row": 17,
+      "source_csv_line": 18,
+      "id": "ja-n4-e2a65e68fc4411391bd8529a",
+      "hash": "e2a65e68fc4411391bd8529a",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "虫",
+        "kana": "むし"
+      },
+      "word_metadata": {
+        "kana": "むし",
+        "romaji": "mushi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "insect; bug",
+      "meaning_burmese": "အင်းဆက်ပိုး၊ ပိုးမွှား",
+      "examples_count": 3,
+      "sort_order": 170,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-e2a65e68fc4411391bd8529a.mp3"
+    },
+    {
+      "source_row": 18,
+      "source_csv_line": 19,
+      "id": "ja-n4-72736114c93ad97a92eb465a",
+      "hash": "72736114c93ad97a92eb465a",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "育てる",
+        "kana": "そだてる"
+      },
+      "word_metadata": {
+        "kana": "そだてる",
+        "romaji": "sodateru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to raise; to bring up; to grow (plants)",
+      "meaning_burmese": "မွေးမြူသည်၊ ပြုစုပျိုးထောင်သည်",
+      "examples_count": 3,
+      "sort_order": 180,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-72736114c93ad97a92eb465a.mp3"
+    },
+    {
+      "source_row": 19,
+      "source_csv_line": 20,
+      "id": "ja-n4-79db7cabc744e53b2a942a44",
+      "hash": "79db7cabc744e53b2a942a44",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "毛",
+        "kana": "け"
+      },
+      "word_metadata": {
+        "kana": "け",
+        "romaji": "ke",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "hair (body); fur",
+      "meaning_burmese": "အမွေး၊ ဆံပင်",
+      "examples_count": 3,
+      "sort_order": 190,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-79db7cabc744e53b2a942a44.mp3"
+    },
+    {
+      "source_row": 20,
+      "source_csv_line": 21,
+      "id": "ja-n4-9bfec0e2d8779697ab782a99",
+      "hash": "9bfec0e2d8779697ab782a99",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "生きる",
+        "kana": "いきる"
+      },
+      "word_metadata": {
+        "kana": "いきる",
+        "romaji": "ikiru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to live; to be alive",
+      "meaning_burmese": "အသက်ရှင်သည်",
+      "examples_count": 3,
+      "sort_order": 200,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9bfec0e2d8779697ab782a99.mp3"
+    },
+    {
+      "source_row": 21,
+      "source_csv_line": 22,
+      "id": "ja-n4-1de0646359534f4bc1c6a35d",
+      "hash": "1de0646359534f4bc1c6a35d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "草",
+        "kana": "くさ"
+      },
+      "word_metadata": {
+        "kana": "くさ",
+        "romaji": "kusa",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "grass; weed; herb",
+      "meaning_burmese": "မြက်၊ ပေါင်းပင်",
+      "examples_count": 3,
+      "sort_order": 210,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-1de0646359534f4bc1c6a35d.mp3"
+    },
+    {
+      "source_row": 22,
+      "source_csv_line": 23,
+      "id": "ja-n4-82bd9084583e7e9136e943ba",
+      "hash": "82bd9084583e7e9136e943ba",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "力",
+        "kana": "ちから"
+      },
+      "word_metadata": {
+        "kana": "ちから",
+        "romaji": "chikara",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "strength; power; ability",
+      "meaning_burmese": "အား၊ ခွန်အား၊ စွမ်းရည်",
+      "examples_count": 3,
+      "sort_order": 220,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-82bd9084583e7e9136e943ba.mp3"
+    },
+    {
+      "source_row": 23,
+      "source_csv_line": 24,
+      "id": "ja-n4-39fa4eae75a8d8c41ebdfefe",
+      "hash": "39fa4eae75a8d8c41ebdfefe",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "水族館",
+        "kana": "すいぞくかん"
+      },
+      "word_metadata": {
+        "kana": "すいぞくかん",
+        "romaji": "suizokukan",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "aquarium",
+      "meaning_burmese": "ရေနေသတ္တဝါပြတိုက်",
+      "examples_count": 3,
+      "sort_order": 230,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-39fa4eae75a8d8c41ebdfefe.mp3"
+    },
+    {
+      "source_row": 24,
+      "source_csv_line": 25,
+      "id": "ja-n4-05f19d47186b3bf49c944005",
+      "hash": "05f19d47186b3bf49c944005",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "熊",
+        "kana": "くま"
+      },
+      "word_metadata": {
+        "kana": "くま",
+        "romaji": "kuma",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "bear",
+      "meaning_burmese": "ဝက်ဝံ",
+      "examples_count": 3,
+      "sort_order": 240,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-05f19d47186b3bf49c944005.mp3"
+    },
+    {
+      "source_row": 25,
+      "source_csv_line": 26,
+      "id": "ja-n4-f0a25630797fd8b674a83825",
+      "hash": "f0a25630797fd8b674a83825",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "鹿",
+        "kana": "しか"
+      },
+      "word_metadata": {
+        "kana": "しか",
+        "romaji": "shika",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "deer",
+      "meaning_burmese": "သမင်၊ ဒရယ်",
+      "examples_count": 3,
+      "sort_order": 250,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-f0a25630797fd8b674a83825.mp3"
+    },
+    {
+      "source_row": 26,
+      "source_csv_line": 27,
+      "id": "ja-n4-2070b7730afe5f0ed89c698d",
+      "hash": "2070b7730afe5f0ed89c698d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "ねずみ",
+        "kana": "ねずみ"
+      },
+      "word_metadata": {
+        "kana": "ねずみ",
+        "romaji": "nezumi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "mouse; rat",
+      "meaning_burmese": "ကြွက်",
+      "examples_count": 3,
+      "sort_order": 260,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2070b7730afe5f0ed89c698d.mp3"
+    },
+    {
+      "source_row": 27,
+      "source_csv_line": 28,
+      "id": "ja-n4-9af3596d3452dc089e7d48b7",
+      "hash": "9af3596d3452dc089e7d48b7",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "かえる",
+        "kana": "かえる"
+      },
+      "word_metadata": {
+        "kana": "かえる",
+        "romaji": "kaeru",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "frog",
+      "meaning_burmese": "ဖား",
+      "examples_count": 3,
+      "sort_order": 270,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9af3596d3452dc089e7d48b7.mp3"
+    },
+    {
+      "source_row": 28,
+      "source_csv_line": 29,
+      "id": "ja-n4-4dcc38486243eec1f58cfac4",
+      "hash": "4dcc38486243eec1f58cfac4",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "蛇",
+        "kana": "へび"
+      },
+      "word_metadata": {
+        "kana": "へび",
+        "romaji": "hebi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "snake",
+      "meaning_burmese": "မြွေ",
+      "examples_count": 3,
+      "sort_order": 280,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-4dcc38486243eec1f58cfac4.mp3"
+    },
+    {
+      "source_row": 29,
+      "source_csv_line": 30,
+      "id": "ja-n4-e60e33cc477bf67a70a6c63a",
+      "hash": "e60e33cc477bf67a70a6c63a",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "亀",
+        "kana": "かめ"
+      },
+      "word_metadata": {
+        "kana": "かめ",
+        "romaji": "kame",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "turtle; tortoise",
+      "meaning_burmese": "လိပ်",
+      "examples_count": 3,
+      "sort_order": 290,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-e60e33cc477bf67a70a6c63a.mp3"
+    },
+    {
+      "source_row": 30,
+      "source_csv_line": 31,
+      "id": "ja-n4-f36f87d8114f903597804b06",
+      "hash": "f36f87d8114f903597804b06",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "海老",
+        "kana": "えび"
+      },
+      "word_metadata": {
+        "kana": "えび",
+        "romaji": "ebi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "shrimp; prawn; lobster",
+      "meaning_burmese": "ပုစွန်",
+      "examples_count": 3,
+      "sort_order": 300,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-f36f87d8114f903597804b06.mp3"
+    },
+    {
+      "source_row": 31,
+      "source_csv_line": 32,
+      "id": "ja-n4-34b5ef332185fa5661bbb530",
+      "hash": "34b5ef332185fa5661bbb530",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "捕まえる",
+        "kana": "つかまえる"
+      },
+      "word_metadata": {
+        "kana": "つかまえる",
+        "romaji": "tsukamaeru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to catch; to capture",
+      "meaning_burmese": "ဖမ်းသည်",
+      "examples_count": 3,
+      "sort_order": 310,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-34b5ef332185fa5661bbb530.mp3"
+    },
+    {
+      "source_row": 32,
+      "source_csv_line": 33,
+      "id": "ja-n4-1f477546796ed0cf4c62e15d",
+      "hash": "1f477546796ed0cf4c62e15d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "逃げる",
+        "kana": "にげる"
+      },
+      "word_metadata": {
+        "kana": "にげる",
+        "romaji": "nigeru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to run away; to escape",
+      "meaning_burmese": "ထွက်ပြေးသည်",
+      "examples_count": 3,
+      "sort_order": 320,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-1f477546796ed0cf4c62e15d.mp3"
+    },
+    {
+      "source_row": 33,
+      "source_csv_line": 34,
+      "id": "ja-n4-c48ce6d52aac26175dfb4854",
+      "hash": "c48ce6d52aac26175dfb4854",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "生息",
+        "kana": "せいそく"
+      },
+      "word_metadata": {
+        "kana": "せいそく",
+        "romaji": "seisoku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "habitat; living (of animals) (生息する = to inhabit)",
+      "meaning_burmese": "ကျက်စားခြင်း၊ နေထိုင်ကျက်စားရာ",
+      "examples_count": 3,
+      "sort_order": 330,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c48ce6d52aac26175dfb4854.mp3"
+    },
+    {
+      "source_row": 34,
+      "source_csv_line": 35,
+      "id": "ja-n4-0b88836b54a5dd36c126c650",
+      "hash": "0b88836b54a5dd36c126c650",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "天敵",
+        "kana": "てんてき"
+      },
+      "word_metadata": {
+        "kana": "てんてき",
+        "romaji": "tenteki",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "natural enemy; predator",
+      "meaning_burmese": "သဘာဝရန်သူ",
+      "examples_count": 3,
+      "sort_order": 340,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-0b88836b54a5dd36c126c650.mp3"
+    },
+    {
+      "source_row": 35,
+      "source_csv_line": 36,
+      "id": "ja-n4-65feb5f640edc011d1319d98",
+      "hash": "65feb5f640edc011d1319d98",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "動物園",
+        "kana": "どうぶつえん"
+      },
+      "word_metadata": {
+        "kana": "どうぶつえん",
+        "romaji": "doubutsuen",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "zoo",
+      "meaning_burmese": "တိရစ္ဆာန်ရုံ",
+      "examples_count": 3,
+      "sort_order": 350,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-65feb5f640edc011d1319d98.mp3"
+    },
+    {
+      "source_row": 36,
+      "source_csv_line": 37,
+      "id": "ja-n4-f3faed0d23797c8b9a37ee55",
+      "hash": "f3faed0d23797c8b9a37ee55",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "飼い主",
+        "kana": "かいぬし"
+      },
+      "word_metadata": {
+        "kana": "かいぬし",
+        "romaji": "kainushi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "(pet) owner",
+      "meaning_burmese": "(အိမ်မွေးတိရစ္ဆာန်) ပိုင်ရှင်",
+      "examples_count": 3,
+      "sort_order": 360,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-f3faed0d23797c8b9a37ee55.mp3"
+    },
+    {
+      "source_row": 37,
+      "source_csv_line": 38,
+      "id": "ja-n4-aa1fc5df8ee8dc3513f8ec18",
+      "hash": "aa1fc5df8ee8dc3513f8ec18",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "髪",
+        "kana": "かみ"
+      },
+      "word_metadata": {
+        "kana": "かみ",
+        "romaji": "kami",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "hair (on the head)",
+      "meaning_burmese": "ဆံပင်",
+      "examples_count": 3,
+      "sort_order": 370,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-aa1fc5df8ee8dc3513f8ec18.mp3"
+    },
+    {
+      "source_row": 38,
+      "source_csv_line": 39,
+      "id": "ja-n4-798405e9c78b5ceade47f21d",
+      "hash": "798405e9c78b5ceade47f21d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "首",
+        "kana": "くび"
+      },
+      "word_metadata": {
+        "kana": "くび",
+        "romaji": "kubi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "neck",
+      "meaning_burmese": "လည်ပင်း",
+      "examples_count": 3,
+      "sort_order": 380,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-798405e9c78b5ceade47f21d.mp3"
+    },
+    {
+      "source_row": 39,
+      "source_csv_line": 40,
+      "id": "ja-n4-fe61b60bf66c5d076850a62c",
+      "hash": "fe61b60bf66c5d076850a62c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "腕",
+        "kana": "うで"
+      },
+      "word_metadata": {
+        "kana": "うで",
+        "romaji": "ude",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "arm; skill",
+      "meaning_burmese": "လက်မောင်း၊ ကျွမ်းကျင်မှု",
+      "examples_count": 3,
+      "sort_order": 390,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-fe61b60bf66c5d076850a62c.mp3"
+    },
+    {
+      "source_row": 40,
+      "source_csv_line": 41,
+      "id": "ja-n4-4eb962af48ff08ee0f820a80",
+      "hash": "4eb962af48ff08ee0f820a80",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "指",
+        "kana": "ゆび"
+      },
+      "word_metadata": {
+        "kana": "ゆび",
+        "romaji": "yubi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "finger; toe",
+      "meaning_burmese": "လက်ချောင်း",
+      "examples_count": 3,
+      "sort_order": 400,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-4eb962af48ff08ee0f820a80.mp3"
+    },
+    {
+      "source_row": 41,
+      "source_csv_line": 42,
+      "id": "ja-n4-76f14e5fc7e809e132099ab1",
+      "hash": "76f14e5fc7e809e132099ab1",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "背中",
+        "kana": "せなか"
+      },
+      "word_metadata": {
+        "kana": "せなか",
+        "romaji": "senaka",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "back (of the body)",
+      "meaning_burmese": "ကျော",
+      "examples_count": 3,
+      "sort_order": 410,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-76f14e5fc7e809e132099ab1.mp3"
+    },
+    {
+      "source_row": 42,
+      "source_csv_line": 43,
+      "id": "ja-n4-5621cc6b1899de4beafcdb64",
+      "hash": "5621cc6b1899de4beafcdb64",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "血",
+        "kana": "ち"
+      },
+      "word_metadata": {
+        "kana": "ち",
+        "romaji": "chi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "blood",
+      "meaning_burmese": "သွေး",
+      "examples_count": 3,
+      "sort_order": 420,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-5621cc6b1899de4beafcdb64.mp3"
+    },
+    {
+      "source_row": 43,
+      "source_csv_line": 44,
+      "id": "ja-n4-876ca5482e45973df52dc6b1",
+      "hash": "876ca5482e45973df52dc6b1",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "喉",
+        "kana": "のど"
+      },
+      "word_metadata": {
+        "kana": "のど",
+        "romaji": "nodo",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "throat",
+      "meaning_burmese": "လည်ချောင်း",
+      "examples_count": 3,
+      "sort_order": 430,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-876ca5482e45973df52dc6b1.mp3"
+    },
+    {
+      "source_row": 44,
+      "source_csv_line": 45,
+      "id": "ja-n4-189ec050c3416d613bd2ef89",
+      "hash": "189ec050c3416d613bd2ef89",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "怪我",
+        "kana": "けが"
+      },
+      "word_metadata": {
+        "kana": "けが",
+        "romaji": "kega",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "injury; wound (怪我をする = to get hurt)",
+      "meaning_burmese": "ဒဏ်ရာ",
+      "examples_count": 3,
+      "sort_order": 440,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-189ec050c3416d613bd2ef89.mp3"
+    },
+    {
+      "source_row": 45,
+      "source_csv_line": 46,
+      "id": "ja-n4-08b32c637b740be242605784",
+      "hash": "08b32c637b740be242605784",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "客",
+        "kana": "きゃく"
+      },
+      "word_metadata": {
+        "kana": "きゃく",
+        "romaji": "kyaku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "customer; guest; visitor",
+      "meaning_burmese": "ဧည့်သည်၊ ဖောက်သည်",
+      "examples_count": 3,
+      "sort_order": 450,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-08b32c637b740be242605784.mp3"
+    },
+    {
+      "source_row": 46,
+      "source_csv_line": 47,
+      "id": "ja-n4-f40c61dae4a31b5fac63c115",
+      "hash": "f40c61dae4a31b5fac63c115",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "払う",
+        "kana": "はらう"
+      },
+      "word_metadata": {
+        "kana": "はらう",
+        "romaji": "harau",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to pay",
+      "meaning_burmese": "ပေးချေသည်၊ ငွေရှင်းသည်",
+      "examples_count": 3,
+      "sort_order": 460,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-f40c61dae4a31b5fac63c115.mp3"
+    },
+    {
+      "source_row": 47,
+      "source_csv_line": 48,
+      "id": "ja-n4-91dd8c298f2b8bff50174699",
+      "hash": "91dd8c298f2b8bff50174699",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "品物",
+        "kana": "しなもの"
+      },
+      "word_metadata": {
+        "kana": "しなもの",
+        "romaji": "shinamono",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "goods; article; merchandise",
+      "meaning_burmese": "ကုန်ပစ္စည်း",
+      "examples_count": 3,
+      "sort_order": 470,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-91dd8c298f2b8bff50174699.mp3"
+    },
+    {
+      "source_row": 48,
+      "source_csv_line": 49,
+      "id": "ja-n4-c1ecd7bda83964be4e24d9f2",
+      "hash": "c1ecd7bda83964be4e24d9f2",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "運ぶ",
+        "kana": "はこぶ"
+      },
+      "word_metadata": {
+        "kana": "はこぶ",
+        "romaji": "hakobu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to carry; to transport",
+      "meaning_burmese": "သယ်ဆောင်သည်၊ ပို့ဆောင်သည်",
+      "examples_count": 3,
+      "sort_order": 480,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c1ecd7bda83964be4e24d9f2.mp3"
+    },
+    {
+      "source_row": 49,
+      "source_csv_line": 50,
+      "id": "ja-n4-ff8fb0893032398c641ca343",
+      "hash": "ff8fb0893032398c641ca343",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "場所",
+        "kana": "ばしょ"
+      },
+      "word_metadata": {
+        "kana": "ばしょ",
+        "romaji": "basho",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "place; location",
+      "meaning_burmese": "နေရာ",
+      "examples_count": 3,
+      "sort_order": 490,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ff8fb0893032398c641ca343.mp3"
+    },
+    {
+      "source_row": 50,
+      "source_csv_line": 51,
+      "id": "ja-n4-d69eb9b4205257bbb7574c85",
+      "hash": "d69eb9b4205257bbb7574c85",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "店員",
+        "kana": "てんいん"
+      },
+      "word_metadata": {
+        "kana": "てんいん",
+        "romaji": "ten'in",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "shop assistant; clerk",
+      "meaning_burmese": "အရောင်းဝန်ထမ်း",
+      "examples_count": 3,
+      "sort_order": 500,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-d69eb9b4205257bbb7574c85.mp3"
+    },
+    {
+      "source_row": 51,
+      "source_csv_line": 52,
+      "id": "ja-n4-0ba09ec572f53366ab40f09f",
+      "hash": "0ba09ec572f53366ab40f09f",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "お金持ち",
+        "kana": "おかねもち"
+      },
+      "word_metadata": {
+        "kana": "おかねもち",
+        "romaji": "okanemochi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "rich person; wealthy",
+      "meaning_burmese": "ချမ်းသာသူ၊ သူဌေး",
+      "examples_count": 3,
+      "sort_order": 510,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-0ba09ec572f53366ab40f09f.mp3"
+    },
+    {
+      "source_row": 52,
+      "source_csv_line": 53,
+      "id": "ja-n4-428934570f9a5d5b235668c8",
+      "hash": "428934570f9a5d5b235668c8",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "仕入れ",
+        "kana": "しいれ"
+      },
+      "word_metadata": {
+        "kana": "しいれ",
+        "romaji": "shiire",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "stocking; buying goods (for resale)",
+      "meaning_burmese": "(ပြန်ရောင်းရန်) ကုန်ဝယ်ခြင်း",
+      "examples_count": 3,
+      "sort_order": 520,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-428934570f9a5d5b235668c8.mp3"
+    },
+    {
+      "source_row": 53,
+      "source_csv_line": 54,
+      "id": "ja-n4-176e593922fd20001bbb44d0",
+      "hash": "176e593922fd20001bbb44d0",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "納品",
+        "kana": "のうひん"
+      },
+      "word_metadata": {
+        "kana": "のうひん",
+        "romaji": "nouhin",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "delivery of goods (to a customer) (納品する = to deliver)",
+      "meaning_burmese": "ကုန်ပစ္စည်းပေးပို့ခြင်း",
+      "examples_count": 3,
+      "sort_order": 530,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-176e593922fd20001bbb44d0.mp3"
+    },
+    {
+      "source_row": 54,
+      "source_csv_line": 55,
+      "id": "ja-n4-77cc11283f717106ec14b54d",
+      "hash": "77cc11283f717106ec14b54d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "手数料",
+        "kana": "てすうりょう"
+      },
+      "word_metadata": {
+        "kana": "てすうりょう",
+        "romaji": "tesuuryou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "fee; handling charge; commission",
+      "meaning_burmese": "ဝန်ဆောင်ခ",
+      "examples_count": 3,
+      "sort_order": 540,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-77cc11283f717106ec14b54d.mp3"
+    },
+    {
+      "source_row": 55,
+      "source_csv_line": 56,
+      "id": "ja-n4-05d62c36cdaee4b00377dea7",
+      "hash": "05d62c36cdaee4b00377dea7",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "返品",
+        "kana": "へんぴん"
+      },
+      "word_metadata": {
+        "kana": "へんぴん",
+        "romaji": "henpin",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "returning goods; returned goods (返品する = to return)",
+      "meaning_burmese": "ပစ္စည်းပြန်အပ်ခြင်း",
+      "examples_count": 3,
+      "sort_order": 550,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-05d62c36cdaee4b00377dea7.mp3"
+    },
+    {
+      "source_row": 56,
+      "source_csv_line": 57,
+      "id": "ja-n4-49e0cf88e65112284af2c1f1",
+      "hash": "49e0cf88e65112284af2c1f1",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "競争",
+        "kana": "きょうそう"
+      },
+      "word_metadata": {
+        "kana": "きょうそう",
+        "romaji": "kyousou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "competition; contest (競争する = to compete)",
+      "meaning_burmese": "ပြိုင်ဆိုင်မှု",
+      "examples_count": 3,
+      "sort_order": 560,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-49e0cf88e65112284af2c1f1.mp3"
+    },
+    {
+      "source_row": 57,
+      "source_csv_line": 58,
+      "id": "ja-n4-6ee1555e03636842df922466",
+      "hash": "6ee1555e03636842df922466",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "会社員",
+        "kana": "かいしゃいん"
+      },
+      "word_metadata": {
+        "kana": "かいしゃいん",
+        "romaji": "kaishain",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "company employee; office worker",
+      "meaning_burmese": "ကုမ္ပဏီဝန်ထမ်း",
+      "examples_count": 3,
+      "sort_order": 570,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-6ee1555e03636842df922466.mp3"
+    },
+    {
+      "source_row": 58,
+      "source_csv_line": 59,
+      "id": "ja-n4-24bdd6663be042cd0f3eaad2",
+      "hash": "24bdd6663be042cd0f3eaad2",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "社長",
+        "kana": "しゃちょう"
+      },
+      "word_metadata": {
+        "kana": "しゃちょう",
+        "romaji": "shachou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "company president; boss",
+      "meaning_burmese": "ကုမ္ပဏီဥက္ကဋ္ဌ၊ သူဌေး",
+      "examples_count": 3,
+      "sort_order": 580,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-24bdd6663be042cd0f3eaad2.mp3"
+    },
+    {
+      "source_row": 59,
+      "source_csv_line": 60,
+      "id": "ja-n4-69de70e6abb2de2995e0e3b2",
+      "hash": "69de70e6abb2de2995e0e3b2",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "工場",
+        "kana": "こうじょう"
+      },
+      "word_metadata": {
+        "kana": "こうじょう",
+        "romaji": "koujou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "factory; plant",
+      "meaning_burmese": "စက်ရုံ",
+      "examples_count": 3,
+      "sort_order": 590,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-69de70e6abb2de2995e0e3b2.mp3"
+    },
+    {
+      "source_row": 60,
+      "source_csv_line": 61,
+      "id": "ja-n4-9083249e8944d56013226109",
+      "hash": "9083249e8944d56013226109",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "生産",
+        "kana": "せいさん"
+      },
+      "word_metadata": {
+        "kana": "せいさん",
+        "romaji": "seisan",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "production; manufacture (生産する = to produce)",
+      "meaning_burmese": "ထုတ်လုပ်မှု",
+      "examples_count": 3,
+      "sort_order": 600,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9083249e8944d56013226109.mp3"
+    },
+    {
+      "source_row": 61,
+      "source_csv_line": 62,
+      "id": "ja-n4-8fa008f30eb9a07fa04fce1d",
+      "hash": "8fa008f30eb9a07fa04fce1d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "消費者",
+        "kana": "しょうひしゃ"
+      },
+      "word_metadata": {
+        "kana": "しょうひしゃ",
+        "romaji": "shouhisha",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "consumer",
+      "meaning_burmese": "စားသုံးသူ",
+      "examples_count": 3,
+      "sort_order": 610,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-8fa008f30eb9a07fa04fce1d.mp3"
+    },
+    {
+      "source_row": 62,
+      "source_csv_line": 63,
+      "id": "ja-n4-282b78b243e97676aef4107c",
+      "hash": "282b78b243e97676aef4107c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "業界",
+        "kana": "ぎょうかい"
+      },
+      "word_metadata": {
+        "kana": "ぎょうかい",
+        "romaji": "gyoukai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "industry; business world",
+      "meaning_burmese": "လုပ်ငန်းနယ်ပယ်",
+      "examples_count": 3,
+      "sort_order": 620,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-282b78b243e97676aef4107c.mp3"
+    },
+    {
+      "source_row": 63,
+      "source_csv_line": 64,
+      "id": "ja-n4-99fba0704f94a276302ea23f",
+      "hash": "99fba0704f94a276302ea23f",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "計画",
+        "kana": "けいかく"
+      },
+      "word_metadata": {
+        "kana": "けいかく",
+        "romaji": "keikaku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "plan; project (計画する = to plan)",
+      "meaning_burmese": "အစီအစဉ်",
+      "examples_count": 3,
+      "sort_order": 630,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-99fba0704f94a276302ea23f.mp3"
+    },
+    {
+      "source_row": 64,
+      "source_csv_line": 65,
+      "id": "ja-n4-e9a4241982840ea347eafc43",
+      "hash": "e9a4241982840ea347eafc43",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "技術",
+        "kana": "ぎじゅつ"
+      },
+      "word_metadata": {
+        "kana": "ぎじゅつ",
+        "romaji": "gijutsu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "technology; technique; skill",
+      "meaning_burmese": "နည်းပညာ၊ ကျွမ်းကျင်မှု",
+      "examples_count": 3,
+      "sort_order": 640,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-e9a4241982840ea347eafc43.mp3"
+    },
+    {
+      "source_row": 65,
+      "source_csv_line": 66,
+      "id": "ja-n4-eb89679070070c856e9ae046",
+      "hash": "eb89679070070c856e9ae046",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "輸出",
+        "kana": "ゆしゅつ"
+      },
+      "word_metadata": {
+        "kana": "ゆしゅつ",
+        "romaji": "yushutsu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "export (輸出する = to export)",
+      "meaning_burmese": "ပို့ကုန်၊ တင်ပို့ခြင်း",
+      "examples_count": 3,
+      "sort_order": 650,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-eb89679070070c856e9ae046.mp3"
+    },
+    {
+      "source_row": 66,
+      "source_csv_line": 67,
+      "id": "ja-n4-3b543c9ae9f02bd2108b0af4",
+      "hash": "3b543c9ae9f02bd2108b0af4",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "輸入",
+        "kana": "ゆにゅう"
+      },
+      "word_metadata": {
+        "kana": "ゆにゅう",
+        "romaji": "yunyuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "import (輸入する = to import)",
+      "meaning_burmese": "သွင်းကုန်၊ တင်သွင်းခြင်း",
+      "examples_count": 3,
+      "sort_order": 660,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-3b543c9ae9f02bd2108b0af4.mp3"
+    },
+    {
+      "source_row": 67,
+      "source_csv_line": 68,
+      "id": "ja-n4-5d5736f7f413b38811855cae",
+      "hash": "5d5736f7f413b38811855cae",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "金色",
+        "kana": "きんいろ"
+      },
+      "word_metadata": {
+        "kana": "きんいろ",
+        "romaji": "kin'iro",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "gold (color)",
+      "meaning_burmese": "ရွှေရောင်",
+      "examples_count": 3,
+      "sort_order": 670,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-5d5736f7f413b38811855cae.mp3"
+    },
+    {
+      "source_row": 68,
+      "source_csv_line": 69,
+      "id": "ja-n4-f4fcb4d2b094a28cbe8443bc",
+      "hash": "f4fcb4d2b094a28cbe8443bc",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "銀色",
+        "kana": "ぎんいろ"
+      },
+      "word_metadata": {
+        "kana": "ぎんいろ",
+        "romaji": "gin'iro",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "silver (color)",
+      "meaning_burmese": "ငွေရောင်",
+      "examples_count": 3,
+      "sort_order": 680,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-f4fcb4d2b094a28cbe8443bc.mp3"
+    },
+    {
+      "source_row": 69,
+      "source_csv_line": 70,
+      "id": "ja-n4-9e59e04643f07f96ab169543",
+      "hash": "9e59e04643f07f96ab169543",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "足す",
+        "kana": "たす"
+      },
+      "word_metadata": {
+        "kana": "たす",
+        "romaji": "tasu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to add (numbers); to add more",
+      "meaning_burmese": "ပေါင်းသည်၊ ထပ်ထည့်သည်",
+      "examples_count": 3,
+      "sort_order": 690,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9e59e04643f07f96ab169543.mp3"
+    },
+    {
+      "source_row": 70,
+      "source_csv_line": 71,
+      "id": "ja-n4-fd671f401692f084234f34ce",
+      "hash": "fd671f401692f084234f34ce",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "〜足",
+        "kana": "そく"
+      },
+      "word_metadata": {
+        "kana": "そく",
+        "romaji": "soku",
+        "part_of_speech": "counter"
+      },
+      "part_of_speech": "counter",
+      "meaning_english": "counter for pairs of shoes or socks (also ぞく)",
+      "meaning_burmese": "ဖိနပ်၊ ခြေအိတ်ရေတွက်ရာ (~ရံ)",
+      "examples_count": 3,
+      "sort_order": 700,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-fd671f401692f084234f34ce.mp3"
+    },
+    {
+      "source_row": 71,
+      "source_csv_line": 72,
+      "id": "ja-n4-6d6562685fc10c85dddefec5",
+      "hash": "6d6562685fc10c85dddefec5",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "割",
+        "kana": "わり"
+      },
+      "word_metadata": {
+        "kana": "わり",
+        "romaji": "wari",
+        "part_of_speech": "counter"
+      },
+      "part_of_speech": "counter",
+      "meaning_english": "ten percent; rate (e.g. 三割 = 30%)",
+      "meaning_burmese": "ဆယ်ရာခိုင်နှုန်း (ဥပမာ 三割 = ၃၀%)",
+      "examples_count": 3,
+      "sort_order": 710,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-6d6562685fc10c85dddefec5.mp3"
+    },
+    {
+      "source_row": 72,
+      "source_csv_line": 73,
+      "id": "ja-n4-04cae8ee423523cca38960d8",
+      "hash": "04cae8ee423523cca38960d8",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "増える",
+        "kana": "ふえる"
+      },
+      "word_metadata": {
+        "kana": "ふえる",
+        "romaji": "fueru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to increase; to grow in number",
+      "meaning_burmese": "တိုးသည်၊ များလာသည်",
+      "examples_count": 3,
+      "sort_order": 720,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-04cae8ee423523cca38960d8.mp3"
+    },
+    {
+      "source_row": 73,
+      "source_csv_line": 74,
+      "id": "ja-n4-5c5c09ab23ac0dd8f9ea9f7c",
+      "hash": "5c5c09ab23ac0dd8f9ea9f7c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "比べる",
+        "kana": "くらべる"
+      },
+      "word_metadata": {
+        "kana": "くらべる",
+        "romaji": "kuraberu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to compare",
+      "meaning_burmese": "နှိုင်းယှဉ်သည်",
+      "examples_count": 3,
+      "sort_order": 730,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-5c5c09ab23ac0dd8f9ea9f7c.mp3"
+    },
+    {
+      "source_row": 74,
+      "source_csv_line": 75,
+      "id": "ja-n4-6c475124e5e20b4f04a669dd",
+      "hash": "6c475124e5e20b4f04a669dd",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "重さ",
+        "kana": "おもさ"
+      },
+      "word_metadata": {
+        "kana": "おもさ",
+        "romaji": "omosa",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "weight",
+      "meaning_burmese": "အလေးချိန်",
+      "examples_count": 3,
+      "sort_order": 740,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-6c475124e5e20b4f04a669dd.mp3"
+    },
+    {
+      "source_row": 75,
+      "source_csv_line": 76,
+      "id": "ja-n4-b8e9ecc59bf8e01c15f891a1",
+      "hash": "b8e9ecc59bf8e01c15f891a1",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "長さ",
+        "kana": "ながさ"
+      },
+      "word_metadata": {
+        "kana": "ながさ",
+        "romaji": "nagasa",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "length",
+      "meaning_burmese": "အလျား၊ အရှည်",
+      "examples_count": 3,
+      "sort_order": 750,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-b8e9ecc59bf8e01c15f891a1.mp3"
+    },
+    {
+      "source_row": 76,
+      "source_csv_line": 77,
+      "id": "ja-n4-203f4a9d55957c22d91da2da",
+      "hash": "203f4a9d55957c22d91da2da",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "太さ",
+        "kana": "ふとさ"
+      },
+      "word_metadata": {
+        "kana": "ふとさ",
+        "romaji": "futosa",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "thickness; width (of something long)",
+      "meaning_burmese": "အထူ၊ အတုတ်",
+      "examples_count": 3,
+      "sort_order": 760,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-203f4a9d55957c22d91da2da.mp3"
+    },
+    {
+      "source_row": 77,
+      "source_csv_line": 78,
+      "id": "ja-n4-9bb0da4b51fd4d498f699b3a",
+      "hash": "9bb0da4b51fd4d498f699b3a",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "深さ",
+        "kana": "ふかさ"
+      },
+      "word_metadata": {
+        "kana": "ふかさ",
+        "romaji": "fukasa",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "depth",
+      "meaning_burmese": "အနက်",
+      "examples_count": 3,
+      "sort_order": 770,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9bb0da4b51fd4d498f699b3a.mp3"
+    },
+    {
+      "source_row": 78,
+      "source_csv_line": 79,
+      "id": "ja-n4-14e2c9e8c89f76c85fb755c0",
+      "hash": "14e2c9e8c89f76c85fb755c0",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "倍",
+        "kana": "ばい"
+      },
+      "word_metadata": {
+        "kana": "ばい",
+        "romaji": "bai",
+        "part_of_speech": "counter"
+      },
+      "part_of_speech": "counter",
+      "meaning_english": "times; double (e.g. 二倍 = twice as much)",
+      "meaning_burmese": "ဆ (ဥပမာ 二倍 = နှစ်ဆ)",
+      "examples_count": 3,
+      "sort_order": 780,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-14e2c9e8c89f76c85fb755c0.mp3"
+    },
+    {
+      "source_row": 79,
+      "source_csv_line": 80,
+      "id": "ja-n4-d654f0f82a6526388f7812ab",
+      "hash": "d654f0f82a6526388f7812ab",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "億",
+        "kana": "おく"
+      },
+      "word_metadata": {
+        "kana": "おく",
+        "romaji": "oku",
+        "part_of_speech": "counter"
+      },
+      "part_of_speech": "counter",
+      "meaning_english": "hundred million",
+      "meaning_burmese": "သန်းတစ်ရာ (ကုဋေ)",
+      "examples_count": 3,
+      "sort_order": 790,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-d654f0f82a6526388f7812ab.mp3"
+    },
+    {
+      "source_row": 80,
+      "source_csv_line": 81,
+      "id": "ja-n4-45b0daef6b3d72bc9c611df6",
+      "hash": "45b0daef6b3d72bc9c611df6",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "始める",
+        "kana": "はじめる"
+      },
+      "word_metadata": {
+        "kana": "はじめる",
+        "romaji": "hajimeru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to start; to begin (something)",
+      "meaning_burmese": "စတင်သည်",
+      "examples_count": 3,
+      "sort_order": 800,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-45b0daef6b3d72bc9c611df6.mp3"
+    },
+    {
+      "source_row": 81,
+      "source_csv_line": 82,
+      "id": "ja-n4-c9e13247c949bca78cda4a1f",
+      "hash": "c9e13247c949bca78cda4a1f",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "口座",
+        "kana": "こうざ"
+      },
+      "word_metadata": {
+        "kana": "こうざ",
+        "romaji": "kouza",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "(bank) account",
+      "meaning_burmese": "(ဘဏ်) စာရင်း၊ ငွေစာရင်း",
+      "examples_count": 3,
+      "sort_order": 810,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c9e13247c949bca78cda4a1f.mp3"
+    },
+    {
+      "source_row": 82,
+      "source_csv_line": 83,
+      "id": "ja-n4-88f165a452a1724fd14942f9",
+      "hash": "88f165a452a1724fd14942f9",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "開設",
+        "kana": "かいせつ"
+      },
+      "word_metadata": {
+        "kana": "かいせつ",
+        "romaji": "kaisetsu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "opening; establishing (an account, office) (開設する = to open)",
+      "meaning_burmese": "(စာရင်း၊ ရုံး) ဖွင့်လှစ်ခြင်း",
+      "examples_count": 3,
+      "sort_order": 820,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-88f165a452a1724fd14942f9.mp3"
+    },
+    {
+      "source_row": 83,
+      "source_csv_line": 84,
+      "id": "ja-n4-092e9cc83ca4393179733a05",
+      "hash": "092e9cc83ca4393179733a05",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "振込",
+        "kana": "ふりこみ"
+      },
+      "word_metadata": {
+        "kana": "ふりこみ",
+        "romaji": "furikomi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "bank transfer; payment into an account",
+      "meaning_burmese": "ငွေလွှဲခြင်း",
+      "examples_count": 3,
+      "sort_order": 830,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-092e9cc83ca4393179733a05.mp3"
+    },
+    {
+      "source_row": 84,
+      "source_csv_line": 85,
+      "id": "ja-n4-54a01302e6d247d9deda8767",
+      "hash": "54a01302e6d247d9deda8767",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "引き出し",
+        "kana": "ひきだし"
+      },
+      "word_metadata": {
+        "kana": "ひきだし",
+        "romaji": "hikidashi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "withdrawal (of money); drawer",
+      "meaning_burmese": "ငွေထုတ်ခြင်း၊ အံဆွဲ",
+      "examples_count": 3,
+      "sort_order": 840,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-54a01302e6d247d9deda8767.mp3"
+    },
+    {
+      "source_row": 85,
+      "source_csv_line": 86,
+      "id": "ja-n4-19f7a16aa8216a30a9b724ad",
+      "hash": "19f7a16aa8216a30a9b724ad",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "証券",
+        "kana": "しょうけん"
+      },
+      "word_metadata": {
+        "kana": "しょうけん",
+        "romaji": "shouken",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "securities; bonds; certificate",
+      "meaning_burmese": "စတော့ရှယ်ယာစာချုပ်၊ အာမခံလက်မှတ်",
+      "examples_count": 3,
+      "sort_order": 850,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-19f7a16aa8216a30a9b724ad.mp3"
+    },
+    {
+      "source_row": 86,
+      "source_csv_line": 87,
+      "id": "ja-n4-2a89c9739ae9503df64fafa5",
+      "hash": "2a89c9739ae9503df64fafa5",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "経済",
+        "kana": "けいざい"
+      },
+      "word_metadata": {
+        "kana": "けいざい",
+        "romaji": "keizai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "economy; economics",
+      "meaning_burmese": "စီးပွားရေး",
+      "examples_count": 3,
+      "sort_order": 860,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2a89c9739ae9503df64fafa5.mp3"
+    },
+    {
+      "source_row": 87,
+      "source_csv_line": 88,
+      "id": "ja-n4-307069d9a916ce4a7acecff3",
+      "hash": "307069d9a916ce4a7acecff3",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "貿易",
+        "kana": "ぼうえき"
+      },
+      "word_metadata": {
+        "kana": "ぼうえき",
+        "romaji": "boueki",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "(international) trade",
+      "meaning_burmese": "ကုန်သွယ်ရေး",
+      "examples_count": 3,
+      "sort_order": 870,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-307069d9a916ce4a7acecff3.mp3"
+    },
+    {
+      "source_row": 88,
+      "source_csv_line": 89,
+      "id": "ja-n4-c5d17f59fc79c9b88107b776",
+      "hash": "c5d17f59fc79c9b88107b776",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "米",
+        "kana": "こめ"
+      },
+      "word_metadata": {
+        "kana": "こめ",
+        "romaji": "kome",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "(uncooked) rice",
+      "meaning_burmese": "ဆန်",
+      "examples_count": 3,
+      "sort_order": 880,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c5d17f59fc79c9b88107b776.mp3"
+    },
+    {
+      "source_row": 89,
+      "source_csv_line": 90,
+      "id": "ja-n4-2bfd3845f7c2f22bd684882d",
+      "hash": "2bfd3845f7c2f22bd684882d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "代わり",
+        "kana": "かわり"
+      },
+      "word_metadata": {
+        "kana": "かわり",
+        "romaji": "kawari",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "substitute; instead; in place of",
+      "meaning_burmese": "အစား",
+      "examples_count": 3,
+      "sort_order": 890,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2bfd3845f7c2f22bd684882d.mp3"
+    },
+    {
+      "source_row": 90,
+      "source_csv_line": 91,
+      "id": "ja-n4-7e42945c3149f44cc03927f8",
+      "hash": "7e42945c3149f44cc03927f8",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "豆腐",
+        "kana": "とうふ"
+      },
+      "word_metadata": {
+        "kana": "とうふ",
+        "romaji": "toufu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "tofu",
+      "meaning_burmese": "တို့ဟူး (ပဲပြား)",
+      "examples_count": 3,
+      "sort_order": 900,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-7e42945c3149f44cc03927f8.mp3"
+    },
+    {
+      "source_row": 91,
+      "source_csv_line": 92,
+      "id": "ja-n4-63e837b35ab55bbc363699ae",
+      "hash": "63e837b35ab55bbc363699ae",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "焼く",
+        "kana": "やく"
+      },
+      "word_metadata": {
+        "kana": "やく",
+        "romaji": "yaku",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to grill; to bake; to roast; to burn",
+      "meaning_burmese": "ကင်သည်၊ ဖုတ်သည်",
+      "examples_count": 3,
+      "sort_order": 910,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-63e837b35ab55bbc363699ae.mp3"
+    },
+    {
+      "source_row": 92,
+      "source_csv_line": 93,
+      "id": "ja-n4-1fa4e0235de352adf9fe6438",
+      "hash": "1fa4e0235de352adf9fe6438",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "味",
+        "kana": "あじ"
+      },
+      "word_metadata": {
+        "kana": "あじ",
+        "romaji": "aji",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "taste; flavor",
+      "meaning_burmese": "အရသာ",
+      "examples_count": 3,
+      "sort_order": 920,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-1fa4e0235de352adf9fe6438.mp3"
+    },
+    {
+      "source_row": 93,
+      "source_csv_line": 94,
+      "id": "ja-n4-bce47ff4185de0cefd294e5f",
+      "hash": "bce47ff4185de0cefd294e5f",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "外食",
+        "kana": "がいしょく"
+      },
+      "word_metadata": {
+        "kana": "がいしょく",
+        "romaji": "gaishoku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "eating out (外食する = to eat out)",
+      "meaning_burmese": "အပြင်မှာ စားသောက်ခြင်း",
+      "examples_count": 3,
+      "sort_order": 930,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-bce47ff4185de0cefd294e5f.mp3"
+    },
+    {
+      "source_row": 94,
+      "source_csv_line": 95,
+      "id": "ja-n4-2632a6c8fc423422a78ab5ad",
+      "hash": "2632a6c8fc423422a78ab5ad",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "ご飯粒",
+        "kana": "ごはんつぶ"
+      },
+      "word_metadata": {
+        "kana": "ごはんつぶ",
+        "romaji": "gohantsubu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "grain of cooked rice",
+      "meaning_burmese": "ထမင်းလုံး",
+      "examples_count": 3,
+      "sort_order": 940,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2632a6c8fc423422a78ab5ad.mp3"
+    },
+    {
+      "source_row": 95,
+      "source_csv_line": 96,
+      "id": "ja-n4-76000871b3beb8bb3df522a4",
+      "hash": "76000871b3beb8bb3df522a4",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "漬物",
+        "kana": "つけもの"
+      },
+      "word_metadata": {
+        "kana": "つけもの",
+        "romaji": "tsukemono",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "pickles (Japanese pickled vegetables)",
+      "meaning_burmese": "ချဉ်ဖတ် (ဂျပန်ဟင်းရွက်ချဉ်)",
+      "examples_count": 3,
+      "sort_order": 950,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-76000871b3beb8bb3df522a4.mp3"
+    },
+    {
+      "source_row": 96,
+      "source_csv_line": 97,
+      "id": "ja-n4-30daa7c074e392780ba13214",
+      "hash": "30daa7c074e392780ba13214",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "味噌",
+        "kana": "みそ"
+      },
+      "word_metadata": {
+        "kana": "みそ",
+        "romaji": "miso",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "miso (fermented soybean paste)",
+      "meaning_burmese": "မိုဆို (ပဲငံပြာခဲ)",
+      "examples_count": 3,
+      "sort_order": 960,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-30daa7c074e392780ba13214.mp3"
+    },
+    {
+      "source_row": 97,
+      "source_csv_line": 98,
+      "id": "ja-n4-aa16abd9754c95ddb55ec35e",
+      "hash": "aa16abd9754c95ddb55ec35e",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "湯",
+        "kana": "ゆ"
+      },
+      "word_metadata": {
+        "kana": "ゆ",
+        "romaji": "yu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "hot water (often お湯)",
+      "meaning_burmese": "ရေနွေး",
+      "examples_count": 3,
+      "sort_order": 970,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-aa16abd9754c95ddb55ec35e.mp3"
+    },
+    {
+      "source_row": 98,
+      "source_csv_line": 99,
+      "id": "ja-n4-d6c818572f954fbb49b9e1d8",
+      "hash": "d6c818572f954fbb49b9e1d8",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "沸かす",
+        "kana": "わかす"
+      },
+      "word_metadata": {
+        "kana": "わかす",
+        "romaji": "wakasu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to boil (water); to heat (a bath)",
+      "meaning_burmese": "(ရေ) ဆူအောင်ကျိုသည်",
+      "examples_count": 3,
+      "sort_order": 980,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-d6c818572f954fbb49b9e1d8.mp3"
+    },
+    {
+      "source_row": 99,
+      "source_csv_line": 100,
+      "id": "ja-n4-9bfdfd74d9860459e1de770b",
+      "hash": "9bfdfd74d9860459e1de770b",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "予約",
+        "kana": "よやく"
+      },
+      "word_metadata": {
+        "kana": "よやく",
+        "romaji": "yoyaku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "reservation; booking (予約する = to reserve)",
+      "meaning_burmese": "ကြိုတင်မှာယူခြင်း၊ ဘွတ်ကင်",
+      "examples_count": 3,
+      "sort_order": 990,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9bfdfd74d9860459e1de770b.mp3"
+    },
+    {
+      "source_row": 100,
+      "source_csv_line": 101,
+      "id": "ja-n4-c6a4ea72a3a54efb18e444e3",
+      "hash": "c6a4ea72a3a54efb18e444e3",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "はじめまして",
+        "kana": "はじめまして"
+      },
+      "word_metadata": {
+        "kana": "はじめまして",
+        "romaji": "hajimemashite",
+        "part_of_speech": "phrase"
+      },
+      "part_of_speech": "phrase",
+      "meaning_english": "nice to meet you (said at a first meeting)",
+      "meaning_burmese": "တွေ့ရတာ ဝမ်းသာပါတယ်",
+      "examples_count": 3,
+      "sort_order": 1000,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c6a4ea72a3a54efb18e444e3.mp3"
+    },
+    {
+      "source_row": 101,
+      "source_csv_line": 102,
+      "id": "ja-n4-dd2fcfa18c2e8ae5d3607aec",
+      "hash": "dd2fcfa18c2e8ae5d3607aec",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "経験",
+        "kana": "けいけん"
+      },
+      "word_metadata": {
+        "kana": "けいけん",
+        "romaji": "keiken",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "experience (経験する = to experience)",
+      "meaning_burmese": "အတွေ့အကြုံ",
+      "examples_count": 3,
+      "sort_order": 1010,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-dd2fcfa18c2e8ae5d3607aec.mp3"
+    },
+    {
+      "source_row": 102,
+      "source_csv_line": 103,
+      "id": "ja-n4-9c9bd39d4bcf2fb09090067d",
+      "hash": "9c9bd39d4bcf2fb09090067d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "安全",
+        "kana": "あんぜん"
+      },
+      "word_metadata": {
+        "kana": "あんぜん",
+        "romaji": "anzen",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "safety; safe (also na-adjective)",
+      "meaning_burmese": "ဘေးကင်းခြင်း၊ လုံခြုံသော",
+      "examples_count": 3,
+      "sort_order": 1020,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9c9bd39d4bcf2fb09090067d.mp3"
+    },
+    {
+      "source_row": 103,
+      "source_csv_line": 104,
+      "id": "ja-n4-6d1895a0ad71fc4bbe16c49f",
+      "hash": "6d1895a0ad71fc4bbe16c49f",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "準備",
+        "kana": "じゅんび"
+      },
+      "word_metadata": {
+        "kana": "じゅんび",
+        "romaji": "junbi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "preparation (準備する = to prepare)",
+      "meaning_burmese": "ပြင်ဆင်ခြင်း",
+      "examples_count": 3,
+      "sort_order": 1030,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-6d1895a0ad71fc4bbe16c49f.mp3"
+    },
+    {
+      "source_row": 104,
+      "source_csv_line": 105,
+      "id": "ja-n4-bae0515a7ae1aeaabf65c036",
+      "hash": "bae0515a7ae1aeaabf65c036",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "注意",
+        "kana": "ちゅうい"
+      },
+      "word_metadata": {
+        "kana": "ちゅうい",
+        "romaji": "chuui",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "attention; caution; warning (注意する = to be careful; to warn)",
+      "meaning_burmese": "သတိပြုခြင်း၊ သတိပေးခြင်း",
+      "examples_count": 3,
+      "sort_order": 1040,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-bae0515a7ae1aeaabf65c036.mp3"
+    },
+    {
+      "source_row": 105,
+      "source_csv_line": 106,
+      "id": "ja-n4-750d69bc2b343e3981237957",
+      "hash": "750d69bc2b343e3981237957",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "理由",
+        "kana": "りゆう"
+      },
+      "word_metadata": {
+        "kana": "りゆう",
+        "romaji": "riyuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "reason",
+      "meaning_burmese": "အကြောင်းရင်း",
+      "examples_count": 3,
+      "sort_order": 1050,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-750d69bc2b343e3981237957.mp3"
+    },
+    {
+      "source_row": 106,
+      "source_csv_line": 107,
+      "id": "ja-n4-54d2747b0cfd480e48e401d0",
+      "hash": "54d2747b0cfd480e48e401d0",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "失敗",
+        "kana": "しっぱい"
+      },
+      "word_metadata": {
+        "kana": "しっぱい",
+        "romaji": "shippai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "failure; mistake (失敗する = to fail)",
+      "meaning_burmese": "ကျရှုံးခြင်း၊ အမှား",
+      "examples_count": 3,
+      "sort_order": 1060,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-54d2747b0cfd480e48e401d0.mp3"
+    },
+    {
+      "source_row": 107,
+      "source_csv_line": 108,
+      "id": "ja-n4-341d61775bf862028d56be12",
+      "hash": "341d61775bf862028d56be12",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "教育",
+        "kana": "きょういく"
+      },
+      "word_metadata": {
+        "kana": "きょういく",
+        "romaji": "kyouiku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "education (教育する = to educate)",
+      "meaning_burmese": "ပညာရေး",
+      "examples_count": 3,
+      "sort_order": 1070,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-341d61775bf862028d56be12.mp3"
+    },
+    {
+      "source_row": 108,
+      "source_csv_line": 109,
+      "id": "ja-n4-e37bbf5ad8e1475af55ccdf7",
+      "hash": "e37bbf5ad8e1475af55ccdf7",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "社会",
+        "kana": "しゃかい"
+      },
+      "word_metadata": {
+        "kana": "しゃかい",
+        "romaji": "shakai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "society; the world; social studies",
+      "meaning_burmese": "လူ့အဖွဲ့အစည်း",
+      "examples_count": 3,
+      "sort_order": 1080,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-e37bbf5ad8e1475af55ccdf7.mp3"
+    },
+    {
+      "source_row": 109,
+      "source_csv_line": 110,
+      "id": "ja-n4-ebf697da28099680b7fbb19e",
+      "hash": "ebf697da28099680b7fbb19e",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "意見",
+        "kana": "いけん"
+      },
+      "word_metadata": {
+        "kana": "いけん",
+        "romaji": "iken",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "opinion; view",
+      "meaning_burmese": "အမြင်၊ ထင်မြင်ချက်",
+      "examples_count": 3,
+      "sort_order": 1090,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ebf697da28099680b7fbb19e.mp3"
+    },
+    {
+      "source_row": 110,
+      "source_csv_line": 111,
+      "id": "ja-n4-67bf7f6bcf3cf6aa972d16b9",
+      "hash": "67bf7f6bcf3cf6aa972d16b9",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "返事",
+        "kana": "へんじ"
+      },
+      "word_metadata": {
+        "kana": "へんじ",
+        "romaji": "henji",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "reply; answer; response (返事する = to reply)",
+      "meaning_burmese": "အကြောင်းပြန်ခြင်း၊ အဖြေ",
+      "examples_count": 3,
+      "sort_order": 1100,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-67bf7f6bcf3cf6aa972d16b9.mp3"
+    },
+    {
+      "source_row": 111,
+      "source_csv_line": 112,
+      "id": "ja-n4-2ca8b65d64b9923eec1300a3",
+      "hash": "2ca8b65d64b9923eec1300a3",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "続ける",
+        "kana": "つづける"
+      },
+      "word_metadata": {
+        "kana": "つづける",
+        "romaji": "tsuzukeru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to continue; to keep (doing)",
+      "meaning_burmese": "ဆက်လုပ်သည်",
+      "examples_count": 3,
+      "sort_order": 1110,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2ca8b65d64b9923eec1300a3.mp3"
+    },
+    {
+      "source_row": 112,
+      "source_csv_line": 113,
+      "id": "ja-n4-0c9eaf57f1dd5d70d915fbd6",
+      "hash": "0c9eaf57f1dd5d70d915fbd6",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "決める",
+        "kana": "きめる"
+      },
+      "word_metadata": {
+        "kana": "きめる",
+        "romaji": "kimeru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to decide; to choose",
+      "meaning_burmese": "ဆုံးဖြတ်သည်",
+      "examples_count": 3,
+      "sort_order": 1120,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-0c9eaf57f1dd5d70d915fbd6.mp3"
+    },
+    {
+      "source_row": 113,
+      "source_csv_line": 114,
+      "id": "ja-n4-8c9b86b71518f99b923ec742",
+      "hash": "8c9b86b71518f99b923ec742",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "関係",
+        "kana": "かんけい"
+      },
+      "word_metadata": {
+        "kana": "かんけい",
+        "romaji": "kankei",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "relationship; connection; relation",
+      "meaning_burmese": "ဆက်နွယ်မှု၊ ဆက်ဆံရေး",
+      "examples_count": 3,
+      "sort_order": 1130,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-8c9b86b71518f99b923ec742.mp3"
+    },
+    {
+      "source_row": 114,
+      "source_csv_line": 115,
+      "id": "ja-n4-53c056dfba66b4f1a57a74d4",
+      "hash": "53c056dfba66b4f1a57a74d4",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "政治",
+        "kana": "せいじ"
+      },
+      "word_metadata": {
+        "kana": "せいじ",
+        "romaji": "seiji",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "politics; government",
+      "meaning_burmese": "နိုင်ငံရေး",
+      "examples_count": 3,
+      "sort_order": 1140,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-53c056dfba66b4f1a57a74d4.mp3"
+    },
+    {
+      "source_row": 115,
+      "source_csv_line": 116,
+      "id": "ja-n4-4ae5f06d23832839c54ab295",
+      "hash": "4ae5f06d23832839c54ab295",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "歴史",
+        "kana": "れきし"
+      },
+      "word_metadata": {
+        "kana": "れきし",
+        "romaji": "rekishi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "history",
+      "meaning_burmese": "သမိုင်း",
+      "examples_count": 3,
+      "sort_order": 1150,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-4ae5f06d23832839c54ab295.mp3"
+    },
+    {
+      "source_row": 116,
+      "source_csv_line": 117,
+      "id": "ja-n4-2447fa6bd2b9568690e3a40f",
+      "hash": "2447fa6bd2b9568690e3a40f",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "文化",
+        "kana": "ぶんか"
+      },
+      "word_metadata": {
+        "kana": "ぶんか",
+        "romaji": "bunka",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "culture",
+      "meaning_burmese": "ယဉ်ကျေးမှု",
+      "examples_count": 3,
+      "sort_order": 1160,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2447fa6bd2b9568690e3a40f.mp3"
+    },
+    {
+      "source_row": 117,
+      "source_csv_line": 118,
+      "id": "ja-n4-4d30c66dc16d39fa6b87f97f",
+      "hash": "4d30c66dc16d39fa6b87f97f",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "複雑",
+        "kana": "ふくざつ"
+      },
+      "word_metadata": {
+        "kana": "ふくざつ",
+        "romaji": "fukuzatsu",
+        "part_of_speech": "na-adjective"
+      },
+      "part_of_speech": "na-adjective",
+      "meaning_english": "complicated; complex",
+      "meaning_burmese": "ရှုပ်ထွေးသော",
+      "examples_count": 3,
+      "sort_order": 1170,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-4d30c66dc16d39fa6b87f97f.mp3"
+    },
+    {
+      "source_row": 118,
+      "source_csv_line": 119,
+      "id": "ja-n4-49cd79a904b74b66515e468e",
+      "hash": "49cd79a904b74b66515e468e",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "科学",
+        "kana": "かがく"
+      },
+      "word_metadata": {
+        "kana": "かがく",
+        "romaji": "kagaku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "science",
+      "meaning_burmese": "သိပ္ပံ",
+      "examples_count": 3,
+      "sort_order": 1180,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-49cd79a904b74b66515e468e.mp3"
+    },
+    {
+      "source_row": 119,
+      "source_csv_line": 120,
+      "id": "ja-n4-919d6f9940f90abe71fdcbcc",
+      "hash": "919d6f9940f90abe71fdcbcc",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "壁",
+        "kana": "かべ"
+      },
+      "word_metadata": {
+        "kana": "かべ",
+        "romaji": "kabe",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "wall",
+      "meaning_burmese": "နံရံ",
+      "examples_count": 3,
+      "sort_order": 1190,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-919d6f9940f90abe71fdcbcc.mp3"
+    },
+    {
+      "source_row": 120,
+      "source_csv_line": 121,
+      "id": "ja-n4-a891fbda02d6e744a19337c1",
+      "hash": "a891fbda02d6e744a19337c1",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "下りる",
+        "kana": "おりる"
+      },
+      "word_metadata": {
+        "kana": "おりる",
+        "romaji": "oriru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to go down; to come down (stairs, a mountain)",
+      "meaning_burmese": "(လှေကား၊ တောင်) ဆင်းသည်",
+      "examples_count": 3,
+      "sort_order": 1200,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-a891fbda02d6e744a19337c1.mp3"
+    },
+    {
+      "source_row": 121,
+      "source_csv_line": 122,
+      "id": "ja-n4-ccae660201612a753d15eba0",
+      "hash": "ccae660201612a753d15eba0",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "火",
+        "kana": "ひ"
+      },
+      "word_metadata": {
+        "kana": "ひ",
+        "romaji": "hi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "fire; flame",
+      "meaning_burmese": "မီး",
+      "examples_count": 3,
+      "sort_order": 1210,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ccae660201612a753d15eba0.mp3"
+    },
+    {
+      "source_row": 122,
+      "source_csv_line": 123,
+      "id": "ja-n4-fab2271d940d7f74a19a9b3e",
+      "hash": "fab2271d940d7f74a19a9b3e",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "片付ける",
+        "kana": "かたづける"
+      },
+      "word_metadata": {
+        "kana": "かたづける",
+        "romaji": "katazukeru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to tidy up; to put away",
+      "meaning_burmese": "သိမ်းဆည်းသည်၊ ရှင်းလင်းသည်",
+      "examples_count": 3,
+      "sort_order": 1220,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-fab2271d940d7f74a19a9b3e.mp3"
+    },
+    {
+      "source_row": 123,
+      "source_csv_line": 124,
+      "id": "ja-n4-c63ab310fd1303d2be90f275",
+      "hash": "c63ab310fd1303d2be90f275",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "引っ越す",
+        "kana": "ひっこす"
+      },
+      "word_metadata": {
+        "kana": "ひっこす",
+        "romaji": "hikkosu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to move (house)",
+      "meaning_burmese": "အိမ်ပြောင်းသည်",
+      "examples_count": 3,
+      "sort_order": 1230,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c63ab310fd1303d2be90f275.mp3"
+    },
+    {
+      "source_row": 124,
+      "source_csv_line": 125,
+      "id": "ja-n4-46d07a6297bffad4d29be4a4",
+      "hash": "46d07a6297bffad4d29be4a4",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "畳",
+        "kana": "たたみ"
+      },
+      "word_metadata": {
+        "kana": "たたみ",
+        "romaji": "tatami",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "tatami mat (counter for room size)",
+      "meaning_burmese": "တာတာမိ ဖျာ (ဂျပန်ကောက်ရိုးဖျာ)",
+      "examples_count": 3,
+      "sort_order": 1240,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-46d07a6297bffad4d29be4a4.mp3"
+    },
+    {
+      "source_row": 125,
+      "source_csv_line": 126,
+      "id": "ja-n4-e8f1aabd21e289c1c18598bf",
+      "hash": "e8f1aabd21e289c1c18598bf",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "押入れ",
+        "kana": "おしいれ"
+      },
+      "word_metadata": {
+        "kana": "おしいれ",
+        "romaji": "oshiire",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "closet (Japanese-style, for futons and storage)",
+      "meaning_burmese": "ဗီရို (ဂျပန်စတိုင် အိပ်ရာသိမ်းရာ)",
+      "examples_count": 3,
+      "sort_order": 1250,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-e8f1aabd21e289c1c18598bf.mp3"
+    },
+    {
+      "source_row": 126,
+      "source_csv_line": 127,
+      "id": "ja-n4-477060daef3c8b415aa10408",
+      "hash": "477060daef3c8b415aa10408",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "床",
+        "kana": "ゆか"
+      },
+      "word_metadata": {
+        "kana": "ゆか",
+        "romaji": "yuka",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "floor",
+      "meaning_burmese": "ကြမ်းပြင်",
+      "examples_count": 3,
+      "sort_order": 1260,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-477060daef3c8b415aa10408.mp3"
+    },
+    {
+      "source_row": 127,
+      "source_csv_line": 128,
+      "id": "ja-n4-c0e5067b2c448806c5edabf5",
+      "hash": "c0e5067b2c448806c5edabf5",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "洗濯機",
+        "kana": "せんたくき"
+      },
+      "word_metadata": {
+        "kana": "せんたくき",
+        "romaji": "sentakuki",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "washing machine",
+      "meaning_burmese": "အဝတ်လျှော်စက်",
+      "examples_count": 3,
+      "sort_order": 1270,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c0e5067b2c448806c5edabf5.mp3"
+    },
+    {
+      "source_row": 128,
+      "source_csv_line": 129,
+      "id": "ja-n4-29160b9616aa770aaf851914",
+      "hash": "29160b9616aa770aaf851914",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "洗面所",
+        "kana": "せんめんじょ"
+      },
+      "word_metadata": {
+        "kana": "せんめんじょ",
+        "romaji": "senmenjo",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "washroom; area with the wash basin",
+      "meaning_burmese": "မျက်နှာသစ်ခန်း",
+      "examples_count": 3,
+      "sort_order": 1280,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-29160b9616aa770aaf851914.mp3"
+    },
+    {
+      "source_row": 129,
+      "source_csv_line": 130,
+      "id": "ja-n4-666f32e1b9a9180c57d34e99",
+      "hash": "666f32e1b9a9180c57d34e99",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "電灯",
+        "kana": "でんとう"
+      },
+      "word_metadata": {
+        "kana": "でんとう",
+        "romaji": "dentou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "electric light; lamp",
+      "meaning_burmese": "လျှပ်စစ်မီး၊ မီးချောင်း",
+      "examples_count": 3,
+      "sort_order": 1290,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-666f32e1b9a9180c57d34e99.mp3"
+    },
+    {
+      "source_row": 130,
+      "source_csv_line": 131,
+      "id": "ja-n4-e0916af463b71fd769eb9652",
+      "hash": "e0916af463b71fd769eb9652",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "建てる",
+        "kana": "たてる"
+      },
+      "word_metadata": {
+        "kana": "たてる",
+        "romaji": "tateru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to build; to construct",
+      "meaning_burmese": "ဆောက်သည်",
+      "examples_count": 3,
+      "sort_order": 1300,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-e0916af463b71fd769eb9652.mp3"
+    },
+    {
+      "source_row": 131,
+      "source_csv_line": 132,
+      "id": "ja-n4-f0b7be71e179d03439f7e49b",
+      "hash": "f0b7be71e179d03439f7e49b",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "賃貸",
+        "kana": "ちんたい"
+      },
+      "word_metadata": {
+        "kana": "ちんたい",
+        "romaji": "chintai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "renting; rental (property)",
+      "meaning_burmese": "အိမ်ငှားခြင်း၊ ငှားရမ်းခြင်း",
+      "examples_count": 3,
+      "sort_order": 1310,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-f0b7be71e179d03439f7e49b.mp3"
+    },
+    {
+      "source_row": 132,
+      "source_csv_line": 133,
+      "id": "ja-n4-66e43e8665b56653564c2832",
+      "hash": "66e43e8665b56653564c2832",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "敷金",
+        "kana": "しききん"
+      },
+      "word_metadata": {
+        "kana": "しききん",
+        "romaji": "shikikin",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "security deposit (for renting)",
+      "meaning_burmese": "အာမခံစရံငွေ (အိမ်ငှားရာတွင်)",
+      "examples_count": 3,
+      "sort_order": 1320,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-66e43e8665b56653564c2832.mp3"
+    },
+    {
+      "source_row": 133,
+      "source_csv_line": 134,
+      "id": "ja-n4-2d5b627f6ad7a47b460a5e51",
+      "hash": "2d5b627f6ad7a47b460a5e51",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "礼金",
+        "kana": "れいきん"
+      },
+      "word_metadata": {
+        "kana": "れいきん",
+        "romaji": "reikin",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "key money (non-refundable fee paid to a landlord)",
+      "meaning_burmese": "ကျေးဇူးတင်ငွေ (အိမ်ရှင်ကို ပေးရသော ပြန်မရငွေ)",
+      "examples_count": 3,
+      "sort_order": 1330,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2d5b627f6ad7a47b460a5e51.mp3"
+    },
+    {
+      "source_row": 134,
+      "source_csv_line": 135,
+      "id": "ja-n4-cf2bfa369ee063fcf4243444",
+      "hash": "cf2bfa369ee063fcf4243444",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "間取り",
+        "kana": "まどり"
+      },
+      "word_metadata": {
+        "kana": "まどり",
+        "romaji": "madori",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "floor plan; room layout",
+      "meaning_burmese": "အခန်းဖွဲ့စည်းပုံ",
+      "examples_count": 3,
+      "sort_order": 1340,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-cf2bfa369ee063fcf4243444.mp3"
+    },
+    {
+      "source_row": 135,
+      "source_csv_line": 136,
+      "id": "ja-n4-ccc4b7ea07c2857a01aa1d56",
+      "hash": "ccc4b7ea07c2857a01aa1d56",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "一軒家",
+        "kana": "いっけんや"
+      },
+      "word_metadata": {
+        "kana": "いっけんや",
+        "romaji": "ikken'ya",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "detached house; standalone house",
+      "meaning_burmese": "လုံးချင်းအိမ်",
+      "examples_count": 3,
+      "sort_order": 1350,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ccc4b7ea07c2857a01aa1d56.mp3"
+    },
+    {
+      "source_row": 136,
+      "source_csv_line": 137,
+      "id": "ja-n4-3764bc3ac6ddb7191655236c",
+      "hash": "3764bc3ac6ddb7191655236c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "郵便受け",
+        "kana": "ゆうびんうけ"
+      },
+      "word_metadata": {
+        "kana": "ゆうびんうけ",
+        "romaji": "yuubin'uke",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "mailbox (at a home)",
+      "meaning_burmese": "စာတိုက်ပုံး (အိမ်)",
+      "examples_count": 3,
+      "sort_order": 1360,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-3764bc3ac6ddb7191655236c.mp3"
+    },
+    {
+      "source_row": 137,
+      "source_csv_line": 138,
+      "id": "ja-n4-fd9e01b821882e34979310c2",
+      "hash": "fd9e01b821882e34979310c2",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "寝室",
+        "kana": "しんしつ"
+      },
+      "word_metadata": {
+        "kana": "しんしつ",
+        "romaji": "shinshitsu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "bedroom",
+      "meaning_burmese": "အိပ်ခန်း",
+      "examples_count": 3,
+      "sort_order": 1370,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-fd9e01b821882e34979310c2.mp3"
+    },
+    {
+      "source_row": 138,
+      "source_csv_line": 139,
+      "id": "ja-n4-3ef7b7de92456394e105a68b",
+      "hash": "3ef7b7de92456394e105a68b",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "和室",
+        "kana": "わしつ"
+      },
+      "word_metadata": {
+        "kana": "わしつ",
+        "romaji": "washitsu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "Japanese-style room (with tatami)",
+      "meaning_burmese": "ဂျပန်စတိုင်အခန်း",
+      "examples_count": 3,
+      "sort_order": 1380,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-3ef7b7de92456394e105a68b.mp3"
+    },
+    {
+      "source_row": 139,
+      "source_csv_line": 140,
+      "id": "ja-n4-8735139f0f82b1cee417246d",
+      "hash": "8735139f0f82b1cee417246d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "洋室",
+        "kana": "ようしつ"
+      },
+      "word_metadata": {
+        "kana": "ようしつ",
+        "romaji": "youshitsu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "Western-style room",
+      "meaning_burmese": "အနောက်တိုင်းစတိုင်အခန်း",
+      "examples_count": 3,
+      "sort_order": 1390,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-8735139f0f82b1cee417246d.mp3"
+    },
+    {
+      "source_row": 140,
+      "source_csv_line": 141,
+      "id": "ja-n4-83917cf0cff2792514cc6b8d",
+      "hash": "83917cf0cff2792514cc6b8d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "風呂場",
+        "kana": "ふろば"
+      },
+      "word_metadata": {
+        "kana": "ふろば",
+        "romaji": "furoba",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "bathroom (the room with the bath)",
+      "meaning_burmese": "ရေချိုးခန်း",
+      "examples_count": 3,
+      "sort_order": 1400,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-83917cf0cff2792514cc6b8d.mp3"
+    },
+    {
+      "source_row": 141,
+      "source_csv_line": 142,
+      "id": "ja-n4-fe7bed252d7260082cc144ec",
+      "hash": "fe7bed252d7260082cc144ec",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "近所",
+        "kana": "きんじょ"
+      },
+      "word_metadata": {
+        "kana": "きんじょ",
+        "romaji": "kinjo",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "neighborhood; nearby",
+      "meaning_burmese": "အိမ်နီးချင်း၊ အနီးအနား",
+      "examples_count": 3,
+      "sort_order": 1410,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-fe7bed252d7260082cc144ec.mp3"
+    },
+    {
+      "source_row": 142,
+      "source_csv_line": 143,
+      "id": "ja-n4-3e86a05012fff7cb584f1228",
+      "hash": "3e86a05012fff7cb584f1228",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "線",
+        "kana": "せん"
+      },
+      "word_metadata": {
+        "kana": "せん",
+        "romaji": "sen",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "line; (train) line",
+      "meaning_burmese": "မျဉ်း၊ (ရထား) လိုင်း",
+      "examples_count": 3,
+      "sort_order": 1420,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-3e86a05012fff7cb584f1228.mp3"
+    },
+    {
+      "source_row": 143,
+      "source_csv_line": 144,
+      "id": "ja-n4-a9b35d775ddd7866c186046b",
+      "hash": "a9b35d775ddd7866c186046b",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "最初",
+        "kana": "さいしょ"
+      },
+      "word_metadata": {
+        "kana": "さいしょ",
+        "romaji": "saisho",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "first; beginning",
+      "meaning_burmese": "ပထမ၊ အစ",
+      "examples_count": 3,
+      "sort_order": 1430,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-a9b35d775ddd7866c186046b.mp3"
+    },
+    {
+      "source_row": 144,
+      "source_csv_line": 145,
+      "id": "ja-n4-7c623a75deac96086acd4edf",
+      "hash": "7c623a75deac96086acd4edf",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "最後",
+        "kana": "さいご"
+      },
+      "word_metadata": {
+        "kana": "さいご",
+        "romaji": "saigo",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "last; end",
+      "meaning_burmese": "နောက်ဆုံး",
+      "examples_count": 3,
+      "sort_order": 1440,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-7c623a75deac96086acd4edf.mp3"
+    },
+    {
+      "source_row": 145,
+      "source_csv_line": 146,
+      "id": "ja-n4-b0bb7a9d64e8bce226292998",
+      "hash": "b0bb7a9d64e8bce226292998",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "大体",
+        "kana": "だいたい"
+      },
+      "word_metadata": {
+        "kana": "だいたい",
+        "romaji": "daitai",
+        "part_of_speech": "adverb"
+      },
+      "part_of_speech": "adverb",
+      "meaning_english": "roughly; about; mostly",
+      "meaning_burmese": "အကြမ်းအားဖြင့်၊ ခန့်မှန်းခြေ",
+      "examples_count": 3,
+      "sort_order": 1450,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-b0bb7a9d64e8bce226292998.mp3"
+    },
+    {
+      "source_row": 146,
+      "source_csv_line": 147,
+      "id": "ja-n4-bd2061f5a80e91ae9a063893",
+      "hash": "bd2061f5a80e91ae9a063893",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "割合",
+        "kana": "わりあい"
+      },
+      "word_metadata": {
+        "kana": "わりあい",
+        "romaji": "wariai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "ratio; proportion; percentage",
+      "meaning_burmese": "အချိုး၊ ရာခိုင်နှုန်း",
+      "examples_count": 3,
+      "sort_order": 1460,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-bd2061f5a80e91ae9a063893.mp3"
+    },
+    {
+      "source_row": 147,
+      "source_csv_line": 148,
+      "id": "ja-n4-af675fe5f908f50cf0ee8ddb",
+      "hash": "af675fe5f908f50cf0ee8ddb",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "立方体",
+        "kana": "りっぽうたい"
+      },
+      "word_metadata": {
+        "kana": "りっぽうたい",
+        "romaji": "rippoutai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "cube",
+      "meaning_burmese": "ကုဗတုံး",
+      "examples_count": 3,
+      "sort_order": 1470,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-af675fe5f908f50cf0ee8ddb.mp3"
+    },
+    {
+      "source_row": 148,
+      "source_csv_line": 149,
+      "id": "ja-n4-a7001266bb146ed608456fed",
+      "hash": "a7001266bb146ed608456fed",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "規則",
+        "kana": "きそく"
+      },
+      "word_metadata": {
+        "kana": "きそく",
+        "romaji": "kisoku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "rule; regulation",
+      "meaning_burmese": "စည်းမျဉ်း၊ စည်းကမ်း",
+      "examples_count": 3,
+      "sort_order": 1480,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-a7001266bb146ed608456fed.mp3"
+    },
+    {
+      "source_row": 149,
+      "source_csv_line": 150,
+      "id": "ja-n4-c00b944e92219f62f9f2ebec",
+      "hash": "c00b944e92219f62f9f2ebec",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "熱",
+        "kana": "ねつ"
+      },
+      "word_metadata": {
+        "kana": "ねつ",
+        "romaji": "netsu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "fever; heat",
+      "meaning_burmese": "အဖျား၊ အပူ",
+      "examples_count": 3,
+      "sort_order": 1490,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c00b944e92219f62f9f2ebec.mp3"
+    },
+    {
+      "source_row": 150,
+      "source_csv_line": 151,
+      "id": "ja-n4-c765cc62cf3a97515e0afb0e",
+      "hash": "c765cc62cf3a97515e0afb0e",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "具合",
+        "kana": "ぐあい"
+      },
+      "word_metadata": {
+        "kana": "ぐあい",
+        "romaji": "guai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "condition; state (of health or things)",
+      "meaning_burmese": "အခြေအနေ (ကျန်းမာရေး)",
+      "examples_count": 3,
+      "sort_order": 1500,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c765cc62cf3a97515e0afb0e.mp3"
+    },
+    {
+      "source_row": 151,
+      "source_csv_line": 152,
+      "id": "ja-n4-73a8a7640b2c92ca567757f6",
+      "hash": "73a8a7640b2c92ca567757f6",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "治る",
+        "kana": "なおる"
+      },
+      "word_metadata": {
+        "kana": "なおる",
+        "romaji": "naoru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to get better; to heal; to be cured",
+      "meaning_burmese": "ပျောက်ကင်းသည်၊ သက်သာသည်",
+      "examples_count": 3,
+      "sort_order": 1510,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-73a8a7640b2c92ca567757f6.mp3"
+    },
+    {
+      "source_row": 152,
+      "source_csv_line": 153,
+      "id": "ja-n4-65ef3b090c8a4589e17e748a",
+      "hash": "65ef3b090c8a4589e17e748a",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "看護師",
+        "kana": "かんごし"
+      },
+      "word_metadata": {
+        "kana": "かんごし",
+        "romaji": "kangoshi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "nurse",
+      "meaning_burmese": "သူနာပြု",
+      "examples_count": 3,
+      "sort_order": 1520,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-65ef3b090c8a4589e17e748a.mp3"
+    },
+    {
+      "source_row": 153,
+      "source_csv_line": 154,
+      "id": "ja-n4-10860e89516c3f0aff49dd06",
+      "hash": "10860e89516c3f0aff49dd06",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "注射",
+        "kana": "ちゅうしゃ"
+      },
+      "word_metadata": {
+        "kana": "ちゅうしゃ",
+        "romaji": "chuusha",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "injection; shot (注射する = to inject)",
+      "meaning_burmese": "ဆေးထိုးခြင်း",
+      "examples_count": 3,
+      "sort_order": 1530,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-10860e89516c3f0aff49dd06.mp3"
+    },
+    {
+      "source_row": 154,
+      "source_csv_line": 155,
+      "id": "ja-n4-48ed239c82632261f28ce48c",
+      "hash": "48ed239c82632261f28ce48c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "処方",
+        "kana": "しょほう"
+      },
+      "word_metadata": {
+        "kana": "しょほう",
+        "romaji": "shohou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "prescription (処方する = to prescribe)",
+      "meaning_burmese": "ဆေးညွှန်း",
+      "examples_count": 3,
+      "sort_order": 1540,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-48ed239c82632261f28ce48c.mp3"
+    },
+    {
+      "source_row": 155,
+      "source_csv_line": 156,
+      "id": "ja-n4-9c09a231b7b602ceb58a1e1e",
+      "hash": "9c09a231b7b602ceb58a1e1e",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "吐く",
+        "kana": "はく"
+      },
+      "word_metadata": {
+        "kana": "はく",
+        "romaji": "haku",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to vomit; to throw up; to breathe out",
+      "meaning_burmese": "အန်သည်၊ (အသက်) ရှူထုတ်သည်",
+      "examples_count": 3,
+      "sort_order": 1550,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9c09a231b7b602ceb58a1e1e.mp3"
+    },
+    {
+      "source_row": 156,
+      "source_csv_line": 157,
+      "id": "ja-n4-11c74452657345b1dcf5727e",
+      "hash": "11c74452657345b1dcf5727e",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "腹痛",
+        "kana": "ふくつう"
+      },
+      "word_metadata": {
+        "kana": "ふくつう",
+        "romaji": "fukutsuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "stomachache",
+      "meaning_burmese": "ဗိုက်နာခြင်း",
+      "examples_count": 3,
+      "sort_order": 1560,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-11c74452657345b1dcf5727e.mp3"
+    },
+    {
+      "source_row": 157,
+      "source_csv_line": 158,
+      "id": "ja-n4-cab2e419ee0c8d80dda2f248",
+      "hash": "cab2e419ee0c8d80dda2f248",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "歯医者",
+        "kana": "はいしゃ"
+      },
+      "word_metadata": {
+        "kana": "はいしゃ",
+        "romaji": "haisha",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "dentist",
+      "meaning_burmese": "သွားဆရာဝန်",
+      "examples_count": 3,
+      "sort_order": 1570,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-cab2e419ee0c8d80dda2f248.mp3"
+    },
+    {
+      "source_row": 158,
+      "source_csv_line": 159,
+      "id": "ja-n4-0d7b49b37d583d791cc2688e",
+      "hash": "0d7b49b37d583d791cc2688e",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "体重",
+        "kana": "たいじゅう"
+      },
+      "word_metadata": {
+        "kana": "たいじゅう",
+        "romaji": "taijuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "body weight",
+      "meaning_burmese": "ကိုယ်အလေးချိန်",
+      "examples_count": 3,
+      "sort_order": 1580,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-0d7b49b37d583d791cc2688e.mp3"
+    },
+    {
+      "source_row": 159,
+      "source_csv_line": 160,
+      "id": "ja-n4-474f58ccd48c77851c57187f",
+      "hash": "474f58ccd48c77851c57187f",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "入院",
+        "kana": "にゅういん"
+      },
+      "word_metadata": {
+        "kana": "にゅういん",
+        "romaji": "nyuuin",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "being hospitalized (入院する = to go into hospital)",
+      "meaning_burmese": "ဆေးရုံတက်ခြင်း",
+      "examples_count": 3,
+      "sort_order": 1590,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-474f58ccd48c77851c57187f.mp3"
+    },
+    {
+      "source_row": 160,
+      "source_csv_line": 161,
+      "id": "ja-n4-67eb4b0b62dcb2b1dbfa0c35",
+      "hash": "67eb4b0b62dcb2b1dbfa0c35",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "退院",
+        "kana": "たいいん"
+      },
+      "word_metadata": {
+        "kana": "たいいん",
+        "romaji": "taiin",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "leaving the hospital (退院する = to be discharged)",
+      "meaning_burmese": "ဆေးရုံဆင်းခြင်း",
+      "examples_count": 3,
+      "sort_order": 1600,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-67eb4b0b62dcb2b1dbfa0c35.mp3"
+    },
+    {
+      "source_row": 161,
+      "source_csv_line": 162,
+      "id": "ja-n4-ea98eacb745018c0a1a07c00",
+      "hash": "ea98eacb745018c0a1a07c00",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "運動",
+        "kana": "うんどう"
+      },
+      "word_metadata": {
+        "kana": "うんどう",
+        "romaji": "undou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "exercise; sports; movement (運動する = to exercise)",
+      "meaning_burmese": "လေ့ကျင့်ခန်း၊ ကိုယ်လက်လှုပ်ရှားမှု",
+      "examples_count": 3,
+      "sort_order": 1610,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ea98eacb745018c0a1a07c00.mp3"
+    },
+    {
+      "source_row": 162,
+      "source_csv_line": 163,
+      "id": "ja-n4-ce51c189950e7ee3610b3332",
+      "hash": "ce51c189950e7ee3610b3332",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "原因",
+        "kana": "げんいん"
+      },
+      "word_metadata": {
+        "kana": "げんいん",
+        "romaji": "gen'in",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "cause; origin",
+      "meaning_burmese": "အကြောင်းရင်း၊ မူလဇစ်မြစ်",
+      "examples_count": 3,
+      "sort_order": 1620,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ce51c189950e7ee3610b3332.mp3"
+    },
+    {
+      "source_row": 163,
+      "source_csv_line": 164,
+      "id": "ja-n4-e751fbf848cac10ec09ed46c",
+      "hash": "e751fbf848cac10ec09ed46c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "両方",
+        "kana": "りょうほう"
+      },
+      "word_metadata": {
+        "kana": "りょうほう",
+        "romaji": "ryouhou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "both; both sides",
+      "meaning_burmese": "နှစ်ခုလုံး၊ နှစ်ဖက်စလုံး",
+      "examples_count": 3,
+      "sort_order": 1630,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-e751fbf848cac10ec09ed46c.mp3"
+    },
+    {
+      "source_row": 164,
+      "source_csv_line": 165,
+      "id": "ja-n4-2c4191786dd31a54145e70fe",
+      "hash": "2c4191786dd31a54145e70fe",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "十一",
+        "kana": "じゅういち"
+      },
+      "word_metadata": {
+        "kana": "じゅういち",
+        "romaji": "juuichi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "eleven",
+      "meaning_burmese": "ဆယ့်တစ်",
+      "examples_count": 3,
+      "sort_order": 1640,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2c4191786dd31a54145e70fe.mp3"
+    },
+    {
+      "source_row": 165,
+      "source_csv_line": 166,
+      "id": "ja-n4-64e45341d87899d31a55cb48",
+      "hash": "64e45341d87899d31a55cb48",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "十二",
+        "kana": "じゅうに"
+      },
+      "word_metadata": {
+        "kana": "じゅうに",
+        "romaji": "juuni",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "twelve",
+      "meaning_burmese": "ဆယ့်နှစ်",
+      "examples_count": 3,
+      "sort_order": 1650,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-64e45341d87899d31a55cb48.mp3"
+    },
+    {
+      "source_row": 166,
+      "source_csv_line": 167,
+      "id": "ja-n4-ff23c5a915d0bc913ad9205f",
+      "hash": "ff23c5a915d0bc913ad9205f",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "十三",
+        "kana": "じゅうさん"
+      },
+      "word_metadata": {
+        "kana": "じゅうさん",
+        "romaji": "juusan",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "thirteen",
+      "meaning_burmese": "ဆယ့်သုံး",
+      "examples_count": 3,
+      "sort_order": 1660,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ff23c5a915d0bc913ad9205f.mp3"
+    },
+    {
+      "source_row": 167,
+      "source_csv_line": 168,
+      "id": "ja-n4-2ac3053ec68a4a3304717041",
+      "hash": "2ac3053ec68a4a3304717041",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "十四",
+        "kana": "じゅうよん"
+      },
+      "word_metadata": {
+        "kana": "じゅうよん",
+        "romaji": "juuyon",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "fourteen (also じゅうし)",
+      "meaning_burmese": "ဆယ့်လေး",
+      "examples_count": 3,
+      "sort_order": 1670,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2ac3053ec68a4a3304717041.mp3"
+    },
+    {
+      "source_row": 168,
+      "source_csv_line": 169,
+      "id": "ja-n4-779b4ac146861c15ff4d9cb0",
+      "hash": "779b4ac146861c15ff4d9cb0",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "十五",
+        "kana": "じゅうご"
+      },
+      "word_metadata": {
+        "kana": "じゅうご",
+        "romaji": "juugo",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "fifteen",
+      "meaning_burmese": "ဆယ့်ငါး",
+      "examples_count": 3,
+      "sort_order": 1680,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-779b4ac146861c15ff4d9cb0.mp3"
+    },
+    {
+      "source_row": 169,
+      "source_csv_line": 170,
+      "id": "ja-n4-be8a39c28a61955d48c68403",
+      "hash": "be8a39c28a61955d48c68403",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "終わり",
+        "kana": "おわり"
+      },
+      "word_metadata": {
+        "kana": "おわり",
+        "romaji": "owari",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "end; finish",
+      "meaning_burmese": "အဆုံး၊ နောက်ဆုံး",
+      "examples_count": 3,
+      "sort_order": 1690,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-be8a39c28a61955d48c68403.mp3"
+    },
+    {
+      "source_row": 170,
+      "source_csv_line": 171,
+      "id": "ja-n4-68e21882cdc6e8e6f98cfe8b",
+      "hash": "68e21882cdc6e8e6f98cfe8b",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "何番",
+        "kana": "なんばん"
+      },
+      "word_metadata": {
+        "kana": "なんばん",
+        "romaji": "nanban",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "what number; which number (in order)",
+      "meaning_burmese": "နံပါတ်ဘယ်လောက်၊ ဘယ်နှစ်ခုမြောက်",
+      "examples_count": 3,
+      "sort_order": 1700,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-68e21882cdc6e8e6f98cfe8b.mp3"
+    },
+    {
+      "source_row": 171,
+      "source_csv_line": 172,
+      "id": "ja-n4-fcd38d313734dea4efa4b1d6",
+      "hash": "fcd38d313734dea4efa4b1d6",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "二十",
+        "kana": "にじゅう"
+      },
+      "word_metadata": {
+        "kana": "にじゅう",
+        "romaji": "nijuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "twenty",
+      "meaning_burmese": "နှစ်ဆယ်",
+      "examples_count": 3,
+      "sort_order": 1710,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-fcd38d313734dea4efa4b1d6.mp3"
+    },
+    {
+      "source_row": 172,
+      "source_csv_line": 173,
+      "id": "ja-n4-7b8a946db2226922b4684386",
+      "hash": "7b8a946db2226922b4684386",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "三十",
+        "kana": "さんじゅう"
+      },
+      "word_metadata": {
+        "kana": "さんじゅう",
+        "romaji": "sanjuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "thirty",
+      "meaning_burmese": "သုံးဆယ်",
+      "examples_count": 3,
+      "sort_order": 1720,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-7b8a946db2226922b4684386.mp3"
+    },
+    {
+      "source_row": 173,
+      "source_csv_line": 174,
+      "id": "ja-n4-53b26f1b9027c9da9b0b6e99",
+      "hash": "53b26f1b9027c9da9b0b6e99",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "四十",
+        "kana": "よんじゅう"
+      },
+      "word_metadata": {
+        "kana": "よんじゅう",
+        "romaji": "yonjuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "forty",
+      "meaning_burmese": "လေးဆယ်",
+      "examples_count": 3,
+      "sort_order": 1730,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-53b26f1b9027c9da9b0b6e99.mp3"
+    },
+    {
+      "source_row": 174,
+      "source_csv_line": 175,
+      "id": "ja-n4-629a75af35e987cd65305cf0",
+      "hash": "629a75af35e987cd65305cf0",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "五十",
+        "kana": "ごじゅう"
+      },
+      "word_metadata": {
+        "kana": "ごじゅう",
+        "romaji": "gojuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "fifty",
+      "meaning_burmese": "ငါးဆယ်",
+      "examples_count": 3,
+      "sort_order": 1740,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-629a75af35e987cd65305cf0.mp3"
+    },
+    {
+      "source_row": 175,
+      "source_csv_line": 176,
+      "id": "ja-n4-1e8fff7726b604c034d9f6b0",
+      "hash": "1e8fff7726b604c034d9f6b0",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "六十",
+        "kana": "ろくじゅう"
+      },
+      "word_metadata": {
+        "kana": "ろくじゅう",
+        "romaji": "rokujuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "sixty",
+      "meaning_burmese": "ခြောက်ဆယ်",
+      "examples_count": 3,
+      "sort_order": 1750,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-1e8fff7726b604c034d9f6b0.mp3"
+    },
+    {
+      "source_row": 176,
+      "source_csv_line": 177,
+      "id": "ja-n4-9eabc33aea91afeb6c108003",
+      "hash": "9eabc33aea91afeb6c108003",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "七十",
+        "kana": "ななじゅう"
+      },
+      "word_metadata": {
+        "kana": "ななじゅう",
+        "romaji": "nanajuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "seventy",
+      "meaning_burmese": "ခုနစ်ဆယ်",
+      "examples_count": 3,
+      "sort_order": 1760,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9eabc33aea91afeb6c108003.mp3"
+    },
+    {
+      "source_row": 177,
+      "source_csv_line": 178,
+      "id": "ja-n4-c411d4f0b6bb0a91eefee87c",
+      "hash": "c411d4f0b6bb0a91eefee87c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "八十",
+        "kana": "はちじゅう"
+      },
+      "word_metadata": {
+        "kana": "はちじゅう",
+        "romaji": "hachijuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "eighty",
+      "meaning_burmese": "ရှစ်ဆယ်",
+      "examples_count": 3,
+      "sort_order": 1770,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c411d4f0b6bb0a91eefee87c.mp3"
+    },
+    {
+      "source_row": 178,
+      "source_csv_line": 179,
+      "id": "ja-n4-666ed54b4d4c49b66c582d5b",
+      "hash": "666ed54b4d4c49b66c582d5b",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "九十",
+        "kana": "きゅうじゅう"
+      },
+      "word_metadata": {
+        "kana": "きゅうじゅう",
+        "romaji": "kyuujuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "ninety",
+      "meaning_burmese": "ကိုးဆယ်",
+      "examples_count": 3,
+      "sort_order": 1780,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-666ed54b4d4c49b66c582d5b.mp3"
+    },
+    {
+      "source_row": 179,
+      "source_csv_line": 180,
+      "id": "ja-n4-04b92daac43e4480d0e4c2e3",
+      "hash": "04b92daac43e4480d0e4c2e3",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "一億",
+        "kana": "いちおく"
+      },
+      "word_metadata": {
+        "kana": "いちおく",
+        "romaji": "ichioku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "one hundred million",
+      "meaning_burmese": "သန်းတစ်ရာ",
+      "examples_count": 3,
+      "sort_order": 1790,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-04b92daac43e4480d0e4c2e3.mp3"
+    },
+    {
+      "source_row": 180,
+      "source_csv_line": 181,
+      "id": "ja-n4-debe12e4c0e168fc829cf77c",
+      "hash": "debe12e4c0e168fc829cf77c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "一兆",
+        "kana": "いっちょう"
+      },
+      "word_metadata": {
+        "kana": "いっちょう",
+        "romaji": "itchou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "one trillion",
+      "meaning_burmese": "သန်းတစ်သိန်း (ထရီလီယံ)",
+      "examples_count": 3,
+      "sort_order": 1800,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-debe12e4c0e168fc829cf77c.mp3"
+    },
+    {
+      "source_row": 181,
+      "source_csv_line": 182,
+      "id": "ja-n4-24c9a0cd741408fd863383a2",
+      "hash": "24c9a0cd741408fd863383a2",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "何個",
+        "kana": "なんこ"
+      },
+      "word_metadata": {
+        "kana": "なんこ",
+        "romaji": "nanko",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "how many (small items)",
+      "meaning_burmese": "ဘယ်နှလုံး၊ ဘယ်နှခု",
+      "examples_count": 3,
+      "sort_order": 1810,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-24c9a0cd741408fd863383a2.mp3"
+    },
+    {
+      "source_row": 182,
+      "source_csv_line": 183,
+      "id": "ja-n4-4fc1010cc8270448fe178cf3",
+      "hash": "4fc1010cc8270448fe178cf3",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "何本",
+        "kana": "なんぼん"
+      },
+      "word_metadata": {
+        "kana": "なんぼん",
+        "romaji": "nanbon",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "how many (long, thin objects)",
+      "meaning_burmese": "ဘယ်နှချောင်း၊ ဘယ်နှပုလင်း",
+      "examples_count": 3,
+      "sort_order": 1820,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-4fc1010cc8270448fe178cf3.mp3"
+    },
+    {
+      "source_row": 183,
+      "source_csv_line": 184,
+      "id": "ja-n4-d909efa4fe3d0607320fa5a2",
+      "hash": "d909efa4fe3d0607320fa5a2",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "何枚",
+        "kana": "なんまい"
+      },
+      "word_metadata": {
+        "kana": "なんまい",
+        "romaji": "nanmai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "how many (flat, thin objects)",
+      "meaning_burmese": "ဘယ်နှရွက်၊ ဘယ်နှထည်",
+      "examples_count": 3,
+      "sort_order": 1830,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-d909efa4fe3d0607320fa5a2.mp3"
+    },
+    {
+      "source_row": 184,
+      "source_csv_line": 185,
+      "id": "ja-n4-e054cd523548a2a2d67a4c65",
+      "hash": "e054cd523548a2a2d67a4c65",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "何匹",
+        "kana": "なんびき"
+      },
+      "word_metadata": {
+        "kana": "なんびき",
+        "romaji": "nanbiki",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "how many (small animals)",
+      "meaning_burmese": "ဘယ်နှကောင်",
+      "examples_count": 3,
+      "sort_order": 1840,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-e054cd523548a2a2d67a4c65.mp3"
+    },
+    {
+      "source_row": 185,
+      "source_csv_line": 186,
+      "id": "ja-n4-2ce9cf5e037cd95c24ff6a68",
+      "hash": "2ce9cf5e037cd95c24ff6a68",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "何回",
+        "kana": "なんかい"
+      },
+      "word_metadata": {
+        "kana": "なんかい",
+        "romaji": "nankai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "how many times",
+      "meaning_burmese": "ဘယ်နှကြိမ်၊ ဘယ်နှခါ",
+      "examples_count": 3,
+      "sort_order": 1850,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2ce9cf5e037cd95c24ff6a68.mp3"
+    },
+    {
+      "source_row": 186,
+      "source_csv_line": 187,
+      "id": "ja-n4-8c2a98d5783c24b35b9e1968",
+      "hash": "8c2a98d5783c24b35b9e1968",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "人数",
+        "kana": "にんずう"
+      },
+      "word_metadata": {
+        "kana": "にんずう",
+        "romaji": "ninzuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "number of people",
+      "meaning_burmese": "လူဦးရေ၊ လူအရေအတွက်",
+      "examples_count": 3,
+      "sort_order": 1860,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-8c2a98d5783c24b35b9e1968.mp3"
+    },
+    {
+      "source_row": 187,
+      "source_csv_line": 188,
+      "id": "ja-n4-b6f934f5094426551207c5fb",
+      "hash": "b6f934f5094426551207c5fb",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "物量",
+        "kana": "ぶつりょう"
+      },
+      "word_metadata": {
+        "kana": "ぶつりょう",
+        "romaji": "butsuryou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "amount of goods; volume of materials",
+      "meaning_burmese": "ပစ္စည်းပမာဏ",
+      "examples_count": 3,
+      "sort_order": 1870,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-b6f934f5094426551207c5fb.mp3"
+    },
+    {
+      "source_row": 188,
+      "source_csv_line": 189,
+      "id": "ja-n4-78fbc101ad1d7186630593f7",
+      "hash": "78fbc101ad1d7186630593f7",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "順位",
+        "kana": "じゅんい"
+      },
+      "word_metadata": {
+        "kana": "じゅんい",
+        "romaji": "jun'i",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "ranking; place (in order)",
+      "meaning_burmese": "အဆင့်၊ အဆင့်သတ်မှတ်ချက်",
+      "examples_count": 3,
+      "sort_order": 1880,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-78fbc101ad1d7186630593f7.mp3"
+    },
+    {
+      "source_row": 189,
+      "source_csv_line": 190,
+      "id": "ja-n4-d3c184a872a8265f22de0054",
+      "hash": "d3c184a872a8265f22de0054",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "度数",
+        "kana": "どすう"
+      },
+      "word_metadata": {
+        "kana": "どすう",
+        "romaji": "dosuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "number of times; frequency; degrees; alcohol strength",
+      "meaning_burmese": "အကြိမ်ရေ၊ ဒီဂရီ",
+      "examples_count": 3,
+      "sort_order": 1890,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-d3c184a872a8265f22de0054.mp3"
+    },
+    {
+      "source_row": 190,
+      "source_csv_line": 191,
+      "id": "ja-n4-2d7a8b7d6f4177c412a1d4fa",
+      "hash": "2d7a8b7d6f4177c412a1d4fa",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "以上",
+        "kana": "いじょう"
+      },
+      "word_metadata": {
+        "kana": "いじょう",
+        "romaji": "ijou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "or more; above; that's all",
+      "meaning_burmese": "အထက်၊ နှင့်အထက်၊ ဒါပါပဲ",
+      "examples_count": 3,
+      "sort_order": 1900,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2d7a8b7d6f4177c412a1d4fa.mp3"
+    },
+    {
+      "source_row": 191,
+      "source_csv_line": 192,
+      "id": "ja-n4-f636261fb8b6ab2a3d6dfd65",
+      "hash": "f636261fb8b6ab2a3d6dfd65",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "以下",
+        "kana": "いか"
+      },
+      "word_metadata": {
+        "kana": "いか",
+        "romaji": "ika",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "or less; below; the following",
+      "meaning_burmese": "အောက်၊ နှင့်အောက်",
+      "examples_count": 3,
+      "sort_order": 1910,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-f636261fb8b6ab2a3d6dfd65.mp3"
+    },
+    {
+      "source_row": 192,
+      "source_csv_line": 193,
+      "id": "ja-n4-9054193483739b9754cc111b",
+      "hash": "9054193483739b9754cc111b",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "調べる",
+        "kana": "しらべる"
+      },
+      "word_metadata": {
+        "kana": "しらべる",
+        "romaji": "shiraberu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to look up; to check; to investigate",
+      "meaning_burmese": "ရှာဖွေသည်၊ စစ်ဆေးသည်",
+      "examples_count": 3,
+      "sort_order": 1920,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9054193483739b9754cc111b.mp3"
+    },
+    {
+      "source_row": 193,
+      "source_csv_line": 194,
+      "id": "ja-n4-f690057c32109cc7fe5ca116",
+      "hash": "f690057c32109cc7fe5ca116",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "研究",
+        "kana": "けんきゅう"
+      },
+      "word_metadata": {
+        "kana": "けんきゅう",
+        "romaji": "kenkyuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "research; study (研究する = to research)",
+      "meaning_burmese": "သုတေသန",
+      "examples_count": 3,
+      "sort_order": 1930,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-f690057c32109cc7fe5ca116.mp3"
+    },
+    {
+      "source_row": 194,
+      "source_csv_line": 195,
+      "id": "ja-n4-54b69ebfcfa84c530dc895e8",
+      "hash": "54b69ebfcfa84c530dc895e8",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "正しい",
+        "kana": "ただしい"
+      },
+      "word_metadata": {
+        "kana": "ただしい",
+        "romaji": "tadashii",
+        "part_of_speech": "i-adjective"
+      },
+      "part_of_speech": "i-adjective",
+      "meaning_english": "correct; right; proper",
+      "meaning_burmese": "မှန်ကန်သော",
+      "examples_count": 3,
+      "sort_order": 1940,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-54b69ebfcfa84c530dc895e8.mp3"
+    },
+    {
+      "source_row": 195,
+      "source_csv_line": 196,
+      "id": "ja-n4-56ee1fb8d84f8a49046e9d0c",
+      "hash": "56ee1fb8d84f8a49046e9d0c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "動く",
+        "kana": "うごく"
+      },
+      "word_metadata": {
+        "kana": "うごく",
+        "romaji": "ugoku",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to move; to work (machines)",
+      "meaning_burmese": "လှုပ်ရှားသည်၊ (စက်) အလုပ်လုပ်သည်",
+      "examples_count": 3,
+      "sort_order": 1950,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-56ee1fb8d84f8a49046e9d0c.mp3"
+    },
+    {
+      "source_row": 196,
+      "source_csv_line": 197,
+      "id": "ja-n4-9cba428bb268408e0c3a649b",
+      "hash": "9cba428bb268408e0c3a649b",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "直す",
+        "kana": "なおす"
+      },
+      "word_metadata": {
+        "kana": "なおす",
+        "romaji": "naosu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to fix; to repair; to correct",
+      "meaning_burmese": "ပြင်သည်၊ ပြုပြင်သည်",
+      "examples_count": 3,
+      "sort_order": 1960,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-9cba428bb268408e0c3a649b.mp3"
+    },
+    {
+      "source_row": 197,
+      "source_csv_line": 198,
+      "id": "ja-n4-2a785f5dded5a2b738a8f951",
+      "hash": "2a785f5dded5a2b738a8f951",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "進む",
+        "kana": "すすむ"
+      },
+      "word_metadata": {
+        "kana": "すすむ",
+        "romaji": "susumu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to advance; to go forward; to progress",
+      "meaning_burmese": "ရှေ့ဆက်သည်၊ တိုးတက်သည်",
+      "examples_count": 3,
+      "sort_order": 1970,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-2a785f5dded5a2b738a8f951.mp3"
+    },
+    {
+      "source_row": 198,
+      "source_csv_line": 199,
+      "id": "ja-n4-06d42b9388897e9cf8492378",
+      "hash": "06d42b9388897e9cf8492378",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "光",
+        "kana": "ひかり"
+      },
+      "word_metadata": {
+        "kana": "ひかり",
+        "romaji": "hikari",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "light",
+      "meaning_burmese": "အလင်း",
+      "examples_count": 3,
+      "sort_order": 1980,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-06d42b9388897e9cf8492378.mp3"
+    },
+    {
+      "source_row": 199,
+      "source_csv_line": 200,
+      "id": "ja-n4-82ba7e108721b9bcb30287b6",
+      "hash": "82ba7e108721b9bcb30287b6",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "遅れる",
+        "kana": "おくれる"
+      },
+      "word_metadata": {
+        "kana": "おくれる",
+        "romaji": "okureru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to be late; to be delayed",
+      "meaning_burmese": "နောက်ကျသည်",
+      "examples_count": 3,
+      "sort_order": 1990,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-82ba7e108721b9bcb30287b6.mp3"
+    },
+    {
+      "source_row": 200,
+      "source_csv_line": 201,
+      "id": "ja-n4-af8bd8e44fd5a7ff48524d12",
+      "hash": "af8bd8e44fd5a7ff48524d12",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "急ぐ",
+        "kana": "いそぐ"
+      },
+      "word_metadata": {
+        "kana": "いそぐ",
+        "romaji": "isogu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to hurry; to rush",
+      "meaning_burmese": "အလျင်လုပ်သည်",
+      "examples_count": 3,
+      "sort_order": 2000,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-af8bd8e44fd5a7ff48524d12.mp3"
+    },
+    {
+      "source_row": 201,
+      "source_csv_line": 202,
+      "id": "ja-n4-96837c1b80d9dd8b1f522626",
+      "hash": "96837c1b80d9dd8b1f522626",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "空港",
+        "kana": "くうこう"
+      },
+      "word_metadata": {
+        "kana": "くうこう",
+        "romaji": "kuukou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "airport",
+      "meaning_burmese": "လေဆိပ်",
+      "examples_count": 3,
+      "sort_order": 2010,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-96837c1b80d9dd8b1f522626.mp3"
+    },
+    {
+      "source_row": 202,
+      "source_csv_line": 203,
+      "id": "ja-n4-92a688c503a33533825e141d",
+      "hash": "92a688c503a33533825e141d",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "オートバイ",
+        "kana": "おーとばい"
+      },
+      "word_metadata": {
+        "kana": "おーとばい",
+        "romaji": "ootobai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "motorcycle",
+      "meaning_burmese": "မော်တော်ဆိုင်ကယ်",
+      "examples_count": 3,
+      "sort_order": 2020,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-92a688c503a33533825e141d.mp3"
+    },
+    {
+      "source_row": 203,
+      "source_csv_line": 204,
+      "id": "ja-n4-e8b463402d69601f329148d6",
+      "hash": "e8b463402d69601f329148d6",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "高速道路",
+        "kana": "こうそくどうろ"
+      },
+      "word_metadata": {
+        "kana": "こうそくどうろ",
+        "romaji": "kousokudouro",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "expressway; highway",
+      "meaning_burmese": "အမြန်လမ်းမကြီး",
+      "examples_count": 3,
+      "sort_order": 2030,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-e8b463402d69601f329148d6.mp3"
+    },
+    {
+      "source_row": 204,
+      "source_csv_line": 205,
+      "id": "ja-n4-4b76a1b2b6e1c963143327ff",
+      "hash": "4b76a1b2b6e1c963143327ff",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "車道",
+        "kana": "しゃどう"
+      },
+      "word_metadata": {
+        "kana": "しゃどう",
+        "romaji": "shadou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "roadway; car lane (part of the road for cars)",
+      "meaning_burmese": "ကားလမ်း",
+      "examples_count": 3,
+      "sort_order": 2040,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-4b76a1b2b6e1c963143327ff.mp3"
+    },
+    {
+      "source_row": 205,
+      "source_csv_line": 206,
+      "id": "ja-n4-6d63703355e22260bc104c6b",
+      "hash": "6d63703355e22260bc104c6b",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "運転手",
+        "kana": "うんてんしゅ"
+      },
+      "word_metadata": {
+        "kana": "うんてんしゅ",
+        "romaji": "untenshu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "driver",
+      "meaning_burmese": "ယာဉ်မောင်း",
+      "examples_count": 3,
+      "sort_order": 2050,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-6d63703355e22260bc104c6b.mp3"
+    },
+    {
+      "source_row": 206,
+      "source_csv_line": 207,
+      "id": "ja-n4-b4448dc0b56d6c975488a82f",
+      "hash": "b4448dc0b56d6c975488a82f",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "助手席",
+        "kana": "じょしゅせき"
+      },
+      "word_metadata": {
+        "kana": "じょしゅせき",
+        "romaji": "joshuseki",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "front passenger seat",
+      "meaning_burmese": "ကားရှေ့ခန်း ခရီးသည်ထိုင်ခုံ",
+      "examples_count": 3,
+      "sort_order": 2060,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-b4448dc0b56d6c975488a82f.mp3"
+    },
+    {
+      "source_row": 207,
+      "source_csv_line": 208,
+      "id": "ja-n4-99f14e333f1726b684378135",
+      "hash": "99f14e333f1726b684378135",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "後部座席",
+        "kana": "こうぶざせき"
+      },
+      "word_metadata": {
+        "kana": "こうぶざせき",
+        "romaji": "koubuzaseki",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "back seat",
+      "meaning_burmese": "ကားနောက်ခုံ",
+      "examples_count": 3,
+      "sort_order": 2070,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-99f14e333f1726b684378135.mp3"
+    },
+    {
+      "source_row": 208,
+      "source_csv_line": 209,
+      "id": "ja-n4-6ca3ba78bb4ff72138534474",
+      "hash": "6ca3ba78bb4ff72138534474",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "特急",
+        "kana": "とっきゅう"
+      },
+      "word_metadata": {
+        "kana": "とっきゅう",
+        "romaji": "tokkyuu",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "limited express (train)",
+      "meaning_burmese": "အမြန်ရထား (အထူး)",
+      "examples_count": 3,
+      "sort_order": 2080,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-6ca3ba78bb4ff72138534474.mp3"
+    },
+    {
+      "source_row": 209,
+      "source_csv_line": 210,
+      "id": "ja-n4-bb7367806c4213dbb8bb5cea",
+      "hash": "bb7367806c4213dbb8bb5cea",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "急行",
+        "kana": "きゅうこう"
+      },
+      "word_metadata": {
+        "kana": "きゅうこう",
+        "romaji": "kyuukou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "express (train)",
+      "meaning_burmese": "အမြန်ရထား",
+      "examples_count": 3,
+      "sort_order": 2090,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-bb7367806c4213dbb8bb5cea.mp3"
+    },
+    {
+      "source_row": 210,
+      "source_csv_line": 211,
+      "id": "ja-n4-7b00cf4260283b646bc1e312",
+      "hash": "7b00cf4260283b646bc1e312",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "各駅停車",
+        "kana": "かくえきていしゃ"
+      },
+      "word_metadata": {
+        "kana": "かくえきていしゃ",
+        "romaji": "kakuekiteisha",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "local train (stops at every station)",
+      "meaning_burmese": "ဘူတာတိုင်းရပ်သော ရထား",
+      "examples_count": 3,
+      "sort_order": 2100,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-7b00cf4260283b646bc1e312.mp3"
+    },
+    {
+      "source_row": 211,
+      "source_csv_line": 212,
+      "id": "ja-n4-984b33b3695f8dbd239f9bbb",
+      "hash": "984b33b3695f8dbd239f9bbb",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "一方通行",
+        "kana": "いっぽうつうこう"
+      },
+      "word_metadata": {
+        "kana": "いっぽうつうこう",
+        "romaji": "ippoutsuukou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "one-way traffic; one-way street",
+      "meaning_burmese": "တစ်လမ်းသွား",
+      "examples_count": 3,
+      "sort_order": 2110,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-984b33b3695f8dbd239f9bbb.mp3"
+    },
+    {
+      "source_row": 212,
+      "source_csv_line": 213,
+      "id": "ja-n4-714162dcbf79fbe7caf7ee89",
+      "hash": "714162dcbf79fbe7caf7ee89",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "通行止め",
+        "kana": "つうこうどめ"
+      },
+      "word_metadata": {
+        "kana": "つうこうどめ",
+        "romaji": "tsuukoudome",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "road closed; no through traffic",
+      "meaning_burmese": "လမ်းပိတ်ထားခြင်း",
+      "examples_count": 3,
+      "sort_order": 2120,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-714162dcbf79fbe7caf7ee89.mp3"
+    },
+    {
+      "source_row": 213,
+      "source_csv_line": 214,
+      "id": "ja-n4-11ab7067c7ef95c1928a1335",
+      "hash": "11ab7067c7ef95c1928a1335",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "歩道橋",
+        "kana": "ほどうきょう"
+      },
+      "word_metadata": {
+        "kana": "ほどうきょう",
+        "romaji": "hodoukyou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "pedestrian bridge; footbridge",
+      "meaning_burmese": "လူကူးတံတား",
+      "examples_count": 3,
+      "sort_order": 2130,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-11ab7067c7ef95c1928a1335.mp3"
+    },
+    {
+      "source_row": 214,
+      "source_csv_line": 215,
+      "id": "ja-n4-ce11dbd84054ad028eb770d1",
+      "hash": "ce11dbd84054ad028eb770d1",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "横断歩道",
+        "kana": "おうだんほどう"
+      },
+      "word_metadata": {
+        "kana": "おうだんほどう",
+        "romaji": "oudanhodou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "crosswalk; pedestrian crossing",
+      "meaning_burmese": "လူကူးမျဉ်းကြား",
+      "examples_count": 3,
+      "sort_order": 2140,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ce11dbd84054ad028eb770d1.mp3"
+    },
+    {
+      "source_row": 215,
+      "source_csv_line": 216,
+      "id": "ja-n4-49aa28ea18bfe7fce4b129ec",
+      "hash": "49aa28ea18bfe7fce4b129ec",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "駐輪場",
+        "kana": "ちゅうりんじょう"
+      },
+      "word_metadata": {
+        "kana": "ちゅうりんじょう",
+        "romaji": "chuurinjou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "bicycle parking",
+      "meaning_burmese": "စက်ဘီးရပ်နားရာ",
+      "examples_count": 3,
+      "sort_order": 2150,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-49aa28ea18bfe7fce4b129ec.mp3"
+    },
+    {
+      "source_row": 216,
+      "source_csv_line": 217,
+      "id": "ja-n4-fa3514fb88e4e2dfc6ca4827",
+      "hash": "fa3514fb88e4e2dfc6ca4827",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "駐車場",
+        "kana": "ちゅうしゃじょう"
+      },
+      "word_metadata": {
+        "kana": "ちゅうしゃじょう",
+        "romaji": "chuushajou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "parking lot; car park",
+      "meaning_burmese": "ကားရပ်နားရာ",
+      "examples_count": 3,
+      "sort_order": 2160,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-fa3514fb88e4e2dfc6ca4827.mp3"
+    },
+    {
+      "source_row": 217,
+      "source_csv_line": 218,
+      "id": "ja-n4-a4c8872e6a74e13b774a2ad6",
+      "hash": "a4c8872e6a74e13b774a2ad6",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "港",
+        "kana": "みなと"
+      },
+      "word_metadata": {
+        "kana": "みなと",
+        "romaji": "minato",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "port; harbor",
+      "meaning_burmese": "ဆိပ်ကမ်း",
+      "examples_count": 3,
+      "sort_order": 2170,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-a4c8872e6a74e13b774a2ad6.mp3"
+    },
+    {
+      "source_row": 218,
+      "source_csv_line": 219,
+      "id": "ja-n4-ee165c9638ee423402d37f08",
+      "hash": "ee165c9638ee423402d37f08",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "駅員",
+        "kana": "えきいん"
+      },
+      "word_metadata": {
+        "kana": "えきいん",
+        "romaji": "ekiin",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "station staff; station employee",
+      "meaning_burmese": "ဘူတာဝန်ထမ်း",
+      "examples_count": 3,
+      "sort_order": 2180,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ee165c9638ee423402d37f08.mp3"
+    },
+    {
+      "source_row": 219,
+      "source_csv_line": 220,
+      "id": "ja-n4-1a0e4b8a8bfae0d2f00b8d21",
+      "hash": "1a0e4b8a8bfae0d2f00b8d21",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "空車",
+        "kana": "くうしゃ"
+      },
+      "word_metadata": {
+        "kana": "くうしゃ",
+        "romaji": "kuusha",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "vacant taxi; empty car; parking spaces available",
+      "meaning_burmese": "လွတ်နေသော တက္ကစီ၊ နေရာလွတ်ရှိ",
+      "examples_count": 3,
+      "sort_order": 2190,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-1a0e4b8a8bfae0d2f00b8d21.mp3"
+    },
+    {
+      "source_row": 220,
+      "source_csv_line": 221,
+      "id": "ja-n4-dd67d0af750111815c830f7c",
+      "hash": "dd67d0af750111815c830f7c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "満車",
+        "kana": "まんしゃ"
+      },
+      "word_metadata": {
+        "kana": "まんしゃ",
+        "romaji": "mansha",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "parking lot full; no vacancy (for cars)",
+      "meaning_burmese": "ကားပြည့်နေသည် (ကားပါကင်)",
+      "examples_count": 3,
+      "sort_order": 2200,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-dd67d0af750111815c830f7c.mp3"
+    },
+    {
+      "source_row": 221,
+      "source_csv_line": 222,
+      "id": "ja-n4-bcaf3496955698195f894628",
+      "hash": "bcaf3496955698195f894628",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "事故",
+        "kana": "じこ"
+      },
+      "word_metadata": {
+        "kana": "じこ",
+        "romaji": "jiko",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "accident; incident",
+      "meaning_burmese": "မတော်တဆမှု",
+      "examples_count": 3,
+      "sort_order": 2210,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-bcaf3496955698195f894628.mp3"
+    },
+    {
+      "source_row": 222,
+      "source_csv_line": 223,
+      "id": "ja-n4-ec5bc10007cfd9d1dca25d22",
+      "hash": "ec5bc10007cfd9d1dca25d22",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "故障",
+        "kana": "こしょう"
+      },
+      "word_metadata": {
+        "kana": "こしょう",
+        "romaji": "koshou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "breakdown; malfunction (故障する = to break down)",
+      "meaning_burmese": "စက်ချို့ယွင်းခြင်း၊ ပျက်ခြင်း",
+      "examples_count": 3,
+      "sort_order": 2220,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ec5bc10007cfd9d1dca25d22.mp3"
+    },
+    {
+      "source_row": 223,
+      "source_csv_line": 224,
+      "id": "ja-n4-3c08bda3fe85e0e9564c4ca7",
+      "hash": "3c08bda3fe85e0e9564c4ca7",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "運転",
+        "kana": "うんてん"
+      },
+      "word_metadata": {
+        "kana": "うんてん",
+        "romaji": "unten",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "driving; operation (運転する = to drive)",
+      "meaning_burmese": "ယာဉ်မောင်းခြင်း",
+      "examples_count": 3,
+      "sort_order": 2230,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-3c08bda3fe85e0e9564c4ca7.mp3"
+    },
+    {
+      "source_row": 224,
+      "source_csv_line": 225,
+      "id": "ja-n4-0f6281579d451525662ce0c0",
+      "hash": "0f6281579d451525662ce0c0",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "手伝う",
+        "kana": "てつだう"
+      },
+      "word_metadata": {
+        "kana": "てつだう",
+        "romaji": "tetsudau",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to help; to assist",
+      "meaning_burmese": "ကူညီသည်",
+      "examples_count": 3,
+      "sort_order": 2240,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-0f6281579d451525662ce0c0.mp3"
+    },
+    {
+      "source_row": 225,
+      "source_csv_line": 226,
+      "id": "ja-n4-d2d1b739316182d2d9230736",
+      "hash": "d2d1b739316182d2d9230736",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "連れて行く",
+        "kana": "つれていく"
+      },
+      "word_metadata": {
+        "kana": "つれていく",
+        "romaji": "tsureteiku",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to take (someone) along",
+      "meaning_burmese": "(တစ်စုံတစ်ယောက်ကို) ခေါ်သွားသည်",
+      "examples_count": 3,
+      "sort_order": 2250,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-d2d1b739316182d2d9230736.mp3"
+    },
+    {
+      "source_row": 226,
+      "source_csv_line": 227,
+      "id": "ja-n4-eaab68f6aae139f9af8c1054",
+      "hash": "eaab68f6aae139f9af8c1054",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "連れて来る",
+        "kana": "つれてくる"
+      },
+      "word_metadata": {
+        "kana": "つれてくる",
+        "romaji": "tsuretekuru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to bring (someone) along",
+      "meaning_burmese": "(တစ်စုံတစ်ယောက်ကို) ခေါ်လာသည်",
+      "examples_count": 3,
+      "sort_order": 2260,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-eaab68f6aae139f9af8c1054.mp3"
+    },
+    {
+      "source_row": 227,
+      "source_csv_line": 228,
+      "id": "ja-n4-3aa9ccdbb7db522dad2868cb",
+      "hash": "3aa9ccdbb7db522dad2868cb",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "持って行く",
+        "kana": "もっていく"
+      },
+      "word_metadata": {
+        "kana": "もっていく",
+        "romaji": "motteiku",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to take (something) along",
+      "meaning_burmese": "(ပစ္စည်း) ယူသွားသည်",
+      "examples_count": 3,
+      "sort_order": 2270,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-3aa9ccdbb7db522dad2868cb.mp3"
+    },
+    {
+      "source_row": 228,
+      "source_csv_line": 229,
+      "id": "ja-n4-d3e44d8221ddb473130428be",
+      "hash": "d3e44d8221ddb473130428be",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "持って来る",
+        "kana": "もってくる"
+      },
+      "word_metadata": {
+        "kana": "もってくる",
+        "romaji": "mottekuru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to bring (something)",
+      "meaning_burmese": "(ပစ္စည်း) ယူလာသည်",
+      "examples_count": 3,
+      "sort_order": 2280,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-d3e44d8221ddb473130428be.mp3"
+    },
+    {
+      "source_row": 229,
+      "source_csv_line": 230,
+      "id": "ja-n4-68d16632b06360809c46770c",
+      "hash": "68d16632b06360809c46770c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "集める",
+        "kana": "あつめる"
+      },
+      "word_metadata": {
+        "kana": "あつめる",
+        "romaji": "atsumeru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to collect; to gather",
+      "meaning_burmese": "စုဆောင်းသည်",
+      "examples_count": 3,
+      "sort_order": 2290,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-68d16632b06360809c46770c.mp3"
+    },
+    {
+      "source_row": 230,
+      "source_csv_line": 231,
+      "id": "ja-n4-1ec39e1c08d9866c5b663c44",
+      "hash": "1ec39e1c08d9866c5b663c44",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "慣れる",
+        "kana": "なれる"
+      },
+      "word_metadata": {
+        "kana": "なれる",
+        "romaji": "nareru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to get used to; to become accustomed",
+      "meaning_burmese": "ကျင့်သားရသည်",
+      "examples_count": 3,
+      "sort_order": 2300,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-1ec39e1c08d9866c5b663c44.mp3"
+    },
+    {
+      "source_row": 231,
+      "source_csv_line": 232,
+      "id": "ja-n4-33ade80f5b8b884e6b8efbc6",
+      "hash": "33ade80f5b8b884e6b8efbc6",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "間に合う",
+        "kana": "まにあう"
+      },
+      "word_metadata": {
+        "kana": "まにあう",
+        "romaji": "maniau",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to be in time; to make it",
+      "meaning_burmese": "အချိန်မီသည်",
+      "examples_count": 3,
+      "sort_order": 2310,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-33ade80f5b8b884e6b8efbc6.mp3"
+    },
+    {
+      "source_row": 232,
+      "source_csv_line": 233,
+      "id": "ja-n4-f60f6224d06ef9f202e47423",
+      "hash": "f60f6224d06ef9f202e47423",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "伝える",
+        "kana": "つたえる"
+      },
+      "word_metadata": {
+        "kana": "つたえる",
+        "romaji": "tsutaeru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to tell; to pass on (a message); to convey",
+      "meaning_burmese": "(သတင်း) ပြောပြသည်၊ ပါးသည်",
+      "examples_count": 3,
+      "sort_order": 2320,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-f60f6224d06ef9f202e47423.mp3"
+    },
+    {
+      "source_row": 233,
+      "source_csv_line": 234,
+      "id": "ja-n4-8ba3d13a2f161d85e2a87a1e",
+      "hash": "8ba3d13a2f161d85e2a87a1e",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "選ぶ",
+        "kana": "えらぶ"
+      },
+      "word_metadata": {
+        "kana": "えらぶ",
+        "romaji": "erabu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to choose; to select",
+      "meaning_burmese": "ရွေးချယ်သည်",
+      "examples_count": 3,
+      "sort_order": 2330,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-8ba3d13a2f161d85e2a87a1e.mp3"
+    },
+    {
+      "source_row": 234,
+      "source_csv_line": 235,
+      "id": "ja-n4-7a53cb4692bb12202514663a",
+      "hash": "7a53cb4692bb12202514663a",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "倒れる",
+        "kana": "たおれる"
+      },
+      "word_metadata": {
+        "kana": "たおれる",
+        "romaji": "taoreru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to fall down; to collapse; to fall ill",
+      "meaning_burmese": "လဲကျသည်၊ ပြိုကျသည်",
+      "examples_count": 3,
+      "sort_order": 2340,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-7a53cb4692bb12202514663a.mp3"
+    },
+    {
+      "source_row": 235,
+      "source_csv_line": 236,
+      "id": "ja-n4-82cdfa490500dad06c1bb63c",
+      "hash": "82cdfa490500dad06c1bb63c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "移る",
+        "kana": "うつる"
+      },
+      "word_metadata": {
+        "kana": "うつる",
+        "romaji": "utsuru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to move; to transfer; to change (place); to be infected",
+      "meaning_burmese": "ပြောင်းရွှေ့သည်၊ (ရောဂါ) ကူးသည်",
+      "examples_count": 3,
+      "sort_order": 2350,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-82cdfa490500dad06c1bb63c.mp3"
+    },
+    {
+      "source_row": 236,
+      "source_csv_line": 237,
+      "id": "ja-n4-c2ba79e1f686f68dc6225497",
+      "hash": "c2ba79e1f686f68dc6225497",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "反対する",
+        "kana": "はんたいする"
+      },
+      "word_metadata": {
+        "kana": "はんたいする",
+        "romaji": "hantaisuru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to oppose; to be against",
+      "meaning_burmese": "ဆန့်ကျင်သည်၊ ကန့်ကွက်သည်",
+      "examples_count": 3,
+      "sort_order": 2360,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c2ba79e1f686f68dc6225497.mp3"
+    },
+    {
+      "source_row": 237,
+      "source_csv_line": 238,
+      "id": "ja-n4-c451d3dc5d7fa379a30986d8",
+      "hash": "c451d3dc5d7fa379a30986d8",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "会議",
+        "kana": "かいぎ"
+      },
+      "word_metadata": {
+        "kana": "かいぎ",
+        "romaji": "kaigi",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "meeting; conference",
+      "meaning_burmese": "အစည်းအဝေး",
+      "examples_count": 3,
+      "sort_order": 2370,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-c451d3dc5d7fa379a30986d8.mp3"
+    },
+    {
+      "source_row": 238,
+      "source_csv_line": 239,
+      "id": "ja-n4-ff31cf1e7509bf0bc2908975",
+      "hash": "ff31cf1e7509bf0bc2908975",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "予定",
+        "kana": "よてい"
+      },
+      "word_metadata": {
+        "kana": "よてい",
+        "romaji": "yotei",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "plan; schedule",
+      "meaning_burmese": "အစီအစဉ်၊ လုပ်ဆောင်ရန်စာရင်း",
+      "examples_count": 3,
+      "sort_order": 2380,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-ff31cf1e7509bf0bc2908975.mp3"
+    },
+    {
+      "source_row": 239,
+      "source_csv_line": 240,
+      "id": "ja-n4-f0f597c0e32aec39c6586165",
+      "hash": "f0f597c0e32aec39c6586165",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "用事",
+        "kana": "ようじ"
+      },
+      "word_metadata": {
+        "kana": "ようじ",
+        "romaji": "youji",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "errand; something to do; business",
+      "meaning_burmese": "လုပ်စရာကိစ္စ",
+      "examples_count": 3,
+      "sort_order": 2390,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-f0f597c0e32aec39c6586165.mp3"
+    },
+    {
+      "source_row": 240,
+      "source_csv_line": 241,
+      "id": "ja-n4-7ee1f2f04cb5514c12eb8072",
+      "hash": "7ee1f2f04cb5514c12eb8072",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "残業",
+        "kana": "ざんぎょう"
+      },
+      "word_metadata": {
+        "kana": "ざんぎょう",
+        "romaji": "zangyou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "overtime work (残業する = to work overtime)",
+      "meaning_burmese": "အချိန်ပိုအလုပ်",
+      "examples_count": 3,
+      "sort_order": 2400,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-7ee1f2f04cb5514c12eb8072.mp3"
+    },
+    {
+      "source_row": 241,
+      "source_csv_line": 242,
+      "id": "ja-n4-d6e5c5b9d260561943df5a04",
+      "hash": "d6e5c5b9d260561943df5a04",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "約束",
+        "kana": "やくそく"
+      },
+      "word_metadata": {
+        "kana": "やくそく",
+        "romaji": "yakusoku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "promise; appointment (約束する = to promise)",
+      "meaning_burmese": "ကတိ၊ ချိန်းဆိုမှု",
+      "examples_count": 3,
+      "sort_order": 2410,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-d6e5c5b9d260561943df5a04.mp3"
+    },
+    {
+      "source_row": 242,
+      "source_csv_line": 243,
+      "id": "ja-n4-8b678f244ba5c1e61a4cc225",
+      "hash": "8b678f244ba5c1e61a4cc225",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "探す",
+        "kana": "さがす"
+      },
+      "word_metadata": {
+        "kana": "さがす",
+        "romaji": "sagasu",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to look for; to search for",
+      "meaning_burmese": "ရှာဖွေသည်",
+      "examples_count": 3,
+      "sort_order": 2420,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-8b678f244ba5c1e61a4cc225.mp3"
+    },
+    {
+      "source_row": 243,
+      "source_csv_line": 244,
+      "id": "ja-n4-0848f8dee85e6aa89a394d9c",
+      "hash": "0848f8dee85e6aa89a394d9c",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "急用",
+        "kana": "きゅうよう"
+      },
+      "word_metadata": {
+        "kana": "きゅうよう",
+        "romaji": "kyuuyou",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "urgent business; something urgent",
+      "meaning_burmese": "အရေးပေါ်ကိစ္စ",
+      "examples_count": 3,
+      "sort_order": 2430,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-0848f8dee85e6aa89a394d9c.mp3"
+    },
+    {
+      "source_row": 244,
+      "source_csv_line": 245,
+      "id": "ja-n4-7041abcffa04908eedc32d6b",
+      "hash": "7041abcffa04908eedc32d6b",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "出席",
+        "kana": "しゅっせき"
+      },
+      "word_metadata": {
+        "kana": "しゅっせき",
+        "romaji": "shusseki",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "attendance; being present (出席する = to attend)",
+      "meaning_burmese": "တက်ရောက်ခြင်း",
+      "examples_count": 3,
+      "sort_order": 2440,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-7041abcffa04908eedc32d6b.mp3"
+    },
+    {
+      "source_row": 245,
+      "source_csv_line": 246,
+      "id": "ja-n4-bfb8e620294179dd951c2cb6",
+      "hash": "bfb8e620294179dd951c2cb6",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "無理",
+        "kana": "むり"
+      },
+      "word_metadata": {
+        "kana": "むり",
+        "romaji": "muri",
+        "part_of_speech": "na-adjective"
+      },
+      "part_of_speech": "na-adjective",
+      "meaning_english": "impossible; unreasonable; overdoing it",
+      "meaning_burmese": "မဖြစ်နိုင်သော၊ အလွန်အကျွံ",
+      "examples_count": 3,
+      "sort_order": 2450,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-bfb8e620294179dd951c2cb6.mp3"
+    },
+    {
+      "source_row": 246,
+      "source_csv_line": 247,
+      "id": "ja-n4-099466f5fb55353cb8c33d50",
+      "hash": "099466f5fb55353cb8c33d50",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "連絡",
+        "kana": "れんらく"
+      },
+      "word_metadata": {
+        "kana": "れんらく",
+        "romaji": "renraku",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "contact; communication (連絡する = to contact)",
+      "meaning_burmese": "ဆက်သွယ်ခြင်း",
+      "examples_count": 3,
+      "sort_order": 2460,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-099466f5fb55353cb8c33d50.mp3"
+    },
+    {
+      "source_row": 247,
+      "source_csv_line": 248,
+      "id": "ja-n4-d8e88a46b09c0e5fb840b1d3",
+      "hash": "d8e88a46b09c0e5fb840b1d3",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "届ける",
+        "kana": "とどける"
+      },
+      "word_metadata": {
+        "kana": "とどける",
+        "romaji": "todokeru",
+        "part_of_speech": "verb"
+      },
+      "part_of_speech": "verb",
+      "meaning_english": "to deliver; to send; to report (to the authorities)",
+      "meaning_burmese": "ပို့ပေးသည်၊ အကြောင်းကြားသည်",
+      "examples_count": 3,
+      "sort_order": 2470,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-d8e88a46b09c0e5fb840b1d3.mp3"
+    },
+    {
+      "source_row": 248,
+      "source_csv_line": 249,
+      "id": "ja-n4-645028080563dcc2fbfa8858",
+      "hash": "645028080563dcc2fbfa8858",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "受付",
+        "kana": "うけつけ"
+      },
+      "word_metadata": {
+        "kana": "うけつけ",
+        "romaji": "uketsuke",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "reception desk; receptionist; accepting (applications)",
+      "meaning_burmese": "ဧည့်ကြိုကောင်တာ၊ လက်ခံခြင်း",
+      "examples_count": 3,
+      "sort_order": 2480,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-645028080563dcc2fbfa8858.mp3"
+    },
+    {
+      "source_row": 249,
+      "source_csv_line": 250,
+      "id": "ja-n4-aabf9cf2faa90427500c8453",
+      "hash": "aabf9cf2faa90427500c8453",
+      "sense_ordinal": 1,
+      "natural_identity": {
+        "written_form": "先輩",
+        "kana": "せんぱい"
+      },
+      "word_metadata": {
+        "kana": "せんぱい",
+        "romaji": "senpai",
+        "part_of_speech": "noun"
+      },
+      "part_of_speech": "noun",
+      "meaning_english": "senior (at school or work); someone older in a group",
+      "meaning_burmese": "စီနီယာ၊ အကြီး",
+      "examples_count": 3,
+      "sort_order": 2490,
+      "audio_path": null,
+      "planned_audio_path": "audio/ja/n4/ja-n4-aabf9cf2faa90427500c8453.mp3"
+    }
+  ]
+}

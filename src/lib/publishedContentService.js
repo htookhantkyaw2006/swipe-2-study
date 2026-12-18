@@ -8,6 +8,7 @@ export const SUPPORTED_PUBLISHED_COURSES = Object.freeze({
   'zh-hsk5': { courseId: 'zh-hsk5', languageId: 'zh', levelId: 'HSK5' },
   'zh-hsk6': { courseId: 'zh-hsk6', languageId: 'zh', levelId: 'HSK6' },
   'ja-n5': { courseId: 'ja-n5', languageId: 'ja', levelId: 'N5' },
+  'ja-n4': { courseId: 'ja-n4', languageId: 'ja', levelId: 'N4' },
 });
 
 const LESSON_NAMES = Object.freeze({
@@ -18,6 +19,7 @@ const LESSON_NAMES = Object.freeze({
   'zh-hsk5': 'HSK 5 Vocabulary',
   'zh-hsk6': 'HSK 6 Vocabulary',
   'ja-n5': 'JLPT N5 Vocabulary',
+  'ja-n4': 'JLPT N4 Vocabulary',
 });
 
 /**
@@ -29,8 +31,11 @@ export function resolvePublishedCourseId(languageId, levelId) {
   const lang = languageId ? String(languageId).toLowerCase() : null;
   const lvl = String(levelId).trim().toUpperCase();
 
-  if (lvl === 'N5' || lvl === 'JLPT N5' || lvl === 'JLPTN5') {
-    return 'ja-n5';
+  // JLPT levels: 'N5', 'JLPT N5' or 'JLPTN5', if that level is supported
+  const jlptMatch = lvl.match(/^(?:JLPT ?)?N(\d)$/);
+  if (jlptMatch) {
+    const courseId = `ja-n${jlptMatch[1]}`;
+    return SUPPORTED_PUBLISHED_COURSES[courseId] ? courseId : null;
   }
   // HSK levels: 'HSK3', 'HSK 3', or a bare '3' for Chinese, if that level is supported
   const hskMatch = lvl.match(/^HSK ?(\d)$/) || (lang === 'zh' ? lvl.match(/^(\d)$/) : null);
@@ -38,8 +43,13 @@ export function resolvePublishedCourseId(languageId, levelId) {
     const courseId = `zh-hsk${hskMatch[1]}`;
     return SUPPORTED_PUBLISHED_COURSES[courseId] ? courseId : null;
   }
-  if (lang === 'ja' && lvl === '5') {
-    return 'ja-n5';
+  // A bare number for Japanese, the way a bare number works for Chinese
+  if (lang === 'ja') {
+    const bare = lvl.match(/^(\d)$/);
+    if (bare) {
+      const courseId = `ja-n${bare[1]}`;
+      return SUPPORTED_PUBLISHED_COURSES[courseId] ? courseId : null;
+    }
   }
   return null;
 }
