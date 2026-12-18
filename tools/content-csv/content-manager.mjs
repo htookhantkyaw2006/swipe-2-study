@@ -209,6 +209,7 @@ function loadSidecarMapping(csvPath) {
     'N4_Swipe2Study_mapping.json',
     'N3_Swipe2Study_mapping.json',
     'N2_Swipe2Study_mapping.json',
+    'N1_Swipe2Study_mapping.json',
   ];
   for (const name of candidateNames) {
     const candidatePath = path.join(dir, name);
@@ -349,7 +350,7 @@ export async function runCli(argv = process.argv.slice(2), { dbClient = null } =
     const courseId = incomingItems[0]?.course_id;
 
     if (!SUPPORTED_COURSES.has(courseId)) {
-      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n5', 'ja-n4', 'ja-n3' and 'ja-n2' are permitted.\n`, process.stderr);
+      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n5', 'ja-n4', 'ja-n3', 'ja-n2' and 'ja-n1' are permitted.\n`, process.stderr);
       return;
     }
 
@@ -510,7 +511,7 @@ export async function runCli(argv = process.argv.slice(2), { dbClient = null } =
     const courseId = incomingItems[0]?.course_id;
 
     if (!SUPPORTED_COURSES.has(courseId)) {
-      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n5', 'ja-n4', 'ja-n3' and 'ja-n2' are permitted.\n`, process.stderr);
+      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n5', 'ja-n4', 'ja-n3', 'ja-n2' and 'ja-n1' are permitted.\n`, process.stderr);
       return;
     }
 
@@ -679,7 +680,7 @@ export async function runCli(argv = process.argv.slice(2), { dbClient = null } =
     const courseId = incomingItems[0]?.course_id;
 
     if (!SUPPORTED_COURSES.has(courseId)) {
-      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n5', 'ja-n4', 'ja-n3' and 'ja-n2' are permitted.\n`, process.stderr);
+      safeExit(1, `Error: Unsupported course '${courseId}'. Only 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n5', 'ja-n4', 'ja-n3', 'ja-n2' and 'ja-n1' are permitted.\n`, process.stderr);
       return;
     }
 

@@ -34,6 +34,8 @@ const N3_CSV_PATH = path.join(DATA_DIR, 'N3_Swipe2Study_import.csv');
 const N3_MAPPING_PATH = path.join(DATA_DIR, 'N3_Swipe2Study_mapping.json');
 const N2_CSV_PATH = path.join(DATA_DIR, 'N2_Swipe2Study_import.csv');
 const N2_MAPPING_PATH = path.join(DATA_DIR, 'N2_Swipe2Study_mapping.json');
+const N1_CSV_PATH = path.join(DATA_DIR, 'N1_Swipe2Study_import.csv');
+const N1_MAPPING_PATH = path.join(DATA_DIR, 'N1_Swipe2Study_mapping.json');
 
 let tempBackupDir;
 
@@ -165,6 +167,7 @@ before(async () => {
     '../supabase/migrations/20261218000100_add_course_ja_n4.sql',
     '../supabase/migrations/20261218000200_add_course_ja_n3.sql',
     '../supabase/migrations/20261218000300_add_course_ja_n2.sql',
+    '../supabase/migrations/20261218000400_add_course_ja_n1.sql',
   ];
 
   for (const m of migrations) {
@@ -1209,6 +1212,108 @@ test('10. Real Staging & Publication: all 382 N2 items and 1146 examples, indepe
       from public.vocabulary a
       join public.vocabulary b on a.id = b.id
      where a.course_id = 'ja-n2' and b.course_id in ('ja-n5', 'ja-n4', 'ja-n3');
+  `);
+  assert.equal(Number(shared.rows[0].n), 0);
+});
+
+test('11. Real Staging & Publication: all 504 N1 items and 1512 examples, completing the JLPT path', async () => {
+  assert.ok(fs.existsSync(N1_CSV_PATH));
+  assert.ok(fs.existsSync(N1_MAPPING_PATH));
+
+  // The migration creates ja-n1 unpublished, so learners see nothing yet
+  const unpublished = await query("select is_published from public.courses where id = 'ja-n1'");
+  assert.deepEqual(unpublished.rows, [{ is_published: false }]);
+
+  const csvRaw = fs.readFileSync(N1_CSV_PATH, 'utf8');
+  const mapping = JSON.parse(fs.readFileSync(N1_MAPPING_PATH, 'utf8'));
+  const parsed = parseCsv(csvRaw);
+  assert.equal(parsed.rows.length, 504);
+
+  const items = mapCsvRowsToItems(parsed.rows, { mapping });
+  assert.equal(items.length, 504);
+  assert.ok(items.every((i) => i.course_id === 'ja-n1' && i.level_id === 'N1' && i.language === 'ja'));
+
+  // Every N1 item carries the same linguistic metadata the earlier levels require
+  for (const item of items) {
+    assert.ok(item.kana && item.kana.trim().length > 0, `Item ${item.id} must have kana`);
+    assert.ok(item.romaji && item.romaji.trim().length > 0, `Item ${item.id} must have romaji`);
+    assert.ok(item.part_of_speech && item.part_of_speech.trim().length > 0, `Item ${item.id} must have part_of_speech`);
+  }
+
+  // Like N2, the N1 sheet carries no repeated written form
+  assert.equal(new Set(items.map((i) => i.written_form)).size, 504);
+  assert.equal(new Set(items.map((i) => i.id)).size, 504);
+
+  // N1 is the first level to use the 'counter' part of speech, which the
+  // engine accepts because it checks presence, not a fixed vocabulary
+  assert.ok(items.some((i) => i.part_of_speech === 'counter'));
+
+  const stageRes = await stageContent({
+    db,
+    courseId: 'ja-n1',
+    incomingItems: items,
+    rawBuffer: Buffer.from(csvRaw, 'utf8'),
+    operator: 'operator-alice',
+  });
+  assert.equal(stageRes.item_count, 504);
+
+  const pubRes = await publishStagedContent({
+    db,
+    courseId: 'ja-n1',
+    stageId: stageRes.stage_id,
+    operator: 'operator-alice',
+    reason: 'Initial publication of Japanese N1 curriculum',
+    backupDir: tempBackupDir,
+  });
+  assert.equal(pubRes.course_id, 'ja-n1');
+  assert.equal(pubRes.version, 1);
+  assert.equal(pubRes.inserted, 504);
+  assert.equal(pubRes.retired, 0);
+
+  const counts = await query(`
+    select count(*) as total,
+           count(kana) as with_kana,
+           count(romaji) as with_romaji,
+           count(part_of_speech) as with_pos,
+           sum(jsonb_array_length(examples)) as examples
+      from public.vocabulary
+     where course_id = 'ja-n1' and is_active = true;
+  `);
+  assert.equal(Number(counts.rows[0].total), 504);
+  assert.equal(Number(counts.rows[0].with_kana), 504);
+  assert.equal(Number(counts.rows[0].with_romaji), 504);
+  assert.equal(Number(counts.rows[0].with_pos), 504);
+  assert.equal(Number(counts.rows[0].examples), 1512);
+
+  // Client fetch maps N1 cards with the N1 level and lesson name
+  const clientFetch = await fetchPublishedCourseContent('ja-n1', { client: createSupabaseDbWrapper(db) });
+  assert.equal(clientFetch.isPublished, true);
+  assert.equal(clientFetch.items.length, 504);
+  assert.ok(clientFetch.items.every((c) => c.level === 'N1' && c.lesson_name === 'JLPT N1 Vocabulary' && c.language === 'ja'));
+  assert.ok(clientFetch.items[0].kana, 'Client mapped card has kana');
+  assert.ok(clientFetch.items[0].romaji, 'Client mapped card has romaji');
+
+  // N5, N4, N3 and N2 are untouched by the N1 publication
+  const others = await query(`
+    select course_id, count(*) as n
+      from public.vocabulary
+     where course_id in ('ja-n5', 'ja-n4', 'ja-n3', 'ja-n2') and is_active = true
+     group by course_id
+     order by course_id;
+  `);
+  assert.deepEqual(others.rows.map((r) => ({ course_id: r.course_id, n: Number(r.n) })), [
+    { course_id: 'ja-n2', n: 382 },
+    { course_id: 'ja-n3', n: 396 },
+    { course_id: 'ja-n4', n: 249 },
+    { course_id: 'ja-n5', n: 706 },
+  ]);
+
+  // No ID is shared with any earlier Japanese level
+  const shared = await query(`
+    select count(*) as n
+      from public.vocabulary a
+      join public.vocabulary b on a.id = b.id
+     where a.course_id = 'ja-n1' and b.course_id in ('ja-n5', 'ja-n4', 'ja-n3', 'ja-n2');
   `);
   assert.equal(Number(shared.rows[0].n), 0);
 });

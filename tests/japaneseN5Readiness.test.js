@@ -71,9 +71,13 @@ test('2. Published Course Service: Scope is strictly limited to ja-n5 for Japane
   assert.equal(resolvePublishedCourseId('ja', 'JLPT N2'), 'ja-n2');
   assert.equal(isPublishedCourseLevel('ja', 'N2'), true);
 
-  // Unpublished levels (N1) must return null (honestly unavailable)
-  assert.equal(resolvePublishedCourseId('ja', 'N1'), null);
-  assert.equal(isPublishedCourseLevel('ja', 'N1'), false);
+  assert.equal(resolvePublishedCourseId('ja', 'N1'), 'ja-n1');
+  assert.equal(resolvePublishedCourseId('ja', 'JLPT N1'), 'ja-n1');
+  assert.equal(isPublishedCourseLevel('ja', 'N1'), true);
+
+  // Levels outside the JLPT scale must return null (honestly unavailable)
+  assert.equal(resolvePublishedCourseId('ja', 'N6'), null);
+  assert.equal(isPublishedCourseLevel('ja', 'N6'), false);
 });
 
 test('3. Japanese Vocabulary Card Mapping: Preserves Kanji written form, Kana reading, and audio', () => {

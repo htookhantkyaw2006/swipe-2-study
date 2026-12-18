@@ -81,6 +81,7 @@ before(async () => {
     '../supabase/migrations/20261218000100_add_course_ja_n4.sql',
     '../supabase/migrations/20261218000200_add_course_ja_n3.sql',
     '../supabase/migrations/20261218000300_add_course_ja_n2.sql',
+    '../supabase/migrations/20261218000400_add_course_ja_n1.sql',
   ];
   for (const file of migrationFiles) {
     const sql = await readFile(new URL(file, import.meta.url), 'utf8');
@@ -97,7 +98,7 @@ after(async () => {
   await db.close();
 });
 
-test('1. Course scope restriction: only zh-hsk1 to zh-hsk6, ja-n5, ja-n4, ja-n3 and ja-n2 permitted', async () => {
+test('1. Course scope restriction: only zh-hsk1 to zh-hsk6 and ja-n5 to ja-n1 permitted', async () => {
   assert.equal(SUPPORTED_COURSES.has('zh-hsk1'), true);
   assert.equal(SUPPORTED_COURSES.has('zh-hsk2'), true);
   assert.equal(SUPPORTED_COURSES.has('ja-n5'), true);
@@ -109,12 +110,14 @@ test('1. Course scope restriction: only zh-hsk1 to zh-hsk6, ja-n5, ja-n4, ja-n3 
   assert.equal(SUPPORTED_COURSES.has('ja-n4'), true);
   assert.equal(SUPPORTED_COURSES.has('ja-n3'), true);
   assert.equal(SUPPORTED_COURSES.has('ja-n2'), true);
-  assert.equal(SUPPORTED_COURSES.has('ja-n1'), false);
+  assert.equal(SUPPORTED_COURSES.has('ja-n1'), true);
+  assert.equal(SUPPORTED_COURSES.has('ja-n0'), false);
   assert.equal(SUPPORTED_COURSES.has('es-a1'), false);
 
-  // The HSK 2-6, N4, N3 and N2 migrations create the courses unpublished
-  const added = await db.query("select id, level_id, is_published from public.courses where id in ('zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n4', 'ja-n3', 'ja-n2') order by id");
+  // The HSK 2-6 and N4-N1 migrations create the courses unpublished
+  const added = await db.query("select id, level_id, is_published from public.courses where id in ('zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n4', 'ja-n3', 'ja-n2', 'ja-n1') order by id");
   assert.deepEqual(added.rows, [
+    { id: 'ja-n1', level_id: 'N1', is_published: false },
     { id: 'ja-n2', level_id: 'N2', is_published: false },
     { id: 'ja-n3', level_id: 'N3', is_published: false },
     { id: 'ja-n4', level_id: 'N4', is_published: false },

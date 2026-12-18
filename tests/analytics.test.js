@@ -38,8 +38,8 @@ test('analytics: event allowlist and metadata keys contain exactly in-scope defi
     'scope',
     'recordCount',
   ]);
-  assert.deepEqual(APPROVED_COURSE_IDS, ['zh', 'ja', 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n5', 'ja-n4', 'ja-n3', 'ja-n2']);
-  assert.deepEqual(APPROVED_LEVEL_IDS, ['1', 'hsk1', 'HSK1', '2', 'hsk2', 'HSK2', '3', 'hsk3', 'HSK3', '4', 'hsk4', 'HSK4', 'hsk5', 'HSK5', 'hsk6', 'HSK6', '5', 'n5', 'N5', 'n4', 'N4', 'n3', 'N3', 'n2', 'N2']);
+  assert.deepEqual(APPROVED_COURSE_IDS, ['zh', 'ja', 'zh-hsk1', 'zh-hsk2', 'zh-hsk3', 'zh-hsk4', 'zh-hsk5', 'zh-hsk6', 'ja-n5', 'ja-n4', 'ja-n3', 'ja-n2', 'ja-n1']);
+  assert.deepEqual(APPROVED_LEVEL_IDS, ['1', 'hsk1', 'HSK1', '2', 'hsk2', 'HSK2', '3', 'hsk3', 'HSK3', '4', 'hsk4', 'HSK4', 'hsk5', 'HSK5', 'hsk6', 'HSK6', '5', 'n5', 'N5', 'n4', 'N4', 'n3', 'N3', 'n2', 'N2', 'n1', 'N1']);
 });
 
 test('analytics: unlisted events are rejected', async () => {

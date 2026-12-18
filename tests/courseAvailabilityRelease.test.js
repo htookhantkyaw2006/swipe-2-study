@@ -102,7 +102,7 @@ beforeEach(() => {
 // 1. Available Courses and Levels Architecture
 // ---------------------------------------------------------------------------
 
-test('Architecture: zh-hsk1-6, ja-n5, ja-n4, ja-n3 and ja-n2 are active; English is coming-soon; HSK7-9 and N1 are coming soon', () => {
+test('Architecture: zh-hsk1-6 and ja-n5 to ja-n1 are active; English is coming-soon; HSK7-9 are coming soon', () => {
   // Course-level status
   assert.equal(COURSES.zh.status, 'active');
   assert.equal(COURSES.ja.status, 'active');
@@ -173,12 +173,17 @@ test('Architecture: zh-hsk1-6, ja-n5, ja-n4, ja-n3 and ja-n2 are active; English
   assert.equal(resolvePublishedCourseId('ja', 'JLPT N2'), 'ja-n2');
   assert.equal(isLevelAvailable('ja', 'N2'), true);
 
-  // Japanese N1 must NOT resolve
-  for (const lvl of ['N1']) {
+  // Japanese N1 resolves cleanly, completing the JLPT path
+  assert.equal(resolvePublishedCourseId('ja', 'N1'), 'ja-n1');
+  assert.equal(resolvePublishedCourseId('ja', '1'), 'ja-n1');
+  assert.equal(resolvePublishedCourseId('ja', 'JLPT N1'), 'ja-n1');
+  assert.equal(isLevelAvailable('ja', 'N1'), true);
+
+  // Levels outside the JLPT scale must NOT resolve
+  for (const lvl of ['N6', 'N0']) {
     assert.equal(resolvePublishedCourseId('ja', lvl), null);
     assert.equal(isLevelAvailable('ja', lvl), false);
   }
-  assert.equal(resolvePublishedCourseId('ja', '1'), null);
 });
 
 // ---------------------------------------------------------------------------
@@ -304,12 +309,12 @@ test('Direct Session URL: /learn/session?level=HSK7 renders Coming soon, no swip
   assert.ok(!html.includes('swipe-card'), 'Must not render flashcards');
 });
 
-test('Direct Session URL: Japanese /learn/session?level=N1 renders Coming soon', () => {
+test('Direct Session URL: Japanese /learn/session?level=N6 renders Coming soon', () => {
   setActiveLanguageId('ja');
   const jaItems = createPublishedItems(300, { courseId: 'ja-n5', level: 'N5' });
 
   const html = renderTree(createElement(SwipeSession), {
-    initialRoute: '/learn/session?level=N1',
+    initialRoute: '/learn/session?level=N6',
     jaItems,
   });
 
