@@ -393,7 +393,11 @@ const Flashcard = ({
       }}
     >
       {isActive && <CardTint review={reviewTint} learned={learnedTint} />}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: '100%' }}>
+      {/* The character block below is pulled up by a negative margin and, as a
+          later sibling, would paint over the bottom half of these controls and
+          swallow their taps. Lift the row above it; the tints sit at z-index -1
+          and stay behind. */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: '100%', position: 'relative', zIndex: 1 }}>
         <div style={{
           backgroundColor: '#0C4A6E', color: '#FFFFFF', padding: '4px 12px',
           borderRadius: '100px', fontSize: '0.75rem', fontWeight: 600,
