@@ -124,7 +124,7 @@ export function isApprovedRoute(pathname) {
 
   // Approved asset URLs
   if (/^\/assets\/[a-zA-Z0-9._-]+\.(?:js|mjs|css|wasm|map|html|png|svg|ico|webp)$/i.test(normalized)) return true;
-  if (/^\/(?:index\.html|favicon\.ico|robots\.txt|manifest\.json|sw\.js)$/i.test(normalized)) return true;
+  if (/^\/(?:index\.html|favicon\.ico|favicon-(?:16|32)\.png|apple-touch-icon\.png|icon-(?:192|512)\.png|robots\.txt|manifest\.json|sw\.js)$/i.test(normalized)) return true;
 
   return false;
 }
@@ -184,7 +184,7 @@ export function scrubSensitiveText(text) {
 }
 
 const APPROVED_ASSET_REGEX = /^(?:https?:\/\/[^/]+)?(?:\/)?assets\/([a-zA-Z0-9._-]+\.(?:js|mjs|css|wasm|map|html|png|svg|ico|webp|jpg|jpeg))$/i;
-const APPROVED_ROOT_ASSET_REGEX = /^(?:https?:\/\/[^/]+)?(?:\/)?(index\.html|favicon\.ico|robots\.txt|manifest\.json|sw\.js)$/i;
+const APPROVED_ROOT_ASSET_REGEX = /^(?:https?:\/\/[^/]+)?(?:\/)?(index\.html|favicon\.ico|favicon-(?:16|32)\.png|apple-touch-icon\.png|icon-(?:192|512)\.png|robots\.txt|manifest\.json|sw\.js)$/i;
 const APPROVED_SRC_REGEX = /^src\/(?:(?:components|courses|data|lib|pages|server|assets)\/[a-zA-Z0-9._/-]+\.(?:js|jsx|ts|tsx|json|css|html)|(?:App|main|index|responsive-tools)\.(?:js|jsx|css|html))$/i;
 
 /**

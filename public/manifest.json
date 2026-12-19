@@ -1,0 +1,16 @@
+{
+  "name": "Swipe 2 Study",
+  "short_name": "Swipe 2 Study",
+  "description": "Learn Chinese and Japanese vocabulary with swipeable flashcards.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0166B1",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
