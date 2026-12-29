@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import {
   Settings as SettingsIcon, Flame, BookOpen,
-  LogOut, Trash2, Languages, Volume2, Crown,
+  LogIn, LogOut, Trash2, Languages, Volume2, Crown,
   AlertCircle, RefreshCw, KeyRound, Target, MessageSquare
 } from 'lucide-react';
 import { SettingsGroup, SettingsRow, ToggleSwitch, OptionSheet } from '../components/ui/SettingsControls';
@@ -485,6 +485,30 @@ export default function Profile() {
         </div>
       </div>
 
+      {/* Support & Actions. The sign-in prompt and the feedback link sit
+          directly under the identity card, where a signed-out visitor will
+          actually see them. The destructive account actions stay at the foot
+          of the page, well away from them. */}
+      <SettingsGroup title="Support & Actions">
+        {!user && (
+          <SettingsRow
+            icon={LogIn}
+            iconGradient="linear-gradient(135deg, #FCA5A5 0%, #DC2626 100%)"
+            title="Sign in or create account"
+            subtitle="Sync your learning progress across devices"
+            onClick={() => navigate('/login')}
+          />
+        )}
+        <SettingsRow
+          icon={MessageSquare}
+          iconGradient="linear-gradient(135deg, #67E8F9 0%, #0E7490 100%)"
+          title="Send feedback"
+          subtitle="Report an issue or suggest a feature"
+          onClick={() => navigate('/settings')}
+          isLast
+        />
+      </SettingsGroup>
+
       {/* Subscription */}
       <SettingsGroup title="Subscription">
         <SettingsRow
@@ -533,62 +557,44 @@ export default function Profile() {
         />
       </SettingsGroup>
 
-      {/* Support & Actions */}
-      <SettingsGroup title="Support & Actions" className="profile-group--danger">
-        <SettingsRow
-          icon={MessageSquare}
-          iconGradient="linear-gradient(135deg, #67E8F9 0%, #0E7490 100%)"
-          title="Send feedback"
-          subtitle="Report an issue or suggest a feature"
-          onClick={() => navigate('/settings')}
-        />
-        {user ? (
-          <>
-            <SettingsRow
-              icon={LogOut}
-              iconGradient="linear-gradient(135deg, #FCA5A5 0%, #DC2626 100%)"
-              title="Log out"
-              subtitle="Sign out on this device"
-              onClick={handleLogout}
-            />
-            <SettingsRow
-              icon={KeyRound}
-              iconGradient="linear-gradient(135deg, #FDBA74 0%, #EA580C 100%)"
-              title="Sign out on all devices"
-              subtitle="Revoke all active sessions"
-              onClick={openGlobalSignOut}
-            />
-            {deletionEnabled ? (
-              <SettingsRow
-                icon={Trash2}
-                iconGradient="linear-gradient(135deg, #FCA5A5 0%, #DC2626 100%)"
-                title="Delete account"
-                subtitle="Permanently erase account and data"
-                danger
-                onClick={openDeleteAccount}
-                isLast
-              />
-            ) : (
-              <SettingsRow
-                icon={Trash2}
-                iconGradient="linear-gradient(135deg, #94A3B8 0%, #64748B 100%)"
-                title={<>Delete account <span className="profile-soon" style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#64748B', backgroundColor: '#F1F5F9', padding: '2px 8px', borderRadius: '999px', marginLeft: '6px' }}>Soon</span></>}
-                subtitle="Available in a later update"
-                isLast
-              />
-            )}
-          </>
-        ) : (
+      {/* Account. Destructive, signed-in-only actions. */}
+      {user && (
+        <SettingsGroup title="Account" className="profile-group--danger">
           <SettingsRow
             icon={LogOut}
-            iconGradient="linear-gradient(135deg, #7DD3FC 0%, #0369A1 100%)"
-            title="Sign in or create account"
-            subtitle="Sync your learning progress across devices"
-            onClick={() => navigate('/login')}
-            isLast
+            iconGradient="linear-gradient(135deg, #FCA5A5 0%, #DC2626 100%)"
+            title="Log out"
+            subtitle="Sign out on this device"
+            onClick={handleLogout}
           />
-        )}
-      </SettingsGroup>
+          <SettingsRow
+            icon={KeyRound}
+            iconGradient="linear-gradient(135deg, #FDBA74 0%, #EA580C 100%)"
+            title="Sign out on all devices"
+            subtitle="Revoke all active sessions"
+            onClick={openGlobalSignOut}
+          />
+          {deletionEnabled ? (
+            <SettingsRow
+              icon={Trash2}
+              iconGradient="linear-gradient(135deg, #FCA5A5 0%, #DC2626 100%)"
+              title="Delete account"
+              subtitle="Permanently erase account and data"
+              danger
+              onClick={openDeleteAccount}
+              isLast
+            />
+          ) : (
+            <SettingsRow
+              icon={Trash2}
+              iconGradient="linear-gradient(135deg, #94A3B8 0%, #64748B 100%)"
+              title={<>Delete account <span className="profile-soon" style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#64748B', backgroundColor: '#F1F5F9', padding: '2px 8px', borderRadius: '999px', marginLeft: '6px' }}>Soon</span></>}
+              subtitle="Available in a later update"
+              isLast
+            />
+          )}
+        </SettingsGroup>
+      )}
 
       {languageSheet && <LanguageSheet onClose={() => setLanguageSheet(false)} />}
       {goalSheet && (
